@@ -2,8 +2,6 @@ name: typescript_api_tosh_politico-running_unit_tests
 run-name: ${{ github.actor }}
 on:
   push:
-    branches:
-      - sl8s
   workflow_dispatch:
 env:
   node_version: 24.7.0
