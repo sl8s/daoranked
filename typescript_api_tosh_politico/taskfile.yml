@@ -1,0 +1,25 @@
+version: "3"
+
+env:
+  app_directory: ./app
+
+tasks:
+  npm:download:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run download
+  npm:build:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run build
+  npm:test:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run test
+  docker:run:
+    cmds:
+      - docker-compose down
+      - docker-compose up --build
+  docker:stop:
+    cmds:
+      - docker-compose down
