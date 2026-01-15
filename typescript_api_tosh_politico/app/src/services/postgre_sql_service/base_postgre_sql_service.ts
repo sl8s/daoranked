@@ -6,7 +6,7 @@ abstract class BasePostgreSQLService {
     }
 
     public abstract getClient(): Client | null;
-    public abstract isDBAlive(): Promise<Result<boolean>>;
+    public abstract isDBAlive(): Promise<Result>;
     public abstract connect(): Promise<void>;
     public abstract disconnect(): Promise<void>;
 }
