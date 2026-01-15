@@ -6,7 +6,7 @@ import { Server } from "http";
 import { shutdown, launch } from "./utilities/server_methods";
 import exampleRouter from "./routers/example_router";
 import homeRouter from "./routers/home_router";
-import readyRouter from "./routers/ready_router";
+import checkDBSRouter from "./routers/check_dbs_router";
 
 dotenv.config({ path: path.resolve(process.cwd(), "..", ".env") });
 
@@ -22,7 +22,7 @@ application.use(express.json());
 application.use(express.urlencoded({ extended: true }));
 application.use("/", exampleRouter);
 application.use("/", homeRouter);
-application.use("/", readyRouter);
+application.use("/", checkDBSRouter);
 const server: Server = application.listen(port, () => launch(port));
 process.on("SIGINT", () => shutdown(server,"SIGINT"));
 process.on("SIGTERM", () => shutdown(server,"SIGTERM"));
