@@ -1,13 +1,53 @@
-DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS country;
+DROP TABLE IF EXISTS language;
+DROP TABLE IF EXISTS localization;
+DROP TABLE IF EXISTS news_day;
+DROP TABLE IF EXISTS article;
 
-CREATE TABLE users (
-    id         SERIAL NOT NULL,
-    unique_id  VARCHAR NOT NULL,
-    username   VARCHAR NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id, unique_id)
+CREATE TABLE country(
+    id VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text UNIQUE,
+    name VARCHAR NOT NULL,
+    locale_code VARCHAR NOT NULL,
+    PRIMARY KEY (id)
 );
 
-INSERT INTO users (unique_id, username) VALUES 
-('9ac307f5-f85b-4b45-a990-743fa0d1e59c', 'q'),
-('8c23f644-58af-4be5-abcb-5ffe2982fa99', 'qw');
+CREATE TABLE language(
+    id VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text UNIQUE,
+    name VARCHAR NOT NULL,
+    language_code VARCHAR NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE localization(
+    id VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text UNIQUE,
+    language_id VARCHAR(36) NOT NULL,
+    key VARCHAR NOT NULL,
+    value TEXT NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (language_id) REFERENCES language(id)
+);
+
+CREATE TABLE news_day(
+    id VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text UNIQUE,
+    published_at TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE article(
+    id VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text UNIQUE,
+    news_day_id VARCHAR(36) NOT NULL,
+    language_id VARCHAR(36) NOT NULL,
+    country_id VARCHAR(36) NOT NULL,
+    published_at TIMESTAMPTZ NOT NULL,
+    title VARCHAR NOT NULL,
+    description TEXT NOT NULL,
+    keywords TEXT NOT NULL,
+    snippet TEXT NOT NULL,
+    url VARCHAR NOT NULL,
+    imageUrl VARCHAR NOT NULL,
+    source VARCHAR NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (news_day_id) REFERENCES news_day(id),
+    FOREIGN KEY (language_id) REFERENCES language(id),
+    FOREIGN KEY (country_id) REFERENCES country(id)
+);
