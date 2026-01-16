@@ -1,6 +1,6 @@
 {
   "name": "typescript_api_tosh_politico",
-  "version": "0.0.1",
+  "version": "v0.0.1",
   "private": true,
   "scripts": {
     "download": "npm install .",
