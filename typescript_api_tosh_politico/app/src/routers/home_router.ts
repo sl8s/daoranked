@@ -1,4 +1,5 @@
 import express, { Request, Response } from "express";
+import packageJson from "../../package.json";
 
 const router = express.Router();
 
@@ -68,6 +69,7 @@ function homeRouter(_req: Request, res: Response): void {
             }
         ],
         // Router: /
+        "version" : packageJson.version,
         "descriptions_project" : [
             "Receive political news from over 40 countries, without the author's subjective opinion, and draw your own conclusions.",
             "Erhalten Sie politische Nachrichten aus über 40 Ländern, ohne die subjektive Meinung des Autors, und ziehen Sie Ihre eigenen Schlüsse.",
