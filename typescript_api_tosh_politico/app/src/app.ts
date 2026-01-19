@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 import path from "path";
 import { Server } from "http";
 import { shutdown, launch } from "./utilities/server_methods";
-import exampleRouter from "./routers/example_router";
 import homeRouter from "./routers/home_router";
 import checkDBSRouter from "./routers/check_dbs_router";
 
@@ -20,7 +19,6 @@ application.use(cors({
 }));
 application.use(express.json());
 application.use(express.urlencoded({ extended: true }));
-application.use("/", exampleRouter);
 application.use("/", homeRouter);
 application.use("/", checkDBSRouter);
 const server: Server = application.listen(port, () => launch(port));
