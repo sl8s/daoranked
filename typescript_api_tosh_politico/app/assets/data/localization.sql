@@ -106,77 +106,77 @@ SELECT id, 'description_project', 'Получайте политические �
 INSERT INTO localization (language_id, key, value)
 SELECT id, 'description_project', 'Отримуйте політичні новини з понад 40 країн без субєктивної думки автора та робіть власні висновки.' FROM language WHERE language_code = 'uk';
 
-/* endpoint_latest */
+/* endpoint_v1_latest */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_latest', '/latest' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_v1_latest', '/v1/latest' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_latest', '/de/latest' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_v1_latest', '/v1/de/latest' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_latest', '/fr/latest' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_v1_latest', '/v1/fr/latest' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_latest', '/ru/latest' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_v1_latest', '/v1/ru/latest' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_latest', '/uk/latest' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_v1_latest', '/v1/uk/latest' FROM language WHERE language_code = 'uk';
 
-/* endpoint_description_latest */
+/* endpoint_description_v1_latest */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_latest', 'Get the latest news, and on this site the latest news is the previous day. Example: Today is 01/15/2026, which means it will show news for 01/14/2026' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_description_v1_latest', 'Get the latest news, and on this site the latest news is the previous day. Example: Today is 01/15/2026, which means it will show news for 01/14/2026' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_latest', 'Hier erhalten Sie die aktuellsten Nachrichten. Auf dieser Seite werden immer die Nachrichten vom Vortag angezeigt. Beispiel: Heute ist der 15.01.2026, daher werden die Nachrichten vom 14.01.2026 angezeigt.' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_description_v1_latest', 'Hier erhalten Sie die aktuellsten Nachrichten. Auf dieser Seite werden immer die Nachrichten vom Vortag angezeigt. Beispiel: Heute ist der 15.01.2026, daher werden die Nachrichten vom 14.01.2026 angezeigt.' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_latest', 'Consultez les dernières actualités. Sur ce site, les actualités affichées sont celles de la veille. Exemple: si nous sommes le 15/01/2026, les actualités affichées datent du 14/01/2026.' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_description_v1_latest', 'Consultez les dernières actualités. Sur ce site, les actualités affichées sont celles de la veille. Exemple: si nous sommes le 15/01/2026, les actualités affichées datent du 14/01/2026.' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_latest', 'Получайте самые свежие новости, и на этом сайте самые свежие новости — это новости за предыдущий день. Например: сегодня 15.01.2026, а это значит, что будут показаны новости за 14.01.2026.' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_description_v1_latest', 'Получайте самые свежие новости, и на этом сайте самые свежие новости — это новости за предыдущий день. Например: сегодня 15.01.2026, а это значит, что будут показаны новости за 14.01.2026.' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_latest', 'Отримуйте останні новини, а на цьому сайті останні новини – за попередній день. Наприклад: Сьогодні 15.01.2026, це означає, що будуть показані новини за 14.01.2026.' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_description_v1_latest', 'Отримуйте останні новини, а на цьому сайті останні новини – за попередній день. Наприклад: Сьогодні 15.01.2026, це означає, що будуть показані новини за 14.01.2026.' FROM language WHERE language_code = 'uk';
 
-/* endpoint_date */
+/* endpoint_v1_date */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_date', '/{date}' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_v1_date', '/v1/date/{date}' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_date', '/de/{date}' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_v1_date', '/v1/de/date/{date}' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_date', '/fr/{date}' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_v1_date', '/v1/fr/date/{date}' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_date', '/ru/{date}' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_v1_date', '/v1/ru/date/{date}' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_date', '/uk/{date}' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_v1_date', '/v1/uk/date/{date}' FROM language WHERE language_code = 'uk';
 
-/* endpoint_description_date */
+/* endpoint_description_v1_date */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_date', 'Get news for a specific date. Example: /01-14-2026, which means using the pattern /mm-dd-yyyy' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_description_v1_date', 'Get news for a specific date. Example: /01-14-2026, which means using the pattern /mm-dd-yyyy' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_date', 'Nachrichten für ein bestimmtes Datum abrufen. Beispiel: /01-14-2026, was dem Format /mm-dd-yyyy entspricht.' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_description_v1_date', 'Nachrichten für ein bestimmtes Datum abrufen. Beispiel: /01-14-2026, was dem Format /mm-dd-yyyy entspricht.' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_date', 'Obtenez les actualités pour une date précise. Exemple : /01-14-2026, ce qui correspond au format /mm-dd-yyyy' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_description_v1_date', 'Obtenez les actualités pour une date précise. Exemple : /01-14-2026, ce qui correspond au format /mm-dd-yyyy' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_date', 'Получайте новости за определённую дату. Например: /01-14-2026, что означает использование шаблона /мм-дд-гггг' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_description_v1_date', 'Получайте новости за определённую дату. Например: /01-14-2026, что означает использование шаблона /мм-дд-гггг' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_date', 'Отримувати новини за певну дату. Приклад: /01-14-2026, що означає використання шаблону /mm-dd-yyyy' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_description_v1_date', 'Отримувати новини за певну дату. Приклад: /01-14-2026, що означає використання шаблону /mm-dd-yyyy' FROM language WHERE language_code = 'uk';
 
-/* endpoint_history */
+/* endpoint_v1_history */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_history', '/history' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_v1_history', '/v1/history' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_history', '/de/history' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_v1_history', '/v1/de/history' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_history', '/fr/history' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_v1_history', '/v1/fr/history' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_history', '/ru/history' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_v1_history', '/v1/ru/history' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_history', '/uk/history' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_v1_history', '/v1/uk/history' FROM language WHERE language_code = 'uk';
 
-/* endpoint_description_history */
+/* endpoint_description_v1_history */
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_history', 'Get news for the last 7 days' FROM language WHERE language_code = 'en';
+SELECT id, 'endpoint_description_v1_history', 'Get news for the last 7 days' FROM language WHERE language_code = 'en';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_history', 'Nachrichten der letzten 7 Tage' FROM language WHERE language_code = 'de';
+SELECT id, 'endpoint_description_v1_history', 'Nachrichten der letzten 7 Tage' FROM language WHERE language_code = 'de';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_history', 'Consultez les actualités des 7 derniers jours' FROM language WHERE language_code = 'fr';
+SELECT id, 'endpoint_description_v1_history', 'Consultez les actualités des 7 derniers jours' FROM language WHERE language_code = 'fr';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_history', 'Получите новости за последние 7 дней.' FROM language WHERE language_code = 'ru';
+SELECT id, 'endpoint_description_v1_history', 'Получите новости за последние 7 дней.' FROM language WHERE language_code = 'ru';
 INSERT INTO localization (language_id, key, value)
-SELECT id, 'endpoint_description_history', 'Отримуйте новини за останні 7 днів' FROM language WHERE language_code = 'uk';
+SELECT id, 'endpoint_description_v1_history', 'Отримуйте новини за останні 7 днів' FROM language WHERE language_code = 'uk';
 
 /* locale_code_us */
 INSERT INTO localization (language_id, key, value)
