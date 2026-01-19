@@ -6,7 +6,7 @@ const router = express.Router();
 function homeRouter(_req: Request, res: Response): void {
     res.status(200).json({
         // Router: /v1/latest AND Router: /v1/date/{date}
-        "publishedAt" : "01-15-2012",
+        "Published At" : "01-15-2012",
         "United State America" : [
             {
                 "title" : ""
@@ -77,7 +77,7 @@ function homeRouter(_req: Request, res: Response): void {
             "Получайте политические новости из более чем 40 стран, без субъективного мнения автора, и делайте собственные выводы.",
             "Отримуйте політичні новини з понад 40 країн без суб'єктивної думки автора та робіть власні висновки."
         ],
-        "v1 - endpoints" : [
+        "v1_endpoints" : [
             {
                 "endpoint" : "/v1/latest",
                 "description" : "Get the latest news, and on this site the latest news is the previous day. Example: Today is 01/15/2026, which means it will show news for 01/14/2026"
