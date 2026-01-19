@@ -1,0 +1,21 @@
+import DB from "../db";
+import ArrayDB from "../array_db";
+import DBWrapper from "./db_wrapper";
+import { BaseArrayModelWrapper } from "smvp_typescript";
+
+class ArrayDBWrapper extends BaseArrayModelWrapper {
+    public constructor(arrayMap: Array<Record<string,any>>) {
+        super(arrayMap);
+    }
+    
+    public override fromArrayMap(): ArrayDB<DB> {
+        const arrayModel = new Array<DB>();
+        for(const itemMap of this.arrayMap) {
+            const modelWrapper = new DBWrapper(itemMap);
+            arrayModel.push(modelWrapper.fromMap());
+        }
+        return new ArrayDB(arrayModel);
+    }
+}
+
+export default ArrayDBWrapper;
