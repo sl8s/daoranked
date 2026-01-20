@@ -5,7 +5,7 @@ class LocalizationFromKeyByKeyIterator<T extends Localization> extends BaseModel
     public readonly key: string;
 
     public constructor(key: string) {
-        super(0);
+        super();
         this.key = key;
     }
 

@@ -33,7 +33,7 @@ async function homeRouter(_req: Request, res: Response): Promise<void> {
     }
     const arrayLocalization = resultArrayLocalization.data!.fromArrayMap();
     const arrayLocalizationForJSONKeyDescriptionsProject = arrayLocalization.clone();
-    arrayLocalizationForJSONKeyDescriptionsProject.sortUsingIterator(new LocalizationFromKeyByKeyIterator("description_project"));
+    arrayLocalizationForJSONKeyDescriptionsProject.sort(new LocalizationFromKeyByKeyIterator("description_project"));
     const arrayLanguage = resultArrayLanguage.data!.fromArrayMap();
     // iterator JSONKeyDescriptionsProject
     const arrayLocalizationForJSONKeyV1 = arrayLocalization?.clone();
