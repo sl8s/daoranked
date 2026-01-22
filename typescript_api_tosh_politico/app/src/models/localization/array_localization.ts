@@ -29,6 +29,45 @@ class ArrayLocalization<T extends Localization> extends BaseArrayModel<T> {
         }
         return "ArrayLocalization(arrayModel: [" + str + "])";
     }
+
+    public getArrayValue(): Array<string> {
+        const arrayValue = new Array<string>();
+        for(const itemModel of this.arrayModel) {
+            arrayValue.push(itemModel.value);
+        }
+        return arrayValue;
+    }
+
+    public sortFromArrayLanguageIdByLanguageId(arrayLanguageId: Array<string>): void {
+        if(this.arrayModel.length <= 0 || arrayLanguageId.length <= 0) {
+            return;
+        }
+        const newArrayModel = new Array<T>();
+        for(const itemLanguageId of arrayLanguageId) {
+            for(const itemModel of this.arrayModel) {
+                if(itemModel.languageId === itemLanguageId) {
+                    newArrayModel.push(itemModel.clone() as T);
+                    continue;
+                }
+            }
+        }
+        this.arrayModel.splice(0, this.arrayModel.length);
+        this.addFromArray(newArrayModel);
+    }
+
+    public sortFromKeyByKey(key: string): void {
+        if(this.arrayModel.length <= 0) {
+            return;
+        }
+        let iteration = 0;
+        while(iteration < this.arrayModel.length) {
+            if(this.arrayModel[iteration].key !== key) {
+                this.arrayModel.splice(iteration,1);
+                continue;
+            }
+            iteration++;
+        }
+    }
 }
 
 export default ArrayLocalization;
