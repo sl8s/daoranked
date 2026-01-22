@@ -15,7 +15,7 @@ async function checkDBSRouter(_req: Request, res: Response): Promise<void> {
     }
     res.status(200).json({
         "timestamp" : new Date().toLocaleString(),
-        "dbs" : resultArrayDB.data?.fromArrayMap().toArrayMap()
+        "dbs" : resultArrayDB.data!.fromArrayMap().toArrayMap()
     });
 }
 
