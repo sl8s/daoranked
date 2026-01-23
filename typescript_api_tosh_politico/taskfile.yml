@@ -11,6 +11,7 @@ tasks:
   npm:build:
     dir: "{{.app_directory}}"
     cmds:
+      - rm -rf ./build
       - npm run build
   npm:test:
     dir: "{{.app_directory}}"
