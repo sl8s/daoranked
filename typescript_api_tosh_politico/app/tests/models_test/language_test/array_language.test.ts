@@ -1,0 +1,12 @@
+import { expect, test, describe } from "vitest";
+import ArrayLanguage from "../../../src/models/language/array_language";
+import Language from "../../../src/models/language/language";
+
+describe("ArrayLanguage", () => {
+  test("getArrayId()", () => {
+    const arrayLanguage = new ArrayLanguage([
+      new Language("b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "English", "en")
+    ]);
+    expect(["b7f4d776-a2ce-4572-ba07-1b4bc5f4c583"]).toStrictEqual(arrayLanguage.getArrayId());
+  });
+});
