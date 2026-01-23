@@ -1,16 +1,131 @@
 import { expect, test, describe } from "vitest"
+import Algorithms from "../../src/utilities/algorithms";
 
-describe("sum function", () => {
-  test("adds 1 + 2 to equal 3", () => {
-    expect(2+1).toBe(3);
+describe("Algorithms", () => {
+  test("getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>)", () => {
+    // First
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      []
+    ])).toStrictEqual([]);
+    // Second
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+        "/latest",
+        "/de/latest"
+      ],
+      [
+        "Description Endpoint Latest English",
+        "Description Endpoint Latest Deutsch",
+      ],
+      [
+        "/history",
+        "/de/history"
+      ],
+    ])).toStrictEqual([
+      {
+        "endpoint" : "/latest",
+        "description" : "Description Endpoint Latest English"
+      },
+      {
+        "endpoint" : "/de/latest",
+        "description" : "Description Endpoint Latest Deutsch"
+      },
+    ]);
+    // Third
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+      ],
+      [
+        "Description Endpoint Latest English",
+      ],
+    ])).toStrictEqual([]);
+     // Fourth
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+        "/latest",
+      ],
+      [
+      ],
+    ])).toStrictEqual([]);
+    // Fifth
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+        "/latest",
+        "/de/latest",
+        "/fr/latest"
+      ],
+      [
+        "Description Endpoint Latest English",
+      ],
+    ])).toStrictEqual([
+      {
+        "endpoint" : "/latest",
+        "description" : "Description Endpoint Latest English"
+      }
+    ]);
+    // Sixth
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+        "/latest",
+      ],
+      [
+        "Description Endpoint Latest English",
+        "Description Endpoint Latest Deutsch",
+        "Description Endpoint Latest French",
+      ],
+    ])).toStrictEqual([
+      {
+        "endpoint" : "/latest",
+        "description" : "Description Endpoint Latest English"
+      },
+    ]);
+    // Seventh
+    expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([
+      [
+        "/latest",
+        "/de/latest"
+      ],
+      [
+        "Description Endpoint Latest English",
+        "Description Endpoint Latest Deutsch"
+      ],
+      [
+        "/history",
+        "/de/history"
+      ],
+      [
+        "Description Endpoint History English",
+        "Description Endpoint History Deutsch"
+      ],
+    ])).toStrictEqual([
+      {
+        "endpoint" : "/latest",
+        "description" : "Description Endpoint Latest English"
+      },
+      {
+        "endpoint" : "/de/latest",
+        "description" : "Description Endpoint Latest Deutsch"
+      },
+      {
+        "endpoint" : "/history",
+        "description" : "Description Endpoint History English"
+      },
+      {
+        "endpoint" : "/de/history",
+        "description" : "Description Endpoint History Deutsch"
+      },
+    ]);
   });
-  
-  test("adds 0 + 0 to equal 0", () => {
-    expect(0 + 0).toBe(0);
-  });
-  
-  test("adds -1 + 1 to equal 0", () => {
-    expect(-1+1).toBe(0);
+
+  test("deleteFromArrayAndDifference(array: Array<any>, difference: number)", () => {
+     // First
+     const arrayFirst = new Array<string>("1", "2");
+     Algorithms.deleteFromArrayAndDifference(arrayFirst,2);
+     expect(arrayFirst.length).toBe(2);
+     // Second
+     const arraySecond = new Array<string>("1", "2", "3");
+     Algorithms.deleteFromArrayAndDifference(arraySecond,2);
+     expect(arraySecond.length).toBe(1);
+     expect(arraySecond[0]).toBe("1");
   });
 });
-  
