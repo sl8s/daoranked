@@ -24,7 +24,7 @@ CREATE TABLE localization(
     key VARCHAR NOT NULL,
     value TEXT NOT NULL,
     PRIMARY KEY (id),
-    FOREIGN KEY (language_id) REFERENCES language(id)
+    FOREIGN KEY (language_id) REFERENCES language(id) ON DELETE CASCADE
 );
 
 CREATE TABLE news_day(
@@ -47,7 +47,7 @@ CREATE TABLE article(
     imageUrl VARCHAR NOT NULL,
     source VARCHAR NOT NULL,
     PRIMARY KEY (id),
-    FOREIGN KEY (news_day_id) REFERENCES news_day(id),
-    FOREIGN KEY (language_id) REFERENCES language(id),
-    FOREIGN KEY (country_id) REFERENCES country(id)
+    FOREIGN KEY (news_day_id) REFERENCES news_day(id) ON DELETE CASCADE,
+    FOREIGN KEY (language_id) REFERENCES language(id) ON DELETE CASCADE,
+    FOREIGN KEY (country_id) REFERENCES country(id) ON DELETE CASCADE
 );
