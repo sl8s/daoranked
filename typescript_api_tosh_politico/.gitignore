@@ -1,6 +1,8 @@
 .idea/
 .DS_Store
 .env
+.env.dev
+.env.prod
 /app/build/
 /app/node_modules/
 /app/package-lock.json
