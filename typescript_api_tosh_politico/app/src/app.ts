@@ -13,7 +13,7 @@ import v1HistoryRouter from "./routers/v1_history_router";
 dotenv.config({ path: path.resolve(process.cwd(), "..", ".env") });
 
 const application: Application = express();
-const port: number = Number(process.env.APP_PORT) || 0;
+const port: number = Number(process.env.PORT) || 3000;
 
 application.use(cors({
     methods: ["GET"],
