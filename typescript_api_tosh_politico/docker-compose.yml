@@ -37,7 +37,7 @@ services:
     depends_on:
       - postgres
     ports:
-      - ${APP_PORT}:${APP_PORT}
+      - ${PORT:-3000}:${PORT:-3000}
     volumes:
       - ./app/src:/api/app/src
 
