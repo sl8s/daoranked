@@ -1,16 +1,12 @@
 import cors from "cors";
 import express, { Application } from "express";
-import dotenv from "dotenv";
-import path from "path";
 import { Server } from "http";
-import { shutdown, launch } from "./utilities/server_methods";
-import homeRouter from "./routers/home_router";
 import checkDBSRouter from "./routers/check_dbs_router";
-import v1LatestRouter from "./routers/v1_latest_router";
+import homeRouter from "./routers/home_router";
 import v1DateRouter from "./routers/v1_date_router";
 import v1HistoryRouter from "./routers/v1_history_router";
-
-dotenv.config({ path: path.resolve(process.cwd(), "..", ".env") });
+import v1LatestRouter from "./routers/v1_latest_router";
+import { launch, shutdown } from "./utilities/server_methods";
 
 const application: Application = express();
 const port: number = Number(process.env.PORT) || 3000;

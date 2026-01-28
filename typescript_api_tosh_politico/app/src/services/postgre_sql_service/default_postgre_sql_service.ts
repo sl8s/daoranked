@@ -32,6 +32,15 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
         if(this.client != null) {
             return;
         }
+        const databaseUrl = process.env.POSTGRES_DATABASE_URL;
+        if(databaseUrl) {
+            this.client = new Client({
+                connectionString: databaseUrl,
+                client_encoding: "UTF8"
+            });
+            await this.client.connect();
+            return;
+        }
         this.client = new Client({
             host: process.env.DB_DEPENDENCY_NAME,
             user: process.env.POSTGRES_USER,
