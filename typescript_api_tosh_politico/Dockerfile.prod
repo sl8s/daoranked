@@ -1,4 +1,5 @@
 FROM node:24
+ENV TZ=UTC
 WORKDIR /api
 COPY . .
 WORKDIR /api/app
