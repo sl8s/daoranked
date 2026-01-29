@@ -1,0 +1,28 @@
+# name: Deploy API to Heroku
+# run-name: ${{ github.actor }}
+# on:
+#   workflow_dispatch:
+# jobs:
+#   task:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Install Heroku CLI
+#         run: |
+#           curl https://cli-assets.heroku.com/install.sh | sh
+#       - name: Prepare Dockerfile
+#         run: | 
+#           mv packages/app/Dockerfile.prod packages/app/Dockerfile
+#       - uses: akhileshns/heroku-deploy@v3.14.15
+#         with:
+#           heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+#           heroku_app_name: "YOUR APP's NAME" #Must be unique in Heroku
+#           heroku_email: "YOUR EMAIL"
+#           appdir: "packages/app"
+#           usedocker: true
+#           docker_build_args: |
+#             NODE_ENV
+#             SECRET_KEY
+#         env:
+#           NODE_ENV: production
+#           SECRET_KEY: ${{ secrets.MY_SECRET_KEY }}
