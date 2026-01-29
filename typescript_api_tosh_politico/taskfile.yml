@@ -17,6 +17,10 @@ tasks:
     dir: "{{.app_directory}}"
     cmds:
       - npm run test
+  npm:script:generated_political_news_json:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run script:generated_political_news_json
   docker:run:dev:
     cmds:
       - docker-compose -f docker-compose.dev.yml --env-file .env.dev down
