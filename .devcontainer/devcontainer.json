@@ -10,7 +10,8 @@
     "ADMINER_PORT": "${localEnv:ADMINER_PORT}",
     "TOKEN_FROM_API_FREE_DEEPL_COM": "${localEnv:TOKEN_FROM_API_FREE_DEEPL_COM}",
     "TOKEN_FROM_API_THENEWSAPI_COM": "${localEnv:TOKEN_FROM_API_THENEWSAPI_COM}",
-    "POSTGRES_DATABASE_URL": "${localEnv:POSTGRES_DATABASE_URL}"
+    "POSTGRES_DATABASE_URL": "${localEnv:POSTGRES_DATABASE_URL}",
+    "PORT": "${localEnv:PORT}"
   },
   "postCreateCommand": "./.devcontainer/generate_env.sh"
 }
