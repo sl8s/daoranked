@@ -1,0 +1,12 @@
+[
+    {
+        "id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
+        "name" : "English",
+        "language_code" : "en"
+    },
+    {
+        "id" : "2138fdbb-c4fc-47ed-870d-f01c5a698d04",
+        "name" : "Русский",
+        "language_code" : "ru"
+    }
+]
