@@ -1,0 +1,4 @@
+function generatedPoliticalNewsJsonScript(): void {
+}
+
+generatedPoliticalNewsJsonScript();

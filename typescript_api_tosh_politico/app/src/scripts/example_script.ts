@@ -1,0 +1,4 @@
+function exampleScript(): void {
+}
+
+exampleScript();
