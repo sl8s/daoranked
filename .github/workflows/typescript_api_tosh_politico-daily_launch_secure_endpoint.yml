@@ -1,0 +1,15 @@
+# name: Trigger External Script
+# run-name: ${{ github.actor }}
+# on:
+#   schedule:
+#     - cron: '0 0 * * *'  # Runs daily at midnight UTC
+#   workflow_dispatch:  # Allows manual triggering too
+# jobs:
+#   task:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Trigger script via API
+#         run: |
+#           curl -X POST https://your-api.com/run-script \
+#             -H "Authorization: Bearer ${{ secrets.API_TOKEN }}"
