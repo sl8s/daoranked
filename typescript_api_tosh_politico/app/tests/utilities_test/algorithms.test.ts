@@ -2,6 +2,11 @@ import { expect, test, describe } from "vitest"
 import Algorithms from "../../src/utilities/algorithms";
 
 describe("Algorithms", () => {
+  test("getFormattedDateForPreviousDayFromTemplate(template: string)", () => {
+    const str: string = Algorithms.getFormattedDateForPreviousDayFromTemplate("YYYY-MM-DD");
+    expect(str.split("-").length).toBe(3);
+  });
+
   test("getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>)", () => {
     // First
     expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([

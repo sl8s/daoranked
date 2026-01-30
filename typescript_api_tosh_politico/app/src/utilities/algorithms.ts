@@ -1,5 +1,13 @@
+import dayjs from "dayjs";
+
 class Algorithms {
     private constructor() {
+    }
+    
+    public static getFormattedDateForPreviousDayFromTemplate(template: string): string {
+        const now: number = Date.now();
+        const previousDay: number = now - 86400000;
+        return dayjs(previousDay).format(template); 
     }
 
     public static getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>): Array<Record<string, any>> {
