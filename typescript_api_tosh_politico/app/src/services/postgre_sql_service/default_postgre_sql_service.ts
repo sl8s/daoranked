@@ -29,7 +29,7 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
     }
 
     public override async connect(): Promise<void> {
-        if(this.client != null) {
+        if(this.client !== null) {
             return;
         }
         const databaseUrl = process.env.POSTGRES_DATABASE_URL;
@@ -53,7 +53,10 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
     }
 
     public override async disconnect(): Promise<void> {
-        await this.client?.end();
+        if(this.client === null) {
+            return;
+        }
+        await this.client.end();
         this.client = null;
     }
 }
