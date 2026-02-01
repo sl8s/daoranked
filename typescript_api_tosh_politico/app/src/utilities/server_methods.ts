@@ -3,7 +3,7 @@ import { debugPrint } from "smvp_typescript";
 import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
 
 export async function launch(port: number): Promise<void> {
-  await DefaultPostgreSQLService.instance.connect();
+  await DefaultPostgreSQLService.instance.connect({});
   debugPrint("Server running on: " + port);
 }
 

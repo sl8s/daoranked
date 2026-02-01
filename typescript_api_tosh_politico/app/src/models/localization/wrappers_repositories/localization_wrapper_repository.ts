@@ -16,9 +16,9 @@ class LocalizationWrapperRepository<T extends LocalizationWrapper, Y extends Arr
 
     public async getArrayLocalizationFromPostgreSQLServiceByArrayKeys(arrayKeys: Array<string>): Promise<ResultArrayModelWrapper<Y>> {
         try {
-            const resultSqlQuery = await this.basePostgreSQLService
-                .getClient()
-                ?.query("SELECT * FROM localization WHERE key IN ($1)", [ arrayKeys ]);
+            const resultSqlQuery = await this.basePostgreSQLService.request(async (clientBase) => {
+                return await clientBase.query("SELECT * FROM localization WHERE key IN ($1)", [ arrayKeys ]);
+            });
             if((resultSqlQuery?.rows.length ?? 0) <= 0) {
                 return ResultArrayModelWrapper.success(new ArrayLocalizationWrapper([]) as Y);
             }

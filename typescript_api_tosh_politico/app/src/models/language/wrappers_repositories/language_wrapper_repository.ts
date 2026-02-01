@@ -16,9 +16,9 @@ class LanguageWrapperRepository<T extends LanguageWrapper, Y extends ArrayLangua
 
     public async getArrayLanguageFromPostgreSQLServiceWhereSortedByLanguageCode(): Promise<ResultArrayModelWrapper<Y>> {
         try {
-            const resultSqlQuery = await this.basePostgreSQLService
-                .getClient()
-                ?.query("SELECT * FROM language ORDER BY language_code");
+            const resultSqlQuery = await this.basePostgreSQLService.request(async (clientBase) => {
+                return await clientBase.query("SELECT * FROM language ORDER BY language_code");
+            });
             if((resultSqlQuery?.rows.length ?? 0) <= 0) {
                 return ResultArrayModelWrapper.success(new ArrayLanguageWrapper([]) as Y);
             }

@@ -1,6 +1,6 @@
-import { Client } from "pg";
-import BasePostgreSQLService from "./base_postgre_sql_service";
+import { ClientBase, Client } from "pg";
 import { EnumGuilty, LocalException, Result } from "smvp_typescript";
+import BasePostgreSQLService from "./base_postgre_sql_service";
 
 class DefaultPostgreSQLService extends BasePostgreSQLService {
     public static readonly instance = new DefaultPostgreSQLService();
@@ -9,10 +9,6 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
     private constructor() {
         super();
         this.client = null;
-    }
-
-    public override getClient(): Client | null {
-        return this.client;
     }
 
     public override async isDBAlive(): Promise<Result> {
@@ -28,7 +24,7 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
         }
     }
 
-    public override async connect(): Promise<void> {
+    public override async connect(_map: Record<string,any>): Promise<void> {
         if(this.client !== null) {
             return;
         }
@@ -58,6 +54,17 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
         }
         await this.client.end();
         this.client = null;
+    }
+
+    public override async request<T>(callback: (clientBase: ClientBase) => Promise<T>): Promise<T> {
+        if(this.client === null) {
+            throw new LocalException(
+                "DefaultPostgreSQLService",
+                "DB is dead",
+                EnumGuilty.developer,
+                "this.client = null. Fix please !!!");
+        }
+        return await callback(this.client);
     }
 }
 
