@@ -2,11 +2,15 @@ import express, { Request, Response } from "express";
 import { ExceptionAdapter } from "smvp_typescript";
 import DBWrapperRepository from "../models/db/wrappers_repositories/db_wrapper_repository";
 import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
+import PoolPostgreSQLService from "../services/postgre_sql_service/pool_postgre_sql_service";
 
 const router = express.Router();
 
 async function checkDBSRouter(_req: Request, res: Response): Promise<void> {
-    const dbWrapperRepository = new DBWrapperRepository([DefaultPostgreSQLService.instance]);
+    const dbWrapperRepository = new DBWrapperRepository([
+        DefaultPostgreSQLService.instance,
+        PoolPostgreSQLService.instance
+    ]);
     const resultArrayDB = await dbWrapperRepository.getArrayDBFromArrayPostgreSQLServiceThatDatabasesAreAlive();
     const hasExceptionInTheResultArrayDB = resultArrayDB.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayDB) {
