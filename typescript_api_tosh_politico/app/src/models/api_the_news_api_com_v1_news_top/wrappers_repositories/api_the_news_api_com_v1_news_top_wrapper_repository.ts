@@ -1,6 +1,7 @@
 import { BaseModelWrapperRepository, EnumGuilty, LocalException, NetworkException, ResultArrayModelWrapper } from "smvp_typescript";
 import APITheNewsAPIComV1NewsTopWrapper from "../wrappers/api_the_news_api_com_v1_news_top_wrapper";
 import ArrayAPITheNewsAPIComV1NewsTopWrapper from "../wrappers/array_api_the_news_api_com_v1_news_top_wrapper";
+import Algorithms from "../../../utilities/algorithms";
 
 class APITheNewsAPIComV1NewsTopWrapperRepository<T extends APITheNewsAPIComV1NewsTopWrapper, Y extends ArrayAPITheNewsAPIComV1NewsTopWrapper> extends BaseModelWrapperRepository {
     public constructor() {
@@ -23,12 +24,18 @@ class APITheNewsAPIComV1NewsTopWrapperRepository<T extends APITheNewsAPIComV1New
                 {
                     method: "GET"
                 });
-                if(response.status !== 200 && (arrayLocaleCode.length - 1) > i) {
+                if(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(
+                    response.status,
+                    arrayLocaleCode.length,
+                    i))
+                {
                     continue;
                 }
-                if(response.status !== 200 
-                    && (arrayLocaleCode.length - 1) <= i 
-                    && arrayMap.length <= 0)
+                if(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(
+                    response.status,
+                    arrayLocaleCode.length,
+                    i,
+                    arrayMap.length))
                 {
                     throw NetworkException.fromSourceAndKeyAndStatusCode(
                         "APITheNewsAPIComV1NewsTopWrapperRepository",
