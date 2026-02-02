@@ -133,4 +133,24 @@ describe("Algorithms", () => {
      expect(arraySecond.length).toBe(1);
      expect(arraySecond[0]).toBe("1");
   });
+
+  test("isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(statusCode: number, lengthByArray: number, iteration: number)", () => {
+    // First
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(200,2,0)).toBe(false);
+    // Second
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(404,2,1)).toBe(false);
+    // Third
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(404,2,0)).toBe(true);
+  });
+
+  test("isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(statusCode: number, lengthByArray: number, iteration: number, lengthByNewArray: number)", () => {
+    // First
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(200,2,1,0)).toBe(false);
+    // Second
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(404,2,0,0)).toBe(false);
+    // Third
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(404,2,1,1)).toBe(false);
+    // Fourth
+    expect(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(404,2,1,0)).toBe(true);
+  });
 });

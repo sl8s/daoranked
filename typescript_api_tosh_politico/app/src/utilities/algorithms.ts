@@ -58,6 +58,14 @@ class Algorithms {
             iteration++;
         }
     }
+
+    public static isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(statusCode: number, lengthByArray: number, iteration: number): boolean {
+        return statusCode !== 200 && (lengthByArray - 1) > iteration;
+    }
+
+    public static isStatusCodeNotEqualsTwoHundredAndLengthByArrayLessThanOrEqualIterationAndLengthByNewArrayLessThanOrEqualZero(statusCode: number, lengthByArray: number, iteration: number, lengthByNewArray: number): boolean {
+        return statusCode !== 200 && (lengthByArray - 1) <= iteration && lengthByNewArray <= 0;
+    }
 }
 
 export default Algorithms;
