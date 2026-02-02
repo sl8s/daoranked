@@ -13,7 +13,9 @@ class DefaultPostgreSQLService extends BasePostgreSQLService {
 
     public override async isDBAlive(): Promise<Result> {
         try {
-            await this.client!.query("SELECT 1");
+            await this.request(async (clientBase) => {
+                return await clientBase.query("SELECT 1");
+            });
             return Result.success();
         } catch(exception: any) {
             return Result.exception(new LocalException(
