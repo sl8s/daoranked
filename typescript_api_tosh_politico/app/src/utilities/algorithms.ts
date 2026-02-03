@@ -4,9 +4,8 @@ class Algorithms {
     private constructor() {
     }
     
-    public static getFormattedDateForPreviousDayFromTemplate(template: string): string {
-        const now: number = Date.now();
-        const previousDay: number = now - 86400000;
+    public static getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds: number, template: string): string {
+        const previousDay: number = milliseconds - 86400000;
         return dayjs(previousDay).format(template); 
     }
 

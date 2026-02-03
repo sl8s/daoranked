@@ -2,9 +2,18 @@ import { expect, test, describe } from "vitest"
 import Algorithms from "../../src/utilities/algorithms";
 
 describe("Algorithms", () => {
-  test("getFormattedDateForPreviousDayFromTemplate(template: string)", () => {
-    const str: string = Algorithms.getFormattedDateForPreviousDayFromTemplate("YYYY-MM-DD");
-    expect(str.split("-").length).toBe(3);
+  test("getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds: number, template: string)", () => {
+    const milliseconds = Date.now();
+    const templateYYYYMMDD: string = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds,"YYYY-MM-DD");
+    expect(templateYYYYMMDD.split("-").length).toBe(3);
+    expect(isNaN(Number(templateYYYYMMDD.split("-")[0]))).toBe(false);
+    expect(isNaN(Number(templateYYYYMMDD.split("-")[1]))).toBe(false);
+    expect(isNaN(Number(templateYYYYMMDD.split("-")[2]))).toBe(false);
+    const templateDMMMMYYYY: string = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds,"D MMMM YYYY");
+    expect(templateDMMMMYYYY.split(" ").length).toBe(3);
+    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[0]))).toBe(false);
+    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[1]))).toBe(true);
+    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[2]))).toBe(false);
   });
 
   test("getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>)", () => {
