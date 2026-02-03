@@ -12,9 +12,7 @@ const application: Application = express();
 const port: number = Number(process.env.PORT) || 3000;
 
 application.use(cors({
-    methods: ["GET"],
-    exposedHeaders: ["Content-Length", "ETag"],
-    maxAge: 86400,
+    methods: ["GET"]
 }));
 application.use(express.json());
 application.use(express.urlencoded({ extended: true }));
