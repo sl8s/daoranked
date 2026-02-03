@@ -3,6 +3,7 @@
 .env
 .env.dev
 .env.prod
+/app/tmp/
 /app/build/
 /app/node_modules/
 /app/package-lock.json
