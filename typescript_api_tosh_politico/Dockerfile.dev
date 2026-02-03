@@ -2,5 +2,5 @@ FROM node:24-slim
 WORKDIR /api
 COPY . .
 WORKDIR /api/app
-RUN npm install && npx tsc && npx nodemon -v
-CMD ["npx", "nodemon", "--verbose", "./src/app.ts"]
+RUN npm install && npx tsc
+CMD ["npx", "nodemon", "--watch", "src", "--ext", "ts", "--exec", "npx tsc && node ./build/app.js"]

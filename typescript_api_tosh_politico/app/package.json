@@ -1,13 +1,14 @@
 {
   "name": "typescript_api_tosh_politico",
-  "version": "v0.0.1",
+  "version": "0.0.1",
+  "type": "module",
   "private": true,
   "scripts": {
-    "download": "npm install .",
-    "build": "tsc",
+    "download": "npm install",
+    "build": "npx tsc",
     "test": "npx vitest run",
-    "script:generated_political_news_json": "node ./build/src/scripts/generated_political_news_json_script.js",
-    "test:write_and_read_file_json": "node ./build/src/tests/write_and_read_file_json.js"
+    "script:generated_political_news_json": "node ./build/scripts/generated_political_news_json_script.js",
+    "test:write_and_read_file_json": "node ./build/tests/write_and_read_file_json.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
