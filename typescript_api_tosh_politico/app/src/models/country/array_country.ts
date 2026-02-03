@@ -29,6 +29,14 @@ class ArrayCountry<T extends Country> extends BaseArrayModel<T> {
         }
         return "ArrayCountry(arrayModel: [" + str + "])";
     }
+
+    public getArrayLocaleCode(): Array<string> {
+        const arrayLocaleCode = new Array<string>();
+        for(const itemModel of this.arrayModel) {
+            arrayLocaleCode.push(itemModel.localeCode);
+        }
+        return arrayLocaleCode;
+    }
 }
 
 export default ArrayCountry;
