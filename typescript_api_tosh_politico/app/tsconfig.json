@@ -13,10 +13,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src"],
-  "exclude": [
-    "build",
-    "node_modules",
-    "tests"
-  ]
+  "include": ["src/**/*"]
 }
