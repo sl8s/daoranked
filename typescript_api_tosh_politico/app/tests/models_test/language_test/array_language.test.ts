@@ -1,6 +1,6 @@
 import { expect, test, describe } from "vitest";
-import ArrayLanguage from "../../../src/models/language/array_language";
-import Language from "../../../src/models/language/language";
+import ArrayLanguage from "../../../src/models/language/array_language.js";
+import Language from "../../../src/models/language/language.js";
 
 describe("ArrayLanguage", () => {
   test("getArrayId()", () => {

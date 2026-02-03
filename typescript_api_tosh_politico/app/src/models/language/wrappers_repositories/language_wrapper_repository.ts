@@ -1,7 +1,7 @@
 import { BaseModelWrapperRepository, EnumGuilty, LocalException, ResultArrayModelWrapper } from "smvp_typescript";
-import BasePostgreSQLService from "../../../services/postgre_sql_service/base_postgre_sql_service";
-import ArrayLanguageWrapper from "../wrappers/array_language_wrapper";
-import LanguageWrapper from "../wrappers/language_wrapper";
+import BasePostgreSQLService from "../../../services/postgre_sql_service/base_postgre_sql_service.js";
+import ArrayLanguageWrapper from "../wrappers/array_language_wrapper.js";
+import LanguageWrapper from "../wrappers/language_wrapper.js";
 
 class LanguageWrapperRepository<T extends LanguageWrapper, Y extends ArrayLanguageWrapper> extends BaseModelWrapperRepository {
     protected readonly basePostgreSQLService: BasePostgreSQLService;

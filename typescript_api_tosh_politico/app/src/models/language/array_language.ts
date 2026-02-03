@@ -1,5 +1,5 @@
 import { BaseArrayModel } from "smvp_typescript";
-import Language from "./language";
+import Language from "./language.js";
 
 class ArrayLanguage<T extends Language> extends BaseArrayModel<T> {
     public constructor(arrayModel: Array<T>) {

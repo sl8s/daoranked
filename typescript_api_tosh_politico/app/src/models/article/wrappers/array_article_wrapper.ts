@@ -1,6 +1,6 @@
-import Article from "../article";
-import ArrayArticle from "../array_article";
-import ArticleWrapper from "./article_wrapper";
+import Article from "../article.js";
+import ArrayArticle from "../array_article.js";
+import ArticleWrapper from "./article_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayArticleWrapper extends BaseArrayModelWrapper {

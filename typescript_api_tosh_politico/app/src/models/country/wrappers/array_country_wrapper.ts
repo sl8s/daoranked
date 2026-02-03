@@ -1,6 +1,6 @@
-import Country from "../country";
-import ArrayCountry from "../array_country";
-import CountryWrapper from "./country_wrapper";
+import Country from "../country.js";
+import ArrayCountry from "../array_country.js";
+import CountryWrapper from "./country_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayCountryWrapper extends BaseArrayModelWrapper {

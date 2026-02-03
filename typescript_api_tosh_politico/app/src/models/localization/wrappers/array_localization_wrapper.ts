@@ -1,6 +1,6 @@
-import Localization from "../localization";
-import ArrayLocalization from "../array_localization";
-import LocalizationWrapper from "./localization_wrapper";
+import Localization from "../localization.js";
+import ArrayLocalization from "../array_localization.js";
+import LocalizationWrapper from "./localization_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayLocalizationWrapper extends BaseArrayModelWrapper {

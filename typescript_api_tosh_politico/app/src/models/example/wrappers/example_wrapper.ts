@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import Example from "../example";
+import Example from "../example.js";
 
 class ExampleWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

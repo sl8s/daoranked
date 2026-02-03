@@ -1,10 +1,9 @@
 import express, { Request, Response } from "express";
 import { debugPrintMethod, ExceptionAdapter } from "smvp_typescript";
-import packageJson from "../../package.json";
-import LocalizationWrapperRepository from "../models/localization/wrappers_repositories/localization_wrapper_repository";
-import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
-import LanguageWrapperRepository from "../models/language/wrappers_repositories/language_wrapper_repository";
-import Algorithms from "../utilities/algorithms";
+import LanguageWrapperRepository from "../models/language/wrappers_repositories/language_wrapper_repository.js";
+import LocalizationWrapperRepository from "../models/localization/wrappers_repositories/localization_wrapper_repository.js";
+import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service.js";
+import Algorithms from "../utilities/algorithms.js";
 
 const router = express.Router();
 
@@ -56,7 +55,7 @@ async function homeRouter(_req: Request, res: Response): Promise<void> {
         arrayLocalizationForJSONKeyEndpointV1History.getArrayValue(),
         arrayLocalizationForJSONKeyEndpointDescriptionV1History.getArrayValue()]);
     res.status(200).json({
-        "app_version" : packageJson.version,
+        "app_version" : "v0.0.1",
         "descriptions_project" : arrayLocalizationForJSONKeyDescriptionProject.getArrayValue(),
         "endpoints_versions" : [
             {

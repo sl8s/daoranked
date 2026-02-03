@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import NewsDay from "../news_day";
+import NewsDay from "../news_day.js";
 
 class NewsDayWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

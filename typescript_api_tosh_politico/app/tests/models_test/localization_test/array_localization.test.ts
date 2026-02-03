@@ -1,6 +1,6 @@
 import { expect, test, describe } from "vitest";
-import ArrayLocalization from "../../../src/models/localization/array_localization";
-import Localization from "../../../src/models/localization/localization";
+import ArrayLocalization from "../../../src/models/localization/array_localization.js";
+import Localization from "../../../src/models/localization/localization.js";
 
 describe("ArrayLocalization", () => {
   test("getArrayValue()", () => {

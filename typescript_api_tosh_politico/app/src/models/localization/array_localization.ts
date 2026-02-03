@@ -1,5 +1,5 @@
 import { BaseArrayModel } from "smvp_typescript";
-import Localization from "./localization";
+import Localization from "./localization.js";
 
 class ArrayLocalization<T extends Localization> extends BaseArrayModel<T> {
     public constructor(arrayModel: Array<T>) {

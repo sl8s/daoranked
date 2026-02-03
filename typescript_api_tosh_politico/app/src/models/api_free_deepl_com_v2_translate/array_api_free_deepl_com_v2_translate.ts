@@ -1,5 +1,5 @@
 import { BaseArrayModel } from "smvp_typescript";
-import APIFreeDeeplComV2Translate from "./api_free_deepl_com_v2_translate";
+import APIFreeDeeplComV2Translate from "./api_free_deepl_com_v2_translate.js";
 
 class ArrayAPIFreeDeeplComV2Translate<T extends APIFreeDeeplComV2Translate> extends BaseArrayModel<T> {
     public constructor(arrayModel: Array<T>) {

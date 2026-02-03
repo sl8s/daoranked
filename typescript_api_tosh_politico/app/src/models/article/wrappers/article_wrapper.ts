@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import Article from "../article";
+import Article from "../article.js";
 
 class ArticleWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

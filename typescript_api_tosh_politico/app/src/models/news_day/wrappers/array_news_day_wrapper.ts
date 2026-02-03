@@ -1,6 +1,6 @@
-import NewsDay from "../news_day";
-import ArrayNewsDay from "../array_news_day";
-import NewsDayWrapper from "./news_day_wrapper";
+import NewsDay from "../news_day.js";
+import ArrayNewsDay from "../array_news_day.js";
+import NewsDayWrapper from "./news_day_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayNewsDayWrapper extends BaseArrayModelWrapper {

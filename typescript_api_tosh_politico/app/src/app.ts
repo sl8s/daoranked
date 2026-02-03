@@ -1,12 +1,12 @@
 import cors from "cors";
 import express, { Application } from "express";
 import { Server } from "http";
-import checkDBSRouter from "./routers/check_dbs_router";
-import homeRouter from "./routers/home_router";
-import v1DateRouter from "./routers/v1_date_router";
-import v1HistoryRouter from "./routers/v1_history_router";
-import v1LatestRouter from "./routers/v1_latest_router";
-import { launch, shutdown } from "./utilities/server_methods";
+import checkDBSRouter from "./routers/check_dbs_router.js";
+import homeRouter from "./routers/home_router.js";
+import v1DateRouter from "./routers/v1_date_router.js";
+import v1HistoryRouter from "./routers/v1_history_router.js";
+import v1LatestRouter from "./routers/v1_latest_router.js";
+import { launch, shutdown } from "./utilities/server_methods.js";
 
 const application: Application = express();
 const port: number = Number(process.env.PORT) || 3000;

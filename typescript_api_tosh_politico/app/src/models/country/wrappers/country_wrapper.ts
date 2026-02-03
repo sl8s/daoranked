@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import Country from "../country";
+import Country from "../country.js";
 
 class CountryWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

@@ -1,6 +1,6 @@
 import { ClientBase, Client } from "pg";
 import { EnumGuilty, LocalException, Result } from "smvp_typescript";
-import BasePostgreSQLService from "./base_postgre_sql_service";
+import BasePostgreSQLService from "./base_postgre_sql_service.js";
 
 class DefaultPostgreSQLService extends BasePostgreSQLService {
     public static readonly instance = new DefaultPostgreSQLService();

@@ -1,6 +1,6 @@
-import Language from "../language";
-import ArrayLanguage from "../array_language";
-import LanguageWrapper from "./language_wrapper";
+import Language from "../language.js";
+import ArrayLanguage from "../array_language.js";
+import LanguageWrapper from "./language_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayLanguageWrapper extends BaseArrayModelWrapper {

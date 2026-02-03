@@ -1,6 +1,6 @@
-import APIFreeDeeplComV2TranslateParameterTranslations from "../api_free_deepl_com_v2_translate_parameter_translations";
-import ArrayAPIFreeDeeplComV2TranslateParameterTranslations from "../array_api_free_deepl_com_v2_translate_parameter_translations";
-import APIFreeDeeplComV2TranslateParameterTranslationsWrapper from "./api_free_deepl_com_v2_translate_parameter_translations_wrapper";
+import APIFreeDeeplComV2TranslateParameterTranslations from "../api_free_deepl_com_v2_translate_parameter_translations.js";
+import ArrayAPIFreeDeeplComV2TranslateParameterTranslations from "../array_api_free_deepl_com_v2_translate_parameter_translations.js";
+import APIFreeDeeplComV2TranslateParameterTranslationsWrapper from "./api_free_deepl_com_v2_translate_parameter_translations_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayAPIFreeDeeplComV2TranslateParameterTranslationsWrapper extends BaseArrayModelWrapper {

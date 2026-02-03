@@ -1,6 +1,6 @@
 import { Server } from "http";
 import { debugPrint } from "smvp_typescript";
-import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
+import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service.js";
 
 export async function launch(port: number): Promise<void> {
   await DefaultPostgreSQLService.instance.connect({});

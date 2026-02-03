@@ -1,6 +1,6 @@
-import DB from "../db";
-import ArrayDB from "../array_db";
-import DBWrapper from "./db_wrapper";
+import DB from "../db.js";
+import ArrayDB from "../array_db.js";
+import DBWrapper from "./db_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayDBWrapper extends BaseArrayModelWrapper {

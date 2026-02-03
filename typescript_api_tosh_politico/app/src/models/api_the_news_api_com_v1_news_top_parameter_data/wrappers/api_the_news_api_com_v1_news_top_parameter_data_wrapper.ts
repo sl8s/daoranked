@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import APITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data";
+import APITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data.js";
 
 class APITheNewsAPIComV1NewsTopParameterDataWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

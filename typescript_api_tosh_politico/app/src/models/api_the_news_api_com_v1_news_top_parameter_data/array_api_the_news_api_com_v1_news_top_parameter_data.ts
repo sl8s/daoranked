@@ -1,5 +1,5 @@
 import { BaseArrayModel } from "smvp_typescript";
-import APITheNewsAPIComV1NewsTopParameterData from "./api_the_news_api_com_v1_news_top_parameter_data";
+import APITheNewsAPIComV1NewsTopParameterData from "./api_the_news_api_com_v1_news_top_parameter_data.js";
 
 class ArrayAPITheNewsAPIComV1NewsTopParameterData<T extends APITheNewsAPIComV1NewsTopParameterData> extends BaseArrayModel<T> {
     public constructor(arrayModel: Array<T>) {

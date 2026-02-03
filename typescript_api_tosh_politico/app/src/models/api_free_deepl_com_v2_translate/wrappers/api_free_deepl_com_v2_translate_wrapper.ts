@@ -1,7 +1,7 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import APIFreeDeeplComV2Translate from "../api_free_deepl_com_v2_translate";
-import APIFreeDeeplComV2TranslateParameterTranslations from "../../api_free_deepl_com_v2_translate_parameter_translations/api_free_deepl_com_v2_translate_parameter_translations";
-import ArrayAPIFreeDeeplComV2TranslateParameterTranslations from "../../api_free_deepl_com_v2_translate_parameter_translations/array_api_free_deepl_com_v2_translate_parameter_translations";
+import APIFreeDeeplComV2Translate from "../api_free_deepl_com_v2_translate.js";
+import APIFreeDeeplComV2TranslateParameterTranslations from "../../api_free_deepl_com_v2_translate_parameter_translations/api_free_deepl_com_v2_translate_parameter_translations.js";
+import ArrayAPIFreeDeeplComV2TranslateParameterTranslations from "../../api_free_deepl_com_v2_translate_parameter_translations/array_api_free_deepl_com_v2_translate_parameter_translations.js";
 
 class APIFreeDeeplComV2TranslateWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

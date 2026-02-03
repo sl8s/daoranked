@@ -1,8 +1,8 @@
 import { debugPrintMethod, ExceptionAdapter } from "smvp_typescript";
-import APITheNewsAPIComV1NewsTopWrapperRepository from "../models/api_the_news_api_com_v1_news_top/wrappers_repositories/api_the_news_api_com_v1_news_top_wrapper_repository";
-import CountryWrapperRepository from "../models/country/wrappers_repositories/country_wrapper_repository";
-import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
-import Algorithms from "../utilities/algorithms";
+import APITheNewsAPIComV1NewsTopWrapperRepository from "../models/api_the_news_api_com_v1_news_top/wrappers_repositories/api_the_news_api_com_v1_news_top_wrapper_repository.js";
+import CountryWrapperRepository from "../models/country/wrappers_repositories/country_wrapper_repository.js";
+import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service.js";
+import Algorithms from "../utilities/algorithms.js";
 
 async function generatedPoliticalNewsJSONScript(): Promise<void> {
     const countryWrapperRepository = new CountryWrapperRepository(DefaultPostgreSQLService.instance);

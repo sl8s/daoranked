@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import Localization from "../localization";
+import Localization from "../localization.js";
 
 class LocalizationWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

@@ -1,6 +1,6 @@
-import APITheNewsAPIComV1NewsTopParameterMeta from "../api_the_news_api_com_v1_news_top_parameter_meta";
-import ArrayAPITheNewsAPIComV1NewsTopParameterMeta from "../array_api_the_news_api_com_v1_news_top_parameter_meta";
-import APITheNewsAPIComV1NewsTopParameterMetaWrapper from "./api_the_news_api_com_v1_news_top_parameter_meta_wrapper";
+import APITheNewsAPIComV1NewsTopParameterMeta from "../api_the_news_api_com_v1_news_top_parameter_meta.js";
+import ArrayAPITheNewsAPIComV1NewsTopParameterMeta from "../array_api_the_news_api_com_v1_news_top_parameter_meta.js";
+import APITheNewsAPIComV1NewsTopParameterMetaWrapper from "./api_the_news_api_com_v1_news_top_parameter_meta_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayAPITheNewsAPIComV1NewsTopParameterMetaWrapper extends BaseArrayModelWrapper {

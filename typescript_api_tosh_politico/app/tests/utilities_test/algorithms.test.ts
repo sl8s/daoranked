@@ -1,5 +1,5 @@
 import { expect, test, describe } from "vitest"
-import Algorithms from "../../src/utilities/algorithms";
+import Algorithms from "../../src/utilities/algorithms.js";
 
 describe("Algorithms", () => {
   test("getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds: number, template: string)", () => {

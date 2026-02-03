@@ -1,6 +1,6 @@
 import { expect, test, describe } from "vitest";
-import ArrayCountry from "../../../src/models/country/array_country";
-import Country from "../../../src/models/country/country";
+import ArrayCountry from "../../../src/models/country/array_country.js";
+import Country from "../../../src/models/country/country.js";
 
 describe("ArrayCountry", () => {
   test("getArrayLocaleCode()", () => {

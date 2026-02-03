@@ -1,7 +1,7 @@
 import { BaseModel } from "smvp_typescript";
-import APITheNewsAPIComV1NewsTopParameterMeta from "../api_the_news_api_com_v1_news_top_parameter_meta/api_the_news_api_com_v1_news_top_parameter_meta";
-import ArrayAPITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data/array_api_the_news_api_com_v1_news_top_parameter_data";
-import APITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data/api_the_news_api_com_v1_news_top_parameter_data";
+import APITheNewsAPIComV1NewsTopParameterMeta from "../api_the_news_api_com_v1_news_top_parameter_meta/api_the_news_api_com_v1_news_top_parameter_meta.js";
+import ArrayAPITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data/array_api_the_news_api_com_v1_news_top_parameter_data.js";
+import APITheNewsAPIComV1NewsTopParameterData from "../api_the_news_api_com_v1_news_top_parameter_data/api_the_news_api_com_v1_news_top_parameter_data.js";
 
 class APITheNewsAPIComV1NewsTop extends BaseModel {
     public readonly meta: APITheNewsAPIComV1NewsTopParameterMeta;

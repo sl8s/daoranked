@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import DB from "../db";
+import DB from "../db.js";
 
 class DBWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

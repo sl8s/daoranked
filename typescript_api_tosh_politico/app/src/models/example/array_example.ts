@@ -1,5 +1,5 @@
 import { BaseArrayModel } from "smvp_typescript";
-import Example from "./example";
+import Example from "./example.js";
 
 class ArrayExample<T extends Example> extends BaseArrayModel<T> {
     public constructor(arrayModel: Array<T>) {

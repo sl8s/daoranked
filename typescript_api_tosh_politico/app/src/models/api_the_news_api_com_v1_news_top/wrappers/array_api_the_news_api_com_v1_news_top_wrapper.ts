@@ -1,6 +1,6 @@
-import APITheNewsAPIComV1NewsTop from "../api_the_news_api_com_v1_news_top";
-import ArrayAPITheNewsAPIComV1NewsTop from "../array_api_the_news_api_com_v1_news_top";
-import APITheNewsAPIComV1NewsTopWrapper from "./api_the_news_api_com_v1_news_top_wrapper";
+import APITheNewsAPIComV1NewsTop from "../api_the_news_api_com_v1_news_top.js";
+import ArrayAPITheNewsAPIComV1NewsTop from "../array_api_the_news_api_com_v1_news_top.js";
+import APITheNewsAPIComV1NewsTopWrapper from "./api_the_news_api_com_v1_news_top_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayAPITheNewsAPIComV1NewsTopWrapper extends BaseArrayModelWrapper {

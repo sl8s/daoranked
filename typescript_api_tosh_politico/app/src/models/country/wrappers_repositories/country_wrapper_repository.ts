@@ -1,9 +1,9 @@
 import path from "path";
 import fs from "fs";
 import { BaseModelWrapperRepository, EnumGuilty, LocalException, ResultArrayModelWrapper } from "smvp_typescript";
-import BasePostgreSQLService from "../../../services/postgre_sql_service/base_postgre_sql_service";
-import ArrayCountryWrapper from "../wrappers/array_country_wrapper";
-import CountryWrapper from "../wrappers/country_wrapper";
+import BasePostgreSQLService from "../../../services/postgre_sql_service/base_postgre_sql_service.js";
+import ArrayCountryWrapper from "../wrappers/array_country_wrapper.js";
+import CountryWrapper from "../wrappers/country_wrapper.js";
 
 class CountryWrapperRepository<T extends CountryWrapper, Y extends ArrayCountryWrapper> extends BaseModelWrapperRepository {
     protected readonly basePostgreSQLService: BasePostgreSQLService;

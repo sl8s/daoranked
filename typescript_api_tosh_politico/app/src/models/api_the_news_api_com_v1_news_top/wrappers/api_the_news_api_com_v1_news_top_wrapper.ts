@@ -1,8 +1,8 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import APITheNewsAPIComV1NewsTopParameterData from "../../api_the_news_api_com_v1_news_top_parameter_data/api_the_news_api_com_v1_news_top_parameter_data";
-import ArrayAPITheNewsAPIComV1NewsTopParameterData from "../../api_the_news_api_com_v1_news_top_parameter_data/array_api_the_news_api_com_v1_news_top_parameter_data";
-import APITheNewsAPIComV1NewsTopParameterMeta from "../../api_the_news_api_com_v1_news_top_parameter_meta/api_the_news_api_com_v1_news_top_parameter_meta";
-import APITheNewsAPIComV1NewsTop from "../api_the_news_api_com_v1_news_top";
+import APITheNewsAPIComV1NewsTopParameterData from "../../api_the_news_api_com_v1_news_top_parameter_data/api_the_news_api_com_v1_news_top_parameter_data.js";
+import ArrayAPITheNewsAPIComV1NewsTopParameterData from "../../api_the_news_api_com_v1_news_top_parameter_data/array_api_the_news_api_com_v1_news_top_parameter_data.js";
+import APITheNewsAPIComV1NewsTopParameterMeta from "../../api_the_news_api_com_v1_news_top_parameter_meta/api_the_news_api_com_v1_news_top_parameter_meta.js";
+import APITheNewsAPIComV1NewsTop from "../api_the_news_api_com_v1_news_top.js";
 
 class APITheNewsAPIComV1NewsTopWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

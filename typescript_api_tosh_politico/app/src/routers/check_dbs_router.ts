@@ -1,8 +1,8 @@
 import express, { Request, Response } from "express";
 import { debugPrintMethod, ExceptionAdapter } from "smvp_typescript";
-import DBWrapperRepository from "../models/db/wrappers_repositories/db_wrapper_repository";
-import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
-import PoolPostgreSQLService from "../services/postgre_sql_service/pool_postgre_sql_service";
+import DBWrapperRepository from "../models/db/wrappers_repositories/db_wrapper_repository.js";
+import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service.js";
+import PoolPostgreSQLService from "../services/postgre_sql_service/pool_postgre_sql_service.js";
 
 const router = express.Router();
 

@@ -1,5 +1,5 @@
 import { BaseModelWrapper } from "smvp_typescript";
-import Language from "../language";
+import Language from "../language.js";
 
 class LanguageWrapper extends BaseModelWrapper {
     public constructor(map: Record<string,any>) {

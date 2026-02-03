@@ -1,6 +1,6 @@
-import Example from "../example";
-import ArrayExample from "../array_example";
-import ExampleWrapper from "./example_wrapper";
+import Example from "../example.js";
+import ArrayExample from "../array_example.js";
+import ExampleWrapper from "./example_wrapper.js";
 import { BaseArrayModelWrapper } from "smvp_typescript";
 
 class ArrayExampleWrapper extends BaseArrayModelWrapper {
