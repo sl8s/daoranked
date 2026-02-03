@@ -6,7 +6,8 @@
     "download": "npm install .",
     "build": "tsc",
     "test": "npx vitest run",
-    "script:generated_political_news_json": "node ./build/src/scripts/generated_political_news_json_script.js"
+    "script:generated_political_news_json": "node ./build/src/scripts/generated_political_news_json_script.js",
+    "test:write_and_read_file_json": "node ./build/src/tests/write_and_read_file_json.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
