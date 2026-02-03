@@ -1,5 +1,5 @@
 import express, { Request, Response } from "express";
-import { ExceptionAdapter } from "smvp_typescript";
+import { debugPrintMethod, ExceptionAdapter } from "smvp_typescript";
 import packageJson from "../../package.json";
 import LocalizationWrapperRepository from "../models/localization/wrappers_repositories/localization_wrapper_repository";
 import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
@@ -67,12 +67,14 @@ async function homeRouter(_req: Request, res: Response): Promise<void> {
 }
 
 function a0QQHomeRouterQQHasExceptionInTheResultArrayLocalization(exceptionAdapter: ExceptionAdapter, res: Response): void {
+    debugPrintMethod("a0QQHomeRouterQQHasExceptionInTheResultArrayLocalization");
     res.status(503).json({
         "error" : exceptionAdapter.getKey()
     });
 }
 
 function a1QQHomeRouterQQHasExceptionInTheResultArrayLanguage(exceptionAdapter: ExceptionAdapter, res: Response): void {
+    debugPrintMethod("a1QQHomeRouterQQHasExceptionInTheResultArrayLanguage");
     res.status(503).json({
         "error" : exceptionAdapter.getKey()
     });

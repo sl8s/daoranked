@@ -1,4 +1,4 @@
-import { ExceptionAdapter } from "smvp_typescript";
+import { debugPrintMethod, ExceptionAdapter } from "smvp_typescript";
 import APITheNewsAPIComV1NewsTopWrapperRepository from "../models/api_the_news_api_com_v1_news_top/wrappers_repositories/api_the_news_api_com_v1_news_top_wrapper_repository";
 import CountryWrapperRepository from "../models/country/wrappers_repositories/country_wrapper_repository";
 import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service";
@@ -33,10 +33,12 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
 }
 
 function a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry(exceptionAdapter: ExceptionAdapter): void {
+    debugPrintMethod("a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry");
     // Write "ExceptionAdapter" in the file
 }
 
 function a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(exceptionAdapter: ExceptionAdapter): void {
+    debugPrintMethod("a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop");
     // Write "ExceptionAdapter" in the file
 }
 
