@@ -3,17 +3,9 @@ import Algorithms from "../../src/utilities/algorithms.js";
 
 describe("Algorithms", () => {
   test("getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds: number, template: string)", () => {
-    const milliseconds = Date.now();
-    const templateYYYYMMDD: string = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds,"YYYY-MM-DD");
-    expect(templateYYYYMMDD.split("-").length).toBe(3);
-    expect(isNaN(Number(templateYYYYMMDD.split("-")[0]))).toBe(false);
-    expect(isNaN(Number(templateYYYYMMDD.split("-")[1]))).toBe(false);
-    expect(isNaN(Number(templateYYYYMMDD.split("-")[2]))).toBe(false);
-    const templateDMMMMYYYY: string = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds,"D MMMM YYYY");
-    expect(templateDMMMMYYYY.split(" ").length).toBe(3);
-    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[0]))).toBe(false);
-    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[1]))).toBe(true);
-    expect(isNaN(Number(templateDMMMMYYYY.split(" ")[2]))).toBe(false);
+    const milliseconds = 1770296326502;
+    const formattedDateForPreviousDay: string = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(milliseconds,"YYYY-MM-DD");
+    expect(formattedDateForPreviousDay).toBe("2026-02-04");
   });
 
   test("getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>)", () => {
