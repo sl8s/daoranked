@@ -16,12 +16,7 @@ class APITheNewsAPIComV1NewsTopWrapperRepository<T extends APITheNewsAPIComV1New
             const arrayMap: Array<Record<string,any>> = [];
             for(let i = 0; i < arrayLocaleCode.length; i++) {
                 const itemLocaleCode = arrayLocaleCode[i];
-                const response = await fetch(`https://api.thenewsapi.com/v1/news/top
-                    ?api_token=${process.env.TOKEN_FROM_API_THENEWSAPI_COM}
-                    &categories=politics&exclude_categories=science,sports,business,health,entertainment,tech,food,travel
-                    &published_on=${publishedOn}
-                    &locale=${itemLocaleCode}`,
-                {
+                const response = await fetch(`https://api.thenewsapi.com/v1/news/top?api_token=${process.env.TOKEN_FROM_API_THENEWSAPI_COM}&categories=politics&exclude_categories=science,sports,business,health,entertainment,tech,food,travel&published_on=${publishedOn}&locale=${itemLocaleCode}`,{
                     method: "GET"
                 });
                 if(Algorithms.isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(
