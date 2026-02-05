@@ -7,6 +7,6 @@ describe("ArrayCountry", () => {
     const arrayCountry = new ArrayCountry([
       new Country("3e4d903f-7ec0-4c5d-ba4c-767eee2dc401", "United States of America", "us")
     ]);
-    expect(["us"]).toStrictEqual(arrayCountry.getArrayLocaleCode());
+    expect(arrayCountry.getArrayLocaleCode()).toStrictEqual(["us"]);
   });
 });

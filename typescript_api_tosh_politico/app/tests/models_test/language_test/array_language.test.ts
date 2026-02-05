@@ -7,6 +7,6 @@ describe("ArrayLanguage", () => {
     const arrayLanguage = new ArrayLanguage([
       new Language("b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "English", "en")
     ]);
-    expect(["b7f4d776-a2ce-4572-ba07-1b4bc5f4c583"]).toStrictEqual(arrayLanguage.getArrayId());
+    expect(arrayLanguage.getArrayId()).toStrictEqual(["b7f4d776-a2ce-4572-ba07-1b4bc5f4c583"]);
   });
 });

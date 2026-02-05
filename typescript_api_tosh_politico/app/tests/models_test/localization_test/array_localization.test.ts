@@ -7,7 +7,7 @@ describe("ArrayLocalization", () => {
     const arrayLocalization = new ArrayLocalization([
         new Localization("de1dcfe1-2da6-4e2b-959b-95794c6af99b", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "title", "Title")
     ]);
-    expect(["Title"]).toStrictEqual(arrayLocalization.getArrayValue());
+    expect(arrayLocalization.getArrayValue()).toStrictEqual(["Title"]);
   });
   test("sortFromArrayLanguageIdByLanguageId(arrayLanguageId: Array<string>)", () => {
     // First
