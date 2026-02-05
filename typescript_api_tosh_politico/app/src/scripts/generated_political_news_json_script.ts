@@ -14,18 +14,20 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         return;
     }
     const arrayCountry = resultArrayCountry.data!.fromArrayMap();
+    const arrayLocaleCodeByArrayCountry = arrayCountry.getArrayLocaleCode();
     const currentTime = Date.now();
     const resultArrayAPITheNewsAPIComV1NewsTop = await aPITheNewsAPIComV1NewsTopWrapperRepository.getArrayAPITheNewsAPIComV1NewsTopByPublishedOnAndArrayLocaleCode(
         Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(currentTime,"YYYY-MM-DD"),
-        arrayCountry.getArrayLocaleCode());
+        arrayLocaleCodeByArrayCountry);
     const hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop) {
         a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(resultArrayCountry.exceptionAdapter);
         return;
     }
-    // Create response json
+    const arrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.data!.fromArrayMap();
+    const mapByArrayData = arrayAPITheNewsAPIComV1NewsTop.getMapByArrayDataFromPublishedAtAndArrayLocaleCode(currentTime, arrayLocaleCodeByArrayCountry);
     // Request in the language.json
-    // Request in the TranslateAPI (for) from language_code and 
+    // Request in the TranslateAPI (for) from language_code and ???
     // Update response json
     // Request in the localization.json by language_id and key (locale_code by Country)
     // Update response json
