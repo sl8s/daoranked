@@ -31,14 +31,6 @@ class CountryWrapperRepository<T extends CountryWrapper, Y extends ArrayCountryW
             }
             return ResultArrayModelWrapper.success(new ArrayCountryWrapper(newData) as Y);
         } catch(exception: any) {
-            if(exception.code === 'ENOENT') {
-                return ResultArrayModelWrapper.exception(new LocalException(
-                    "CountryWrapperRepository",
-                    "File not found",
-                    EnumGuilty.developer,
-                    "country.json not found at: " + filePath
-                ));
-            }
             if(exception instanceof SyntaxError) {
                 return ResultArrayModelWrapper.exception(new LocalException(
                     "CountryWrapperRepository",

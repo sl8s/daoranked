@@ -57,14 +57,6 @@ class LanguageWrapperRepository<T extends LanguageWrapper, Y extends ArrayLangua
             }
             return ResultArrayModelWrapper.success(new ArrayLanguageWrapper(newData) as Y);
         } catch(exception: any) {
-            if(exception.code === "ENOENT") {
-                return ResultArrayModelWrapper.exception(new LocalException(
-                    "LanguageWrapperRepository",
-                    "File not found",
-                    EnumGuilty.developer,
-                    "language.json not found at: " + filePath
-                ));
-            }
             if(exception instanceof SyntaxError) {
                 return ResultArrayModelWrapper.exception(new LocalException(
                     "LanguageWrapperRepository",
