@@ -47,6 +47,41 @@ class Algorithms {
         return arrayMap;
     }
 
+    /* public getMapFromArrayMapAndPublishedAtAndArrayLocaleCode(arrayMap: Array<Record<string,any>>, publishedAt: number, arrayLocaleCode: Array<string>): Record<string,any> {
+        const newMap: Record<string,any> = {};
+        newMap["published_at"] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "DD-MM-YYYY");
+        if(arrayMap.length <= 0) {
+            return newMap;
+        }
+        for(const itemLocaleCode of arrayLocaleCode) {
+            const newArrayMap: Array<Record<string,any>> = [];
+            let iteration: number = 0;
+            while(iteration < arrayMap.length) {
+                const itemMap = arrayMap[iteration];
+                if(itemMap["locale"] !== itemLocaleCode) {
+                    iteration++;
+                    continue;
+                }
+                newArrayMap.push({
+                    "uuid" : itemMap["uuid"],
+                    "title" : itemMap["title"],
+                    "description" : itemMap["description"],
+                    "keywords" : itemMap["keywords"],
+                    "snippet" : itemMap["snippet"],
+                    "url" : itemMap["url"],
+                    "image_url" : itemMap["image_url"],
+                    "language" : itemMap["language"],
+                    "published_at" : itemMap["published_at"],
+                    "source" : itemMap["source"],
+                    "categories" : itemMap["categories"]
+                });
+                arrayMap.splice(iteration, 1);
+            }
+            newMap["locale_code_" + itemLocaleCode] = newArrayMap;
+        }
+        return newMap;
+    } */
+
     public static deleteFromArrayAndDifference(array: Array<any>, difference: number): void {
         if(array.length <= difference) {
             return;
