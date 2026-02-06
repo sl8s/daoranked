@@ -35,11 +35,11 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
     }
     const arrayMapByData = arrayAPITheNewsAPIComV1NewsTop.getArrayMapByData();
     const arrayLanguage = resultArrayLanguage.data!.fromArrayMap();
-    // Request (for (arrayLanguage)) in the TranslateAPI from LanguageCode and ArrayMap where result ArrayArrayMap
+    // Request (for (arrayLanguage)) in the TranslateAPI from LanguageCode and ArrayMap where result MapArrayMap ([0] Where key === languageCode (Language))
     // Request in the localization.json
-    // Call static method from ArrayMap (localization) and ArrayMap (language) where result Map (Where key === key_language_code (localization and language))
-    // Call static method from ArrayArrayMap and PublishedAt and ArrayMap (country) and Map where result ArrayMap (Where key === value (localization))
-    // Request write in the file from ArrayMap 
+    // Call static method from ArrayMap (Localization) and ArrayMap (Language) where result Map (Where key === key_language_code (Localization and Language))
+    // Call static method from MapArrayMap and PublishedAt and ArrayMap (Country) and Map where result MapMapArrayMap ([0] Where key === languageCode (Language).[1] Where key === value (Localization))
+    // Request write file from MapMapArrayMap
 }
 
 function a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry(exceptionAdapter: ExceptionAdapter): void {
