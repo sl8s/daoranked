@@ -9,7 +9,7 @@ import v1LatestRouter from "./routers/v1_latest_router.js";
 import { launch, shutdown } from "./utilities/server_methods.js";
 
 const application: Application = express();
-const port: number = Number(process.env.PORT) || 3000;
+const port: number = Number(process.env.PORT ?? 3000);
 
 application.use(cors({
     methods: ["GET"]

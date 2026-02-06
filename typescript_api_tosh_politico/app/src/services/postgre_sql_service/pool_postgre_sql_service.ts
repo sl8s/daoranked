@@ -46,7 +46,7 @@ class PoolPostgreSQLService extends BasePostgreSQLService {
             user: process.env.POSTGRES_USER,
             password: process.env.POSTGRES_PASSWORD,
             database: process.env.POSTGRES_DB,
-            port: Number(process.env.POSTGRES_PORT) || 0,
+            port: Number(process.env.POSTGRES_PORT),
             client_encoding: "UTF8",
             max: map["max"] ?? 2
         });
