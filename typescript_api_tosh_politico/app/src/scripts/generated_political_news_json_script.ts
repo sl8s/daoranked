@@ -3,10 +3,12 @@ import APITheNewsAPIComV1NewsTopWrapperRepository from "../models/api_the_news_a
 import CountryWrapperRepository from "../models/country/wrappers_repositories/country_wrapper_repository.js";
 import DefaultPostgreSQLService from "../services/postgre_sql_service/default_postgre_sql_service.js";
 import Algorithms from "../utilities/algorithms.js";
+import LanguageWrapperRepository from "../models/language/wrappers_repositories/language_wrapper_repository.js";
 
 async function generatedPoliticalNewsJSONScript(): Promise<void> {
     const countryWrapperRepository = new CountryWrapperRepository(DefaultPostgreSQLService.instance);
     const aPITheNewsAPIComV1NewsTopWrapperRepository = new APITheNewsAPIComV1NewsTopWrapperRepository();
+    const languageWrapperRepository = new LanguageWrapperRepository(DefaultPostgreSQLService.instance);
     const resultArrayCountry = await countryWrapperRepository.getArrayCountryFromJSONFile();
     const hasExceptionInTheResultArrayCountry = resultArrayCountry.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayCountry) {
@@ -21,27 +23,38 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         arrayLocaleCodeByArrayCountry);
     const hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop) {
-        a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(resultArrayCountry.exceptionAdapter);
+        a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter);
         return;
     }
     const arrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.data!.fromArrayMap();
-    const mapByArrayData = arrayAPITheNewsAPIComV1NewsTop.getMapByArrayDataFromPublishedAtAndArrayLocaleCode(currentTime, arrayLocaleCodeByArrayCountry);
-    // Request in the language.json
-    // Request in the TranslateAPI (for) from language_code and ???
-    // Update response json
-    // Request in the localization.json by language_id and key (locale_code by Country)
-    // Update response json
-    // Write data in the file
+    const resultArrayLanguage = await languageWrapperRepository.getArrayLanguageFromJSONFile();
+    const hasExceptionInTheResultArrayLanguage = resultArrayLanguage.exceptionAdapter.hasException();
+    if(hasExceptionInTheResultArrayLanguage) {
+        a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage(resultArrayLanguage.exceptionAdapter);
+        return;
+    }
+    const arrayMapByData = arrayAPITheNewsAPIComV1NewsTop.getArrayMapByData();
+    const arrayLanguage = resultArrayLanguage.data!.fromArrayMap();
+    // Request (for (arrayLanguage)) in the TranslateAPI from LanguageCode and ArrayMap where result ArrayArrayMap
+    // Request in the localization.json
+    // Call static method from ArrayMap (localization) and ArrayMap (language) where result Map (Where key === key_language_code (localization and language))
+    // Call static method from ArrayArrayMap and PublishedAt and ArrayMap (country) and Map where result ArrayMap (Where key === value (localization))
+    // Request write in the file from ArrayMap 
 }
 
 function a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry(exceptionAdapter: ExceptionAdapter): void {
     debugPrintMethod("a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry");
-    // Write "ExceptionAdapter" in the file
+    // Request write "ExceptionAdapter" in the file
 }
 
 function a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(exceptionAdapter: ExceptionAdapter): void {
     debugPrintMethod("a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop");
-    // Write "ExceptionAdapter" in the file
+    // Request write "ExceptionAdapter" in the file
+}
+
+function a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage(exceptionAdapter: ExceptionAdapter): void {
+    debugPrintMethod("a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage");
+    // Request write "ExceptionAdapter" in the file
 }
 
 generatedPoliticalNewsJSONScript();
