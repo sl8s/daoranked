@@ -38,7 +38,7 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
     // Request (for (arrayLanguage)) in the TranslateAPI from LanguageCode and ArrayMap where result MapArrayMap ([0] Where key === languageCode (Language))
     // Request in the localization.json
     // Call static method from ArrayMap (Localization) and ArrayMap (Language) where result Map (Where key === key_language_code (Localization and Language))
-    // Call static method from MapArrayMap and PublishedAt and ArrayMap (Country) and Map where result MapMapArrayMap ([0] Where key === languageCode (Language).[1] Where key === value (Localization))
+    // Call static method from MapArrayMap and PublishedAt and ArrayLocaleCode (For locale_code_${locale_code}) and Map where result MapMapArrayMap ([0] Where key === languageCode (Language).[1] Where key === value (Localization))
     // Request write file from MapMapArrayMap
 }
 
