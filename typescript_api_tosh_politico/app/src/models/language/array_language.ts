@@ -37,6 +37,14 @@ class ArrayLanguage<T extends Language> extends BaseArrayModel<T> {
         }
         return arrayId;
     }
+
+    public getArrayLanguageCode(): Array<string> {
+        const arrayLanguageCode: Array<string> = [];
+        for(const itemModel of this.arrayModel) {
+            arrayLanguageCode.push(itemModel.languageCode);
+        }
+        return arrayLanguageCode;
+    }
 }
 
 export default ArrayLanguage;
