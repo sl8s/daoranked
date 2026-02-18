@@ -2,7 +2,7 @@ import path from "path";
 import fs from "fs";
 import { debugPrint } from "smvp_typescript";
 
-async function writeAndReadFileJSON(): Promise<void> {
+async function writeAndReadFileJSONTest(): Promise<void> {
     const data = { "name": "John", "age": 30 };
     const filePath = path.join(process.cwd(), "tmp/test.json");
     await fs.promises.mkdir(path.join(process.cwd(), "tmp/"), { recursive: true });
@@ -12,4 +12,4 @@ async function writeAndReadFileJSON(): Promise<void> {
     debugPrint(dataParse["name"]);
 }
 
-writeAndReadFileJSON();
+writeAndReadFileJSONTest();
