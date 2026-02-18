@@ -7,7 +7,7 @@
     "download": "npm install",
     "build": "npx tsc",
     "test": "npx vitest run",
-    "script:generated_political_news_json": "node ./build/scripts/generated_political_news_json_script.js",
+    "script:generated_political_news_json": "node --env-file=../.env.dev ./build/scripts/generated_political_news_json_script.js",
     "test:write_and_read_file_json": "node ./build/tests/write_and_read_file_json_test.js",
     "test:request_to_url_api_free_deepl_com_v2_translate": "node --env-file=../.env.dev ./build/tests/request_to_url_api_free_deepl_com_v2_translate_test.js"
   },
