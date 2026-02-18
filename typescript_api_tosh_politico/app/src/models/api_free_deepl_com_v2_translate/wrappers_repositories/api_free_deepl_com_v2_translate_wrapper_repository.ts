@@ -15,7 +15,8 @@ class APIFreeDeeplComV2TranslateWrapperRepository<T extends APIFreeDeeplComV2Tra
             const response = await fetch("https://api-free.deepl.com/v2/translate",{
                 method: "POST",
                 headers: { 
-                    "Content-Type": "application/json"
+                    "Content-Type" : "application/json",
+                    "Authorization" : process.env.TOKEN_FROM_API_FREE_DEEPL_COM ?? ""
                 },
                 body: JSON.stringify({
                     "text" : arrayStr,
