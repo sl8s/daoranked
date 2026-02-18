@@ -19,10 +19,14 @@ tasks:
     dir: "{{.app_directory}}"
     cmds:
       - npm run test
-  npm:script:generated_political_news_json:
+  npm:script:generated_political_news_json:dev:
     dir: "{{.app_directory}}"
     cmds:
-      - npm run script:generated_political_news_json
+      - npm run script:generated_political_news_json:dev
+  npm:script:generated_political_news_json:prod:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run script:generated_political_news_json:prod
   npm:test:write_and_read_file_json:
     dir: "{{.app_directory}}"
     cmds:
@@ -33,7 +37,6 @@ tasks:
       - npm run test:request_to_url_api_free_deepl_com_v2_translate
   docker:run:dev:
     cmds:
-      - docker-compose -f docker-compose.dev.yml --env-file .env.dev down
       - docker-compose -f docker-compose.dev.yml --env-file .env.dev up --build
   docker:stop:dev:
     cmds:
