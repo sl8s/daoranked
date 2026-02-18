@@ -7,6 +7,8 @@ tasks:
   npm:download:
     dir: "{{.app_directory}}"
     cmds:
+      - rm -rf ./node_modules
+      - rm package-lock.json
       - npm run download
   npm:build:
     dir: "{{.app_directory}}"
