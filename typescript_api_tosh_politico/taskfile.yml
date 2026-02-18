@@ -27,6 +27,10 @@ tasks:
     dir: "{{.app_directory}}"
     cmds:
       - npm run test:write_and_read_file_json
+  npm:test:request_to_url_api_free_deepl_com_v2_translate:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run test:request_to_url_api_free_deepl_com_v2_translate
   docker:run:dev:
     cmds:
       - docker-compose -f docker-compose.dev.yml --env-file .env.dev down
