@@ -8,37 +8,77 @@ import APIFreeDeeplComV2TranslateWrapperRepository from "../models/api_free_deep
 import ArrayAPIFreeDeeplComV2TranslateWrapper from "../models/api_free_deepl_com_v2_translate/wrappers/array_api_free_deepl_com_v2_translate_wrapper.js";
 import APIFreeDeeplComV2TranslateWrapper from "../models/api_free_deepl_com_v2_translate/wrappers/api_free_deepl_com_v2_translate_wrapper.js";
 
-async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndArrayLanguageCodeAndArrayMap(
+async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndArrayLanguageCodeByArrayLanguageAndArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop(
     aPIFreeDeeplComV2TranslateWrapperRepository: APIFreeDeeplComV2TranslateWrapperRepository<APIFreeDeeplComV2TranslateWrapper,ArrayAPIFreeDeeplComV2TranslateWrapper>,
-    arrayLanguageCode: Array<string>,
-    arrayMap: Array<Record<string, any>>): Promise<Record<string, Array<Record<string, any>>>>
+    arrayLanguageCodeByArrayLanguage: Array<string>,
+    arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop: Array<Record<string, any>>): Promise<Record<string, Array<Record<string, any>>>>
 {
     const mapArrayMap: Record<string, Array<Record<string, any>>> = {};
-    for(const itemLanguageCode of arrayLanguageCode) {
-        const newArrayMap: Array<Record<string, any>> = [];
-        for(const itemMap of arrayMap) {
-            if(itemMap["language"] === itemLanguageCode) {
+    for(const itemLanguageCodeByArrayLanguage of arrayLanguageCodeByArrayLanguage) {
+        const newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop: Array<Record<string, any>> = [];
+        for(const itemMapByDataByArrayAPITheNewsAPIComV1NewsTop of arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop) {
+            if(itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["language"] === itemLanguageCodeByArrayLanguage) {
+                newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop.push({
+                    "uuid" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["uuid"],
+                    "title" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["title"],
+                    "description" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["description"],
+                    "keywords" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["keywords"],
+                    "snippet" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["snippet"],
+                    "url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["url"],
+                    "image_url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["image_url"],
+                    "language" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["language"],
+                    "published_at" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["published_at"],
+                    "source" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["source"],
+                    "categories" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["categories"],
+                    "locale" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["locale"]
+                });
                 continue;
             }
-            let strCategories = "";
-            for(let i = 0; i < itemMap["categories"].length; i++) {
-                if((itemMap["categories"].length - 1) <= i) {
-                    strCategories += itemMap["categories"][i];
-                    break;
-                }
-                strCategories += itemMap["categories"][i] + ",";
+            const resultAPIFreeDeeplComV2Translate = await aPIFreeDeeplComV2TranslateWrapperRepository.getAPIFreeDeeplComV2TranslateByLanguageCodeAndArrayStr(
+                itemLanguageCodeByArrayLanguage,
+                [
+                    itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["title"],
+                    itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["description"],
+                    itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["keywords"],
+                    itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["snippet"],
+                    Algorithms.getStringFromArrayStrAndSeparator(itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["categories"], "||")
+                ]);
+            const hasExceptionInTheResultAPIFreeDeeplComV2Translate = resultAPIFreeDeeplComV2Translate.exceptionAdapter.hasException();
+            if(hasExceptionInTheResultAPIFreeDeeplComV2Translate) {
+                newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop.push({
+                    "uuid" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["uuid"],
+                    "title" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["title"],
+                    "description" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["description"],
+                    "keywords" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["keywords"],
+                    "snippet" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["snippet"],
+                    "url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["url"],
+                    "image_url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["image_url"],
+                    "language" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["language"],
+                    "published_at" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["published_at"],
+                    "source" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["source"],
+                    "categories" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["categories"],
+                    "locale" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["locale"]
+                });
+                continue;
             }
-            const arrayStr: Array<string> = [
-                itemMap["title"],
-                itemMap["description"],
-                itemMap["keywords"],
-                itemMap["snippet"],
-                strCategories
-            ];
-            await aPIFreeDeeplComV2TranslateWrapperRepository.getAPIFreeDeeplComV2TranslateByLanguageCodeAndArrayStr(itemLanguageCode, arrayStr);
-            // newArrayMap.push();
+            const aPIFreeDeeplComV2Translate = resultAPIFreeDeeplComV2Translate.data!.fromMap();
+            const arrayMapByTranslationsByAPIFreeDeeplComV2Translate = aPIFreeDeeplComV2Translate.translations.toArrayMap();
+            newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop.push({
+                "uuid" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["uuid"],
+                "title" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[0]["text"],
+                "description" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[1]["text"],
+                "keywords" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[2]["text"],
+                "snippet" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[3]["text"],
+                "url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["url"],
+                "image_url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["image_url"],
+                "language" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["language"],
+                "published_at" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["published_at"],
+                "source" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["source"],
+                "categories" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[4]["text"].split("||"),
+                "locale" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["locale"]
+            });
         }
-        mapArrayMap[itemLanguageCode] = newArrayMap;
+        mapArrayMap[itemLanguageCodeByArrayLanguage] = newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop;
     }
     return mapArrayMap;
 }
@@ -72,10 +112,14 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage(resultArrayLanguage.exceptionAdapter);
         return;
     }
-    const arrayMapByData = arrayAPITheNewsAPIComV1NewsTop.getArrayMapByData();
     const arrayLanguage = resultArrayLanguage.data!.fromArrayMap();
-    // Request (for (arrayLanguage)) in the TranslateAPI from LanguageCode and ArrayMap where result MapArrayMap ([0] Where key === languageCode (Language))
     // Request in the localization.json
+    const arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop = arrayAPITheNewsAPIComV1NewsTop.getArrayMapByData();
+    const arrayLanguageCodeByArrayLanguage = arrayLanguage.getArrayLanguageCode();
+    const resultMapArrayMap = await getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndArrayLanguageCodeByArrayLanguageAndArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop(
+        aPIFreeDeeplComV2TranslateWrapperRepository,
+        arrayLanguageCodeByArrayLanguage,
+        arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop);
     // Call static method from ArrayMap (Localization) and ArrayMap (Language) where result Map (Where key === key_language_code (Localization and Language))
     // Call static method from MapArrayMap and PublishedAt and ArrayLocaleCode (For locale_code_${locale_code}) and Map where result MapMapArrayMap ([0] Where key === languageCode (Language).[1] Where key === value (Localization))
     // Request write file from MapMapArrayMap
