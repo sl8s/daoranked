@@ -65,16 +65,26 @@ async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndA
             const arrayMapByTranslationsByAPIFreeDeeplComV2Translate = aPIFreeDeeplComV2Translate.translations.toArrayMap();
             newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop.push({
                 "uuid" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["uuid"],
-                "title" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[0]["text"],
-                "description" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[1]["text"],
-                "keywords" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[2]["text"],
-                "snippet" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[3]["text"],
+                "title" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate.length >= 1
+                    ? arrayMapByTranslationsByAPIFreeDeeplComV2Translate[0]["text"]
+                    : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["title"],
+                "description" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate.length >= 2
+                    ? arrayMapByTranslationsByAPIFreeDeeplComV2Translate[1]["text"]
+                    : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["description"],
+                "keywords" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate.length >= 3
+                    ? arrayMapByTranslationsByAPIFreeDeeplComV2Translate[2]["text"]
+                    : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["keywords"],
+                "snippet" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate.length >= 4
+                    ? arrayMapByTranslationsByAPIFreeDeeplComV2Translate[3]["text"] 
+                    : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["snippet"],
                 "url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["url"],
                 "image_url" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["image_url"],
                 "language" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["language"],
                 "published_at" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["published_at"],
                 "source" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["source"],
-                "categories" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate[4]["text"].split("||"),
+                "categories" : arrayMapByTranslationsByAPIFreeDeeplComV2Translate.length >= 5
+                    ? arrayMapByTranslationsByAPIFreeDeeplComV2Translate[4]["text"].split("||")
+                    : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["categories"],
                 "locale" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["locale"]
             });
         }
