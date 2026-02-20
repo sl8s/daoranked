@@ -8,6 +8,13 @@ describe("Algorithms", () => {
     expect(formattedDateForPreviousDay).toBe("2026-02-04");
   });
 
+  test("getStringFromArrayStrAndSeparator(arrayStr: Array<string>, separator: string)", () => {
+    // First
+    expect(Algorithms.getStringFromArrayStrAndSeparator(["test"],"||")).toBe("test");
+    // Second
+    expect(Algorithms.getStringFromArrayStrAndSeparator(["test","tset"],"||")).toBe("test||tset");
+  });
+
   test("getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>)", () => {
     // First
     expect(Algorithms.getArrayMapFromArrayArrayStringForEndpoints([

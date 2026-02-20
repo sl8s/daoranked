@@ -9,6 +9,19 @@ class Algorithms {
         return dayjs(previousDay).format(template); 
     }
 
+    public static getStringFromArrayStrAndSeparator(arrayStr: Array<string>, separator: string): string {
+        let str = "";
+        for(let i = 0; i < arrayStr.length; i++) {
+            const itemStr = arrayStr[i];
+            if((arrayStr.length - 1) <= i) {
+                str += itemStr;
+                break;
+            }
+            str += itemStr + separator;
+        }
+        return str;
+    }
+
     public static getArrayMapFromArrayArrayStringForEndpoints(arrayArrayString: Array<Array<string>>): Array<Record<string, any>> {
         if(arrayArrayString.length < 2) {
             return [];
