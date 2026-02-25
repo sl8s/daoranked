@@ -60,40 +60,45 @@ class Algorithms {
         return arrayMap;
     }
 
-    /* public getMapFromArrayMapAndPublishedAtAndArrayLocaleCode(arrayMap: Array<Record<string,any>>, publishedAt: number, arrayLocaleCode: Array<string>): Record<string,any> {
-        const newMap: Record<string,any> = {};
-        newMap["published_at"] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "DD-MM-YYYY");
-        if(arrayMap.length <= 0) {
-            return newMap;
-        }
-        for(const itemLocaleCode of arrayLocaleCode) {
-            const newArrayMap: Array<Record<string,any>> = [];
-            let iteration: number = 0;
-            while(iteration < arrayMap.length) {
-                const itemMap = arrayMap[iteration];
-                if(itemMap["locale"] !== itemLocaleCode) {
-                    iteration++;
+    public static getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
+        const mapMap: Record<string, Record<string, any>> = {};
+        for(const itemMapByArrayLanguage of arrayMapByArrayLanguage) {
+            const mapWithLocalization: Record<string, string> = {};
+            let iterationForArrayMapByArrayLocalization: number = 0;
+            while(iterationForArrayMapByArrayLocalization < arrayMapByArrayLocalization.length) {
+                const itemMapByArrayLocalization = arrayMapByArrayLocalization[iterationForArrayMapByArrayLocalization];
+                if(itemMapByArrayLocalization["language_id"] !== itemMapByArrayLanguage["id"]) {
+                    iterationForArrayMapByArrayLocalization++;
                     continue;
                 }
-                newArrayMap.push({
-                    "uuid" : itemMap["uuid"],
-                    "title" : itemMap["title"],
-                    "description" : itemMap["description"],
-                    "keywords" : itemMap["keywords"],
-                    "snippet" : itemMap["snippet"],
-                    "url" : itemMap["url"],
-                    "image_url" : itemMap["image_url"],
-                    "language" : itemMap["language"],
-                    "published_at" : itemMap["published_at"],
-                    "source" : itemMap["source"],
-                    "categories" : itemMap["categories"]
-                });
-                arrayMap.splice(iteration, 1);
+                mapWithLocalization[itemMapByArrayLocalization["key"]] = itemMapByArrayLocalization["value"];
+                arrayMapByArrayLocalization.splice(iterationForArrayMapByArrayLocalization, 1);
             }
-            newMap["locale_code_" + itemLocaleCode] = newArrayMap;
+            mapMap[itemMapByArrayLanguage["language_code"]][mapWithLocalization["published_at"]] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "D MMMM YYYY");
+            const arrayMapByMapArrayMap: Array<Record<string, any>> = mapArrayMap[itemMapByArrayLanguage["language_code"]];
+            for(const itemLocaleCode of arrayLocaleCode) {
+                const newArrayMap: Array<Record<string,any>> = [];
+                for(const itemMapByMapArrayMap of arrayMapByMapArrayMap) {
+                    if(itemMapByMapArrayMap["locale"] !== itemLocaleCode) {
+                        continue;
+                    }
+                    newArrayMap.push({
+                        [mapWithLocalization["title"]] : itemMapByMapArrayMap["title"],
+                        [mapWithLocalization["description"]] : itemMapByMapArrayMap["description"],
+                        [mapWithLocalization["keywords"]] : itemMapByMapArrayMap["keywords"],
+                        [mapWithLocalization["snippet"]] : itemMapByMapArrayMap["snippet"],
+                        [mapWithLocalization["url"]] : itemMapByMapArrayMap["url"],
+                        [mapWithLocalization["image_url"]] : itemMapByMapArrayMap["image_url"],
+                        [mapWithLocalization["published_at"]] : itemMapByMapArrayMap["published_at"],
+                        [mapWithLocalization["source"]] : itemMapByMapArrayMap["source"],
+                        [mapWithLocalization["categories"]] : itemMapByMapArrayMap["categories"]
+                    });
+                }
+                mapMap[itemMapByArrayLanguage["language_code"]][mapWithLocalization["locale_code_" + itemLocaleCode]] = newArrayMap;
+            }
         }
-        return newMap;
-    } */
+        return mapMap;
+    }
 
     public static deleteFromArrayAndDifference(array: Array<any>, difference: number): void {
         if(array.length <= difference) {
