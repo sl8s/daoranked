@@ -60,21 +60,10 @@ class Algorithms {
         return arrayMap;
     }
 
-    public static getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
+    public static getMapMapFromArrayMapByArrayLanguageAndMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
         const mapMap: Record<string, Record<string, any>> = {};
-        for(const itemMapByArrayLanguage of arrayMapByArrayLanguage) {
-            const mapWithLocalization: Record<string, string> = {};
-            let iterationForArrayMapByArrayLocalization: number = 0;
-            while(iterationForArrayMapByArrayLocalization < arrayMapByArrayLocalization.length) {
-                const itemMapByArrayLocalization = arrayMapByArrayLocalization[iterationForArrayMapByArrayLocalization];
-                if(itemMapByArrayLocalization["language_id"] !== itemMapByArrayLanguage["id"]) {
-                    iterationForArrayMapByArrayLocalization++;
-                    continue;
-                }
-                mapWithLocalization[itemMapByArrayLocalization["key"]] = itemMapByArrayLocalization["value"];
-                arrayMapByArrayLocalization.splice(iterationForArrayMapByArrayLocalization, 1);
-            }
-            mapMap[itemMapByArrayLanguage["language_code"]][mapWithLocalization["published_at"]] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "D MMMM YYYY");
+        for(const itemMapByArrayLanguage of arrayMapByArrayLanguage) {   
+            mapMap[itemMapByArrayLanguage["language_code"]][mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["published_at"]] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "D MMMM YYYY");
             const arrayMapByMapArrayMap: Array<Record<string, any>> = mapArrayMap[itemMapByArrayLanguage["language_code"]];
             for(const itemLocaleCode of arrayLocaleCode) {
                 const newArrayMap: Array<Record<string,any>> = [];
@@ -83,18 +72,18 @@ class Algorithms {
                         continue;
                     }
                     newArrayMap.push({
-                        [mapWithLocalization["title"]] : itemMapByMapArrayMap["title"],
-                        [mapWithLocalization["description"]] : itemMapByMapArrayMap["description"],
-                        [mapWithLocalization["keywords"]] : itemMapByMapArrayMap["keywords"],
-                        [mapWithLocalization["snippet"]] : itemMapByMapArrayMap["snippet"],
-                        [mapWithLocalization["url"]] : itemMapByMapArrayMap["url"],
-                        [mapWithLocalization["image_url"]] : itemMapByMapArrayMap["image_url"],
-                        [mapWithLocalization["published_at"]] : itemMapByMapArrayMap["published_at"],
-                        [mapWithLocalization["source"]] : itemMapByMapArrayMap["source"],
-                        [mapWithLocalization["categories"]] : itemMapByMapArrayMap["categories"]
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["title"]] : itemMapByMapArrayMap["title"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["description"]] : itemMapByMapArrayMap["description"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["keywords"]] : itemMapByMapArrayMap["keywords"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["snippet"]] : itemMapByMapArrayMap["snippet"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["url"]] : itemMapByMapArrayMap["url"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["image_url"]] : itemMapByMapArrayMap["image_url"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["published_at"]] : itemMapByMapArrayMap["published_at"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["source"]] : itemMapByMapArrayMap["source"],
+                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["categories"]] : itemMapByMapArrayMap["categories"]
                     });
                 }
-                mapMap[itemMapByArrayLanguage["language_code"]][mapWithLocalization["locale_code_" + itemLocaleCode]] = newArrayMap;
+                mapMap[itemMapByArrayLanguage["language_code"]][mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["locale_code_" + itemLocaleCode]] = newArrayMap;
             }
         }
         return mapMap;
