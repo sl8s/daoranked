@@ -7,6 +7,7 @@ import LanguageWrapperRepository from "../models/language/wrappers_repositories/
 import APIFreeDeeplComV2TranslateWrapperRepository from "../models/api_free_deepl_com_v2_translate/wrappers_repositories/api_free_deepl_com_v2_translate_wrapper_repository.js";
 import ArrayAPIFreeDeeplComV2TranslateWrapper from "../models/api_free_deepl_com_v2_translate/wrappers/array_api_free_deepl_com_v2_translate_wrapper.js";
 import APIFreeDeeplComV2TranslateWrapper from "../models/api_free_deepl_com_v2_translate/wrappers/api_free_deepl_com_v2_translate_wrapper.js";
+import LocalizationWrapperRepository from "../models/localization/wrappers_repositories/localization_wrapper_repository.js";
 
 async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndArrayLanguageCodeByArrayLanguageAndArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop(
     aPIFreeDeeplComV2TranslateWrapperRepository: APIFreeDeeplComV2TranslateWrapperRepository<APIFreeDeeplComV2TranslateWrapper,ArrayAPIFreeDeeplComV2TranslateWrapper>,
@@ -43,8 +44,7 @@ async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndA
                     itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["snippet"],
                     Algorithms.getStringFromArrayStrAndSeparator(itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["categories"], "||")
                 ]);
-            const hasExceptionInTheResultAPIFreeDeeplComV2Translate = resultAPIFreeDeeplComV2Translate.exceptionAdapter.hasException();
-            if(hasExceptionInTheResultAPIFreeDeeplComV2Translate) {
+            if(resultAPIFreeDeeplComV2Translate.exceptionAdapter.hasException()) {
                 newArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop.push({
                     "uuid" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["uuid"],
                     "title" : itemMapByDataByArrayAPITheNewsAPIComV1NewsTop["title"],
@@ -98,6 +98,7 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
     const aPITheNewsAPIComV1NewsTopWrapperRepository = new APITheNewsAPIComV1NewsTopWrapperRepository();
     const languageWrapperRepository = new LanguageWrapperRepository(DefaultPostgreSQLService.instance);
     const aPIFreeDeeplComV2TranslateWrapperRepository = new APIFreeDeeplComV2TranslateWrapperRepository();
+    const localizationWrapperRepository = new LocalizationWrapperRepository(DefaultPostgreSQLService.instance);
     const resultArrayCountry = await countryWrapperRepository.getArrayCountryFromJSONFile();
     const hasExceptionInTheResultArrayCountry = resultArrayCountry.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayCountry) {
@@ -123,16 +124,22 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         return;
     }
     const arrayLanguage = resultArrayLanguage.data!.fromArrayMap();
-    // Request in the localization.json
+    const resultArrayLocalization = await localizationWrapperRepository.getArrayLocalizationFromJSONFile();
+    const hasExceptionInTheResultArrayLocalization = resultArrayLocalization.exceptionAdapter.hasException();
+    if(hasExceptionInTheResultArrayLocalization) {
+        a3QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLocalization(resultArrayLocalization.exceptionAdapter);
+        return;
+    }
+    const arrayLocalization = resultArrayLocalization.data!.fromArrayMap();
     const arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop = arrayAPITheNewsAPIComV1NewsTop.getArrayMapByData();
     const arrayLanguageCodeByArrayLanguage = arrayLanguage.getArrayLanguageCode();
     const resultMapArrayMap = await getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndArrayLanguageCodeByArrayLanguageAndArrayMapByDataByArrayAPITheNewsAPIComV1NewsTop(
         aPIFreeDeeplComV2TranslateWrapperRepository,
         arrayLanguageCodeByArrayLanguage,
         arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop);
-    // Call static method from ArrayMap (Localization) and ArrayMap (Language) where result Map (Where key === key_language_code (Localization and Language))
-    // Call static method from MapArrayMap and PublishedAt and ArrayLocaleCode (For locale_code_${locale_code}) and Map where result MapMapArrayMap ([0] Where key === languageCode (Language).[1] Where key === value (Localization))
-    // Request write file from MapMapArrayMap
+    // Write unit test method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
+    // Call static method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
+    // Request write file from MapMap
 }
 
 function a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry(exceptionAdapter: ExceptionAdapter): void {
@@ -147,6 +154,11 @@ function a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITh
 
 function a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage(exceptionAdapter: ExceptionAdapter): void {
     debugPrintMethod("a2QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLanguage");
+    // Request write "ExceptionAdapter" in the file
+}
+
+function a3QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLocalization(exceptionAdapter: ExceptionAdapter): void {
+    debugPrintMethod("a3QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLocalization");
     // Request write "ExceptionAdapter" in the file
 }
 
