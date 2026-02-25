@@ -137,8 +137,8 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         aPIFreeDeeplComV2TranslateWrapperRepository,
         arrayLanguageCodeByArrayLanguage,
         arrayMapByDataByArrayAPITheNewsAPIComV1NewsTop);
-    // Write unit test method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
-    // Call static method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndArrayMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, arrayMapByArrayLocalization: Array<Record<string, any>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
+    // Write unit test method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
+    // Call static method "Algorithms.getMapMapFromArrayMapByArrayLanguageAndMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
     // Request write file from MapMap
 }
 
