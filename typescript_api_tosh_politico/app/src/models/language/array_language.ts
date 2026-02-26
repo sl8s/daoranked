@@ -47,12 +47,12 @@ class ArrayLanguage<T extends Language> extends BaseArrayModel<T> {
         return arrayLanguageCode;
     }
 
-    public getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
+    public getMapMapFromMapMapByArrayLocalizationAndPublishedOnAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedOn: string, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
         const mapMap: Record<string, Record<string, any>> = {};
         for(const itemModel of this.arrayModel) {
             mapMap[itemModel.languageCode] = {};
             mapMap[itemModel.languageCode][mapMapByArrayLocalization[itemModel.id]["language"]] = itemModel.name;
-            mapMap[itemModel.languageCode][mapMapByArrayLocalization[itemModel.id]["published_at"]] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "D MMMM YYYY");
+            mapMap[itemModel.languageCode][mapMapByArrayLocalization[itemModel.id]["published_at"]] = publishedOn;
             const arrayMapByMapArrayMap: Array<Record<string, any>> = mapArrayMap[itemModel.languageCode];
             for(const itemLocaleCodeByArrayCountry of arrayLocaleCodeByArrayCountry) {
                 const newArrayMap: Array<Record<string,any>> = [];

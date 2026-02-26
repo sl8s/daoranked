@@ -17,7 +17,7 @@ describe("ArrayLanguage", () => {
     expect(arrayLanguage.getArrayLanguageCode()).toStrictEqual(["en"]);
   });
 
-  test("getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)", () => {
+  test("getMapMapFromMapMapByArrayLocalizationAndPublishedOnAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedOn: string, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)", () => {
     // First
     const arrayLanguage = new ArrayLanguage([
       new Language("c94cb4e0-034b-4dc4-b92d-9638ffa2fae2", "English", "en"),
@@ -150,7 +150,7 @@ describe("ArrayLanguage", () => {
         }
       ]
     };
-    expect(arrayLanguage.getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization, 1770296326502, arrayLocaleCodeByArrayCountry, mapArrayMap)).toStrictEqual({
+    expect(arrayLanguage.getMapMapFromMapMapByArrayLocalizationAndPublishedOnAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization, "4 February 2026", arrayLocaleCodeByArrayCountry, mapArrayMap)).toStrictEqual({
       "en" : {
         "Language" : "English",
         "Published in" : "4 February 2026",
@@ -296,7 +296,7 @@ describe("ArrayLanguage", () => {
         }
       ]
     };
-    expect(arrayLanguageSecond.getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalizationSecond, 1770296326502, arrayLocaleCodeByArrayCountrySecond, mapArrayMapSecond)).toStrictEqual({
+    expect(arrayLanguageSecond.getMapMapFromMapMapByArrayLocalizationAndPublishedOnAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalizationSecond, "4 February 2026", arrayLocaleCodeByArrayCountrySecond, mapArrayMapSecond)).toStrictEqual({
       "en" : {
         "Language" : "English",
         "Published in" : "4 February 2026",
