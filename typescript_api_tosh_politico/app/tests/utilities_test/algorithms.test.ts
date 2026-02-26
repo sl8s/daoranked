@@ -130,16 +130,16 @@ describe("Algorithms", () => {
     ]);
   });
 
-  test("deleteFromArrayAndDifference(array: Array<any>, difference: number)", () => {
+  test("deleteFromArrayAnyAndDifference(arrayAny: Array<any>, difference: number)", () => {
      // First
-     const arrayFirst = new Array<string>("1", "2");
-     Algorithms.deleteFromArrayAndDifference(arrayFirst,2);
-     expect(arrayFirst.length).toBe(2);
+     const arrayString = new Array<string>("1", "2");
+     Algorithms.deleteFromArrayAnyAndDifference(arrayString,2);
+     expect(arrayString.length).toBe(2);
      // Second
-     const arraySecond = new Array<string>("1", "2", "3");
-     Algorithms.deleteFromArrayAndDifference(arraySecond,2);
-     expect(arraySecond.length).toBe(1);
-     expect(arraySecond[0]).toBe("1");
+     const arrayStringSecond = new Array<string>("1", "2", "3");
+     Algorithms.deleteFromArrayAnyAndDifference(arrayStringSecond,2);
+     expect(arrayStringSecond.length).toBe(1);
+     expect(arrayStringSecond[0]).toBe("1");
   });
 
   test("isStatusCodeNotEqualsTwoHundredAndLengthByArrayMoreThanIteration(statusCode: number, lengthByArray: number, iteration: number)", () => {

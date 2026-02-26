@@ -41,10 +41,10 @@ class Algorithms {
                 continue;
             }
             lengthByFirstItemArrayString > lengthBySecondItemArrayString 
-                ? Algorithms.deleteFromArrayAndDifference(arrayArrayString[index],lengthByFirstItemArrayString - lengthBySecondItemArrayString) 
+                ? Algorithms.deleteFromArrayAnyAndDifference(arrayArrayString[index],lengthByFirstItemArrayString - lengthBySecondItemArrayString) 
                 : null;
             lengthByFirstItemArrayString < lengthBySecondItemArrayString 
-                ? Algorithms.deleteFromArrayAndDifference(arrayArrayString[index+1],lengthBySecondItemArrayString - lengthByFirstItemArrayString) 
+                ? Algorithms.deleteFromArrayAnyAndDifference(arrayArrayString[index+1],lengthBySecondItemArrayString - lengthByFirstItemArrayString) 
                 : null;
             const numberOfEndpoints: number = (arrayArrayString[index].length + arrayArrayString[index+1].length) / 2;
             let currentEndpoint: number = 0;
@@ -60,42 +60,13 @@ class Algorithms {
         return arrayMap;
     }
 
-    public static getMapMapFromArrayMapByArrayLanguageAndMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeAndMapArrayMap(arrayMapByArrayLanguage: Array<Record<string, any>>, mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCode: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>): Record<string, Record<string, any>> {
-        const mapMap: Record<string, Record<string, any>> = {};
-        for(const itemMapByArrayLanguage of arrayMapByArrayLanguage) {   
-            mapMap[itemMapByArrayLanguage["language_code"]][mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["published_at"]] = Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(publishedAt, "D MMMM YYYY");
-            const arrayMapByMapArrayMap: Array<Record<string, any>> = mapArrayMap[itemMapByArrayLanguage["language_code"]];
-            for(const itemLocaleCode of arrayLocaleCode) {
-                const newArrayMap: Array<Record<string,any>> = [];
-                for(const itemMapByMapArrayMap of arrayMapByMapArrayMap) {
-                    if(itemMapByMapArrayMap["locale"] !== itemLocaleCode) {
-                        continue;
-                    }
-                    newArrayMap.push({
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["title"]] : itemMapByMapArrayMap["title"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["description"]] : itemMapByMapArrayMap["description"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["keywords"]] : itemMapByMapArrayMap["keywords"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["snippet"]] : itemMapByMapArrayMap["snippet"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["url"]] : itemMapByMapArrayMap["url"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["image_url"]] : itemMapByMapArrayMap["image_url"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["published_at"]] : itemMapByMapArrayMap["published_at"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["source"]] : itemMapByMapArrayMap["source"],
-                        [mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["categories"]] : itemMapByMapArrayMap["categories"]
-                    });
-                }
-                mapMap[itemMapByArrayLanguage["language_code"]][mapMapByArrayLocalization[itemMapByArrayLanguage["id"]]["locale_code_" + itemLocaleCode]] = newArrayMap;
-            }
-        }
-        return mapMap;
-    }
-
-    public static deleteFromArrayAndDifference(array: Array<any>, difference: number): void {
-        if(array.length <= difference) {
+    public static deleteFromArrayAnyAndDifference(arrayAny: Array<any>, difference: number): void {
+        if(arrayAny.length <= difference) {
             return;
         }
         let iteration: number = 0;
         while(iteration < difference) {
-            array.splice(array.length - 1, 1);
+            arrayAny.splice(arrayAny.length - 1, 1);
             iteration++;
         }
     }
