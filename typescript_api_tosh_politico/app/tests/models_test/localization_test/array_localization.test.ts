@@ -9,6 +9,42 @@ describe("ArrayLocalization", () => {
     ]);
     expect(arrayLocalization.getArrayValue()).toStrictEqual(["Title"]);
   });
+  test("getMapMap()", () => {
+    // First
+    const arrayLocalization = new ArrayLocalization([
+      new Localization("de1dcfe1-2da6-4e2b-959b-95794c6af99b", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "title", "Title"),
+      new Localization("2f527a68-3547-4b65-9c73-4b8e0df3059f", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "description", "Description"),
+      new Localization("40b1aeb5-0308-4075-a8eb-45cb6c011e5a", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "keywords", "Keywords"),
+    ]);
+    expect(arrayLocalization.getMapMap()).toStrictEqual({
+      "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583" : {
+        "title" : "Title",
+        "description" : "Description",
+        "keywords" : "Keywords"
+      }
+    });
+    // Second
+    const arrayLocalizationSecond = new ArrayLocalization([
+      new Localization("de1dcfe1-2da6-4e2b-959b-95794c6af99b", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "title", "Title"),
+      new Localization("00b369cc-d5e0-4be0-ac41-9905ffffce39", "a6cbda7b-d05d-4677-8f18-a0d84ee8dc16", "title", "Titel"),
+      new Localization("2f527a68-3547-4b65-9c73-4b8e0df3059f", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "description", "Description"),
+      new Localization("40b1aeb5-0308-4075-a8eb-45cb6c011e5a", "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583", "keywords", "Keywords"),
+      new Localization("fedabd06-049f-418d-acaf-b81758bc018c", "a6cbda7b-d05d-4677-8f18-a0d84ee8dc16", "description", "Beschreibung"),
+      new Localization("9e844783-9d2d-4a44-b209-197141f1670d", "a6cbda7b-d05d-4677-8f18-a0d84ee8dc16", "keywords", "Schlüsselwörter"),
+    ]);
+    expect(arrayLocalizationSecond.getMapMap()).toStrictEqual({
+      "b7f4d776-a2ce-4572-ba07-1b4bc5f4c583" : {
+        "title" : "Title",
+        "description" : "Description",
+        "keywords" : "Keywords"
+      },
+      "a6cbda7b-d05d-4677-8f18-a0d84ee8dc16" : {
+        "title" : "Titel",
+        "description" : "Beschreibung",
+        "keywords" : "Schlüsselwörter"
+      }
+    });
+  });
   test("sortFromArrayLanguageIdByLanguageId(arrayLanguageId: Array<string>)", () => {
     // First
     const arrayLocalization = new ArrayLocalization([]);

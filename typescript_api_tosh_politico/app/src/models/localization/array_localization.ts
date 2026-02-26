@@ -38,6 +38,19 @@ class ArrayLocalization<T extends Localization> extends BaseArrayModel<T> {
         return arrayValue;
     }
 
+    public getMapMap(): Record<string, Record<string, string>> {
+        const mapMap: Record<string, Record<string, string>> = {};
+        for(const itemModel of this.arrayModel) {
+            if(itemModel.languageId in mapMap) {
+                mapMap[itemModel.languageId][itemModel.key] = itemModel.value;
+                continue;     
+            }
+            mapMap[itemModel.languageId] = {};
+            mapMap[itemModel.languageId][itemModel.key] = itemModel.value;
+        }
+        return mapMap;
+    }
+
     public sortFromArrayLanguageIdByLanguageId(arrayLanguageId: Array<string>): void {
         if(this.arrayModel.length <= 0 || arrayLanguageId.length <= 0) {
             return;
