@@ -35,7 +35,7 @@ class ArrayAPITheNewsAPIComV1NewsTop<T extends APITheNewsAPIComV1NewsTop> extend
     public getArrayAPITheNewsAPIComV1NewsTopParameterData(): ArrayAPITheNewsAPIComV1NewsTopParameterData<APITheNewsAPIComV1NewsTopParameterData> {
         const arrayAPITheNewsAPIComV1NewsTopParameterData: Array<APITheNewsAPIComV1NewsTopParameterData> = [];
         for(const itemModel of this.arrayModel) {
-            arrayAPITheNewsAPIComV1NewsTopParameterData.push(...itemModel.data.arrayModel);
+            arrayAPITheNewsAPIComV1NewsTopParameterData.push(...itemModel.data.clone().arrayModel);
         }
         return new ArrayAPITheNewsAPIComV1NewsTopParameterData<APITheNewsAPIComV1NewsTopParameterData>(arrayAPITheNewsAPIComV1NewsTopParameterData);
     }
