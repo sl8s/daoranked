@@ -1,5 +1,19 @@
 [
     {
+        "id" : "861faea1-1700-4366-86cf-6bfda2c54a9f",
+        "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
+        "key" : "id",
+        "value" : "Identifier"
+    },
+    {
+        "id" : "0711d1fe-2d5e-4aae-8fd5-68704804db3d",
+        "language_id" : "2138fdbb-c4fc-47ed-870d-f01c5a698d04",
+        "key" : "id",
+        "value" : "Идентификатор"
+    },
+
+    
+    {
         "id" : "f7a61992-eecc-4c5c-beef-29d0f688e50d",
         "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
         "key" : "language",
