@@ -69,7 +69,7 @@ async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndA
     return mapArrayMap;
 }
 
-async function generatedPoliticalNewsJSONScript(): Promise<void> {
+async function generatedPoliticalNewsJSONScript(isProduction: boolean): Promise<void> {
     const countryWrapperRepository = new CountryWrapperRepository(DefaultPostgreSQLService.instance);
     const aPITheNewsAPIComV1NewsTopWrapperRepository = new APITheNewsAPIComV1NewsTopWrapperRepository();
     const languageWrapperRepository = new LanguageWrapperRepository(DefaultPostgreSQLService.instance);
@@ -86,7 +86,7 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
     const currentTime = Date.now();
     const resultArrayAPITheNewsAPIComV1NewsTop = await aPITheNewsAPIComV1NewsTopWrapperRepository.getArrayAPITheNewsAPIComV1NewsTopByPublishedOnAndArrayLocaleCode(
         Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(currentTime,"YYYY-MM-DD"),
-        arrayLocaleCodeByArrayCountry);
+        isProduction ? arrayLocaleCodeByArrayCountry : ["us", "gb"]);
     const hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop) {
         a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter);
@@ -113,9 +113,13 @@ async function generatedPoliticalNewsJSONScript(): Promise<void> {
         aPIFreeDeeplComV2TranslateWrapperRepository,
         arrayLanguageCodeByArrayLanguage,
         arrayAPITheNewsAPIComV1NewsTopParameterDataByArrayAPITheNewsAPIComV1NewsTop);
-    // Write unit test method "ArrayLanguage.getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
-    // Call static method "ArrayLanguage.getMapMapFromMapMapByArrayLocalizationAndPublishedAtAndArrayLocaleCodeByArrayCountryAndMapArrayMap(mapMapByArrayLocalization: Record<string, Record<string, string>>, publishedAt: number, arrayLocaleCodeByArrayCountry: Array<string>, mapArrayMap: Record<string, Array<Record<string, any>>>)"
-    // Request write file from MapMap
+    const mapMapByArrayLocalization = arrayLocalization.getMapMap();
+    const mapMapByArrayLanguage = arrayLanguage.getMapMapFromMapMapByArrayLocalizationAndPublishedOnAndArrayLocaleCodeByArrayCountryAndMapArrayMap(
+        mapMapByArrayLocalization,
+        Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(currentTime,"D MMMM YYYY"),
+        arrayLocaleCodeByArrayCountry,
+        resultMapArrayMap);
+    // Request write "Record<string, Record<string, any>>" in the file
 }
 
 function a0QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayCountry(exceptionAdapter: ExceptionAdapter): void {
@@ -138,5 +142,5 @@ function a3QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayLocal
     // Request write "ExceptionAdapter" in the file
 }
 
-generatedPoliticalNewsJSONScript();
+generatedPoliticalNewsJSONScript(process.argv[2] === "true");
 
