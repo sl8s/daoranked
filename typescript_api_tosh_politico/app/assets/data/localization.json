@@ -1,5 +1,19 @@
 [
     {
+        "id" : "f7a61992-eecc-4c5c-beef-29d0f688e50d",
+        "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
+        "key" : "language",
+        "value" : "Language"
+    },
+    {
+        "id" : "f9a4f5a4-af82-4c02-a4b4-ec3e48150ecc",
+        "language_id" : "2138fdbb-c4fc-47ed-870d-f01c5a698d04",
+        "key" : "language",
+        "value" : "Язык"
+    },
+    
+
+    {
         "id" : "f1b35cb7-8405-4ead-a2c8-bb94322ac28d",
         "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
         "key" : "published_at",
@@ -26,6 +40,7 @@
         "value" : "Заголовок"
     },
 
+    
     {
         "id" : "f70fd1da-af20-4c9a-b00d-38441c678b6d",
         "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
@@ -108,6 +123,21 @@
         "key" : "source",
         "value" : "Источник"
     },
+
+
+    {
+        "id" : "8aefd1ad-4376-43c8-bfc0-9867239edcff",
+        "language_id" : "c94cb4e0-034b-4dc4-b92d-9638ffa2fae2",
+        "key" : "categories",
+        "value" : "Categories"
+    },
+    {
+        "id" : "d1639e5b-c41f-44d7-ae79-83c8635f36eb",
+        "language_id" : "2138fdbb-c4fc-47ed-870d-f01c5a698d04",
+        "key" : "categories",
+        "value" : "Категории"
+    },
+
 
     {
         "id" : "aa71a9be-a7af-47f0-abc9-3f45f155a562",
