@@ -7,8 +7,10 @@
     "download": "npm install",
     "build": "npx tsc",
     "test": "npx vitest run",
-    "script:generated_political_news_json:dev": "node --env-file=../.env.dev ./build/scripts/generated_political_news_json_script.js false",
-    "script:generated_political_news_json:prod": "node --env-file=../.env.prod ./build/scripts/generated_political_news_json_script.js true",
+    "script:generated_political_news_json:limit:dev": "node --env-file=../.env.dev ./build/scripts/generated_political_news_json_script.js false",
+    "script:generated_political_news_json:not_limit:dev": "node --env-file=../.env.dev ./build/scripts/generated_political_news_json_script.js true",
+    "script:generated_political_news_json:limit:prod": "node --env-file=../.env.prod ./build/scripts/generated_political_news_json_script.js false",
+    "script:generated_political_news_json:not_limit:prod": "node --env-file=../.env.prod ./build/scripts/generated_political_news_json_script.js true",
     "test:write_and_read_file_json": "node ./build/tests/write_and_read_file_json_test.js",
     "test:request_to_url_api_free_deepl_com_v2_translate": "node --env-file=../.env.dev ./build/tests/request_to_url_api_free_deepl_com_v2_translate_test.js"
   },

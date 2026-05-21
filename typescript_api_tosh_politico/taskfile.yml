@@ -19,14 +19,22 @@ tasks:
     dir: "{{.app_directory}}"
     cmds:
       - npm run test
-  npm:script:generated_political_news_json:dev:
+  npm:script:generated_political_news_json:limit:dev:
     dir: "{{.app_directory}}"
     cmds:
-      - npm run script:generated_political_news_json:dev
-  npm:script:generated_political_news_json:prod:
+      - npm run script:generated_political_news_json:limit:dev
+  npm:script:generated_political_news_json:not_limit:dev:
     dir: "{{.app_directory}}"
     cmds:
-      - npm run script:generated_political_news_json:prod
+      - npm run script:generated_political_news_json:not_limit:dev
+  npm:script:generated_political_news_json:limit:prod:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run script:generated_political_news_json:limit:prod
+  npm:script:generated_political_news_json:not_limit:prod:
+    dir: "{{.app_directory}}"
+    cmds:
+      - npm run script:generated_political_news_json:not_limit:prod
   npm:test:write_and_read_file_json:
     dir: "{{.app_directory}}"
     cmds:
