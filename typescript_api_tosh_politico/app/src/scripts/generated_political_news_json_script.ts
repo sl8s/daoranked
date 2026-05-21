@@ -69,7 +69,7 @@ async function getMapArrayMapFromAPIFreeDeeplComV2TranslateWrapperRepositoryAndA
     return mapArrayMap;
 }
 
-async function generatedPoliticalNewsJSONScript(isProduction: boolean): Promise<void> {
+async function generatedPoliticalNewsJSONScript(isNotLimit: boolean): Promise<void> {
     const countryWrapperRepository = new CountryWrapperRepository(DefaultPostgreSQLService.instance);
     const aPITheNewsAPIComV1NewsTopWrapperRepository = new APITheNewsAPIComV1NewsTopWrapperRepository();
     const languageWrapperRepository = new LanguageWrapperRepository(DefaultPostgreSQLService.instance);
@@ -86,7 +86,7 @@ async function generatedPoliticalNewsJSONScript(isProduction: boolean): Promise<
     const currentTime = Date.now();
     const resultArrayAPITheNewsAPIComV1NewsTop = await aPITheNewsAPIComV1NewsTopWrapperRepository.getArrayAPITheNewsAPIComV1NewsTopByPublishedOnAndArrayLocaleCode(
         Algorithms.getFormattedDateForPreviousDayFromMillisecondsAndTemplate(currentTime,"YYYY-MM-DD"),
-        isProduction ? arrayLocaleCodeByArrayCountry : ["us", "gb"]);
+        isNotLimit ? arrayLocaleCodeByArrayCountry : ["us", "gb"]);
     const hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop = resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter.hasException();
     if(hasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop) {
         a1QQGeneratedPoliticalNewsJSONScriptQQHasExceptionInTheResultArrayAPITheNewsAPIComV1NewsTop(resultArrayAPITheNewsAPIComV1NewsTop.exceptionAdapter);
