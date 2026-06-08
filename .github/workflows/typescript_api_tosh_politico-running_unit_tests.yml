@@ -5,7 +5,8 @@ on:
   workflow_dispatch:
 env:
   node_version: 24.7.0
-  working_directory: typescript_api_tosh_politico/app
+  task_version: 3.45.4
+  working_directory: typescript_api_tosh_politico
 jobs:
   task:
     runs-on: ubuntu-latest
@@ -14,7 +15,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ env.node_version }}
-      - run: npm run download
+      - uses: go-task/setup-task@v2
+        with:
+          version: ${{ env.task_version }}
+      - run: task --list-all
+        working-directory: ${{ env.working_directory }}    
+      - run: task npm:download
         working-directory: ${{ env.working_directory }}
-      - run: npm run test
+      - run: task npm:tests
         working-directory: ${{ env.working_directory }}
