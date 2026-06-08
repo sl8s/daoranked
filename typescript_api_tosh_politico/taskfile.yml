@@ -19,24 +19,11 @@ tasks:
     dir: "{{.app_directory}}"
     cmds:
       - npm run tests
-  npm:write_and_read_file_json:
+  npm:write_and_read_file_json_test:
     dir: "{{.app_directory}}"
     cmds:
-      - npm run write_and_read_file_json
-  npm:request_to_url_api_free_deepl_com_v2_translate:
+      - npm run write_and_read_file_json_test
+  npm:request_to_url_api_free_deepl_com_v2_translate_test:
     dir: "{{.app_directory}}"
     cmds:
-      - npm run request_to_url_api_free_deepl_com_v2_translate
-  docker:run:dev:
-    cmds:
-      - docker-compose -f docker-compose.dev.yml --env-file .env.dev up --build
-  docker:stop:dev:
-    cmds:
-      - docker-compose -f docker-compose.dev.yml --env-file .env.dev down
-  docker:run:prod:
-    cmds:
-      - docker build -f Dockerfile.prod -t typescript_api_tosh_politico:latest .
-      - docker run -d -p 80:80 --env-file .env.prod --name typescript_api_tosh_politico typescript_api_tosh_politico:latest
-  docker:stop:prod:
-    cmds:
-      - docker rm -f typescript_api_tosh_politico
+      - npm run request_to_url_api_free_deepl_com_v2_translate_test

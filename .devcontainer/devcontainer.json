@@ -1,17 +1,7 @@
 {
-  "name": "dev",
   "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu",
   "remoteEnv": {
-    "DB_DEPENDENCY_NAME": "${localEnv:DB_DEPENDENCY_NAME}",
-    "POSTGRES_PORT": "${localEnv:POSTGRES_PORT}",
-    "POSTGRES_USER": "${localEnv:POSTGRES_USER}",
-    "POSTGRES_PASSWORD": "${localEnv:POSTGRES_PASSWORD}",
-    "POSTGRES_DB": "${localEnv:POSTGRES_DB}",
-    "ADMINER_PORT": "${localEnv:ADMINER_PORT}",
-    "TOKEN_FROM_API_FREE_DEEPL_COM": "${localEnv:TOKEN_FROM_API_FREE_DEEPL_COM}",
-    "TOKEN_FROM_API_THENEWSAPI_COM": "${localEnv:TOKEN_FROM_API_THENEWSAPI_COM}",
-    "POSTGRES_DATABASE_URL": "${localEnv:POSTGRES_DATABASE_URL}",
-    "PORT": "${localEnv:PORT}"
+    "POSTGRES_DATABASE_URL": "${localEnv:POSTGRES_DATABASE_URL}"
   },
   "postCreateCommand": "./.devcontainer/generate_env.sh"
 }
