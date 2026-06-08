@@ -18,8 +18,6 @@ jobs:
       - uses: go-task/setup-task@v2
         with:
           version: ${{ env.task_version }}
-      - run: task --list-all
-        working-directory: ${{ env.working_directory }}    
       - run: task npm:download
         working-directory: ${{ env.working_directory }}
       - run: task npm:tests
