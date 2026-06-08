@@ -1,7 +1,0 @@
-.idea/
-.DS_Store
-.env
-/app/tmp/
-/app/build/
-/app/node_modules/
-/app/package-lock.json

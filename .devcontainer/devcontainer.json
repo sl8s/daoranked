@@ -1,7 +1,0 @@
-{
-  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu",
-  "remoteEnv": {
-    "POSTGRES_DATABASE_URL": "${localEnv:POSTGRES_DATABASE_URL}"
-  },
-  "postCreateCommand": "./.devcontainer/generate_env.sh"
-}

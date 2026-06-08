@@ -1,5 +1,5 @@
 {
-  "name": "typescript_api_tosh_politico",
+  "name": "typescript_scripts_tosh_politico",
   "version": "0.0.1",
   "type": "module",
   "private": true,
@@ -7,16 +7,14 @@
     "download": "npm install",
     "build": "npx tsc",
     "tests": "npx vitest run",
-    "write_and_read_file_json_test": "node ./build/tests/write_and_read_file_json_test.js",
-    "request_to_url_api_free_deepl_com_v2_translate_test": "node --env-file=../.env ./build/tests/request_to_url_api_free_deepl_com_v2_translate_test.js"
+    "write_and_read_file_json_test": "node ./build/tests/write_and_read_file_json_test.js"
   },
   "dependencies": {
     "dayjs": "^1.11.19",
-    "pg": "^8.16.3",
     "smvp_typescript": "https://github.com/sl8s/smvp/releases/download/v1.1.1/smvp_typescript_v1_0_8.tgz"
   },
   "devDependencies": {
-    "@types/pg": "^8.16.0",
+    "@types/node": "^25.9.2",
     "typescript": "^5.9.3",
     "vitest": "^4.0.17"
   }

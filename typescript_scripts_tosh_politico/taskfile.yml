@@ -1,0 +1,18 @@
+version: "3"
+
+tasks:
+  npm:download:
+    cmds:
+      - rm -rf ./node_modules
+      - rm -f package-lock.json
+      - npm run download
+  npm:build:
+    cmds:
+      - rm -rf ./build
+      - npm run build
+  npm:tests:
+    cmds:
+      - npm run tests
+  npm:write_and_read_file_json_test:
+    cmds:
+      - npm run write_and_read_file_json_test

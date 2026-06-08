@@ -1,14 +1,10 @@
 import { BaseModelWrapperRepository, ResultModelWrapper } from "smvp_typescript";
-import BasePostgreSQLService from "../../../services/postgre_sql_service/base_postgre_sql_service.js";
 import ExampleWrapper from "../wrappers/example_wrapper.js";
 import ArrayExampleWrapper from "../wrappers/array_example_wrapper.js";
 
 class ExampleWrapperRepository<T extends ExampleWrapper, Y extends ArrayExampleWrapper> extends BaseModelWrapperRepository {
-    protected readonly basePostgreSQLService: BasePostgreSQLService;
-
-    public constructor(basePostgreSQLService: BasePostgreSQLService) {
+    public constructor() {
         super();
-        this.basePostgreSQLService = basePostgreSQLService;
     }
 
     public override dispose(): void {
