@@ -1,8 +1,6 @@
 .idea/
 .DS_Store
 .env
-.env.dev
-.env.prod
 /app/tmp/
 /app/build/
 /app/node_modules/
