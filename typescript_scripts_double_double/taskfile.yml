@@ -15,4 +15,4 @@ tasks:
       - npm run tests
   npm:write_and_read_file_json_test:
     cmds:
-      - npm run write_and_read_file_json_test
+      - npm run write_and_read_file_json_test -- {{.CLI_ARGS}}
