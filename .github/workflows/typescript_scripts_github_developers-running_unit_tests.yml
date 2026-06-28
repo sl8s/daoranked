@@ -1,4 +1,4 @@
-name: typescript_scripts_double_double-running_unit_tests
+name: typescript_scripts_github_developers-running_unit_tests
 run-name: ${{ github.actor }}
 on:
   push:
@@ -6,7 +6,7 @@ on:
 env:
   node_version: 24.7.0
   task_version: 3.45.4
-  working_directory: typescript_scripts_double_double
+  working_directory: typescript_scripts_github_developers
 jobs:
   task:
     runs-on: ubuntu-latest
