@@ -13,6 +13,6 @@ tasks:
   npm:tests:
     cmds:
       - npm run tests
-  npm:write_and_read_file_json_test:
+  npm:write_and_read_file_json_custom_test:
     cmds:
-      - npm run write_and_read_file_json_test -- {{.CLI_ARGS}}
+      - npm run write_and_read_file_json_custom_test -- {{.CLI_ARGS}}

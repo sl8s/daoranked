@@ -7,11 +7,11 @@
     "download": "npm install",
     "build": "npx tsc",
     "tests": "npx vitest run",
-    "write_and_read_file_json_test": "node ./build/tests/write_and_read_file_json_test.js"
+    "write_and_read_file_json_custom_test": "node ./build/custom_tests/write_and_read_file_json_custom_test.js"
   },
   "dependencies": {
     "dayjs": "^1.11.19",
-    "smvp_typescript": "https://github.com/sl8s/smvp/releases/download/v1.1.1/smvp_typescript_v1_0_8.tgz"
+    "smv_typescript": "https://github.com/sl8s/smv/releases/download/v2.0.0/smv_typescript_v2_0_0.tgz"
   },
   "devDependencies": {
     "@types/node": "^25.9.2",

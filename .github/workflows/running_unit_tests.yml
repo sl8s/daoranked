@@ -1,4 +1,4 @@
-name: typescript_scripts_inside_bet-running_unit_tests
+name: running_unit_tests
 run-name: ${{ github.actor }}
 on:
   push:
@@ -6,7 +6,6 @@ on:
 env:
   node_version: 24.7.0
   task_version: 3.45.4
-  working_directory: typescript_scripts_inside_bet
 jobs:
   task:
     runs-on: ubuntu-latest
@@ -19,6 +18,4 @@ jobs:
         with:
           version: ${{ env.task_version }}
       - run: task npm:download
-        working-directory: ${{ env.working_directory }}
       - run: task npm:tests
-        working-directory: ${{ env.working_directory }}

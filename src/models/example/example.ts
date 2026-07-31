@@ -1,4 +1,4 @@
-import { BaseModel } from "smvp_typescript";
+import { BaseModel } from "smv_typescript";
 
 class Example extends BaseModel {
     public constructor(id: string) {
