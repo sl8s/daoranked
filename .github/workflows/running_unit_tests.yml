@@ -18,4 +18,4 @@ jobs:
         with:
           version: ${{ env.task_version }}
       - run: task npm:download
-      - run: task npm:tests
+      - run: task npm:test
