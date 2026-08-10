@@ -1,5 +1,5 @@
 import { expect, test, describe } from "vitest"
-import Example from "../../src/models/example.js";
+import Example from "../../../src/models/example/example.js";
 
 describe("Example", () => {
   test("example()", () => {
