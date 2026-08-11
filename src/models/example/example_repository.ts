@@ -1,6 +1,6 @@
 import { BaseModelRepository, ResultModel } from "smv_typescript";
-import Example from "../models/example/example.js";
-import ArrayExample from "../models/example/array_example.js";
+import Example from "./example.js";
+import ArrayExample from "./array_example.js";
 
 class ExampleRepository<T extends Example, Y extends ArrayExample<T>> extends BaseModelRepository<T,Y> {
     public constructor() {
