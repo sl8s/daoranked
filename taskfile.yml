@@ -1,18 +1,80 @@
 version: "3"
 
+env:
+  dev_env_file: dev.env
+  prod_env_file: prod.env
+  general_directory: ./general
+  website_directory: ./website
+  website_version: 0.0.1
+  windows_service_directory: ./windows_service
 tasks:
-  npm:download:
+  root:docker:website:start:
+    requires:
+      vars: [MODE, PORT]
     cmds:
-      - rm -rf node_modules/
-      - rm -f package-lock.json
-      - npm run download
-  npm:build:
+      - docker rm -f website
+      - docker build -t website:{{.website_version}} -f Dockerfile.website .
+      - cmd: docker run --restart unless-stopped --env-file {{.dev_env_file}} --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
+        if: "{{and (eq .MODE \"dev\") (not (empty .PORT))}}"
+      - cmd: docker run --restart unless-stopped --env-file {{.prod_env_file}} --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
+        if: "{{and (eq .MODE \"prod\") (not (empty .PORT))}}"
+  root:docker:website:stop:
     cmds:
-      - rm -rf build/
-      - npm run build
-  npm:test:
+      - docker stop website
+      - docker rm -f website
+  general:go:download:
+    dir: "{{.general_directory}}"
     cmds:
-      - npm run test
-  npm:write_and_read_file_json_custom_test:
+      - go mod download
+  general:go:test:
+    dir: "{{.general_directory}}"
     cmds:
-      - npm run write_and_read_file_json_custom_test -- {{.CLI_ARGS}}
+      - go test -v -race -cover ./...
+  general:go:check:
+    dir: "{{.general_directory}}"
+    cmds:
+      - go mod tidy -diff
+      - go mod verify
+      - go fix -diff ./...
+      - go fmt -n ./...
+      - go vet ./...
+  general:go:adjust:
+    dir: "{{.general_directory}}"
+    cmds:
+      - go mod tidy
+      - go mod verify
+      - go fix ./...
+      - go fmt ./...
+      - go vet ./...
+  website:go:download:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go mod download
+  website:go:check:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go mod tidy -diff
+      - go mod verify
+      - go fmt -n ./...
+  website:go:adjust:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go mod tidy
+      - go mod verify
+      - go fmt ./...
+  windows_service:go:download:
+    dir: "{{.windows_service_directory}}"
+    cmds:
+      - go mod download
+  windows_service:go:check:
+    dir: "{{.windows_service_directory}}"
+    cmds:
+      - go mod tidy -diff
+      - go mod verify
+      - go fmt -n ./...
+  windows_service:go:adjust:
+    dir: "{{.windows_service_directory}}"
+    cmds:
+      - go mod tidy
+      - go mod verify
+      - go fmt ./...

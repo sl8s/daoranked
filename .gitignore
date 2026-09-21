@@ -1,5 +1,5 @@
 **/.DS_Store
-build/
-node_modules/
-tmp/
-package-lock.json
+/bin/
+website/views/*_templ.go
+dev.env
+prod.env

@@ -1,0 +1,48 @@
+name: windows_service_testing
+run-name: ${{ github.actor }}
+on:
+  push:
+    paths:
+        - "windows_service/**"
+  workflow_dispatch:
+env:
+  go_version: 1.27.0
+  task_version: 3.45.4
+jobs:
+  task:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.go_version }}
+      - uses: go-task/setup-task@v2
+        with:
+          version: ${{ env.task_version }}
+      - run: task general:go:download
+      - run: task windows_service:go:download
+      - run: go build -o .\bin\DAORankedService.exe .
+        working-directory: ./windows_service
+        env:
+          CGO_ENABLED: 0
+          GOOS: windows
+      - run: mkdir "$env:GITHUB_WORKSPACE\bin"
+      - run: Copy-Item ".\windows_service\bin\DAORankedService.exe" -Destination "$env:GITHUB_WORKSPACE\bin\"
+      - run: rm -Recurse -Force ".\windows_service\bin"
+      - run: |
+          $exePath = "$env:GITHUB_WORKSPACE\bin\DAORankedService.exe"
+          sc.exe create DAORankedService start=auto binPath= $exePath
+          Start-Service DAORankedService
+          Get-Service DAORankedService
+
+      - run: Start-Sleep -Seconds 30
+      - run: |
+          $logPath = "$env:GITHUB_WORKSPACE\bin\debug.log"
+          if (Test-Path $logPath) {
+              Get-Content -Path $logPath
+          } else {
+              Write-Warning
+              Get-EventLog -LogName Application -Newest 10 | Format-Table -Wrap
+              exit 1
+          }
+        if: always()
