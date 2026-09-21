@@ -34,15 +34,7 @@ jobs:
           sc.exe create DAORankedService start=auto binPath= $exePath
           Start-Service DAORankedService
           Get-Service DAORankedService
-
       - run: Start-Sleep -Seconds 30
       - run: |
-          $logPath = "$env:GITHUB_WORKSPACE\bin\debug.log"
-          if (Test-Path $logPath) {
-              Get-Content -Path $logPath
-          } else {
-              Write-Warning
-              Get-EventLog -LogName Application -Newest 10 | Format-Table -Wrap
-              exit 1
-          }
-        if: always()
+          Stop-Service DAORankedService
+          Get-Content "$env:GITHUB_WORKSPACE\bin\debug.log"
