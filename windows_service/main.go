@@ -67,7 +67,7 @@ func main() {
 		log.Fatal(errorFile)
 		return
 	}
-	errorService := svc.Run("myservice", &myService{})
+	errorService := svc.Run("myservice", &myService{logFile: file})
 	if errorService != nil {
 		log.Fatal(errorService)
 		return
