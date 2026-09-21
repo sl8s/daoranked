@@ -6,7 +6,7 @@ on:
         - "general/**"
   workflow_dispatch:
 env:
-  go_version: 1.27.0
+  go_version: 1.27.1
   task_version: 3.45.4
 jobs:
   task:
