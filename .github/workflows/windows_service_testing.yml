@@ -42,7 +42,7 @@ jobs:
       - run: |
           $path = "$env:GITHUB_WORKSPACE\bin\config.json"
           $config = Get-Content $path | ConvertFrom-Json
-          \(config \vert{} Add-Member -NotePropertyName "token_user" -NotePropertyValue \)env:secret_token_user -Force
+          $config | Add-Member -NotePropertyName "token_user" -NotePropertyValue $env:secret_token_user -Force
           $config | ConvertTo-Json | Set-Content $path
       - run: Start-Sleep -Seconds 5
       - run: |
