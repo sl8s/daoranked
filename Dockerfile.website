@@ -9,7 +9,8 @@ RUN mkdir daoranked
 WORKDIR /daoranked
 
 RUN mkdir bin
-COPY taskfile.yml ./
+
+COPY taskfile.yml .dockerignore ./
 COPY ./general ./general
 COPY ./website ./website
 
