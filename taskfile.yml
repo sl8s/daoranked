@@ -22,10 +22,6 @@ tasks:
     dir: "{{.general_directory}}"
     cmds:
       - go mod download
-  general:go:test:
-    dir: "{{.general_directory}}"
-    cmds:
-      - go test -v -race -cover ./...
   general:go:check:
     dir: "{{.general_directory}}"
     cmds:
@@ -42,6 +38,10 @@ tasks:
       - go fix ./...
       - go fmt ./...
       - go vet ./...
+  general:go:test:
+    dir: "{{.general_directory}}"
+    cmds:
+      - go test -v -race -cover ./...
   website:go:download:
     dir: "{{.website_directory}}"
     cmds:
