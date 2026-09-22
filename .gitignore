@@ -1,5 +1,4 @@
-**/.DS_Store
-/bin/
-website/views/*_templ.go
-dev.env
-prod.env
+.DS_Store
+.env
+*_templ.go
+bin/

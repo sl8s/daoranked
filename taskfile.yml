@@ -1,23 +1,19 @@
 version: "3"
 
 env:
-  dev_env_file: dev.env
-  prod_env_file: prod.env
   general_directory: ./general
   website_directory: ./website
-  website_version: 0.0.1
   windows_service_directory: ./windows_service
+  website_version: 0.0.1
 tasks:
   root:docker:website:start:
     requires:
-      vars: [MODE, PORT]
+      vars: [PORT]
     cmds:
       - docker rm -f website
       - docker build -t website:{{.website_version}} -f Dockerfile.website .
-      - cmd: docker run --restart unless-stopped --env-file {{.dev_env_file}} --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
-        if: "{{and (eq .MODE \"dev\") (not (empty .PORT))}}"
-      - cmd: docker run --restart unless-stopped --env-file {{.prod_env_file}} --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
-        if: "{{and (eq .MODE \"prod\") (not (empty .PORT))}}"
+      - cmd: docker run --restart unless-stopped --env-file ./website/.env --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
+        if: "{{not (empty .PORT)}}"
   root:docker:website:stop:
     cmds:
       - docker stop website

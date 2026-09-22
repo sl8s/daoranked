@@ -1,0 +1,6 @@
+.DS_Store
+.env
+*_templ.go
+bin/
+.git/
+.github/

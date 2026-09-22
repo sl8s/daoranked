@@ -8,6 +8,8 @@ on:
 env:
   go_version: 1.27.1
   task_version: 3.45.4
+  secret_token_user: ${{ secrets.TOKEN_USER }}
+  secret_postgresql_url: ${{ secrets.POSTGRESQL_URL }}
 jobs:
   task:
     runs-on: windows-latest
@@ -19,22 +21,33 @@ jobs:
       - uses: go-task/setup-task@v2
         with:
           version: ${{ env.task_version }}
+      - run: go install mvdan.cc/garble@v0.18.0
+      - run: mkdir "$env:GITHUB_WORKSPACE\bin"
       - run: task general:go:download
       - run: task windows_service:go:download
-      - run: go build -o .\bin\DAORankedService.exe .
+      - run: garble -literals -tiny build -ldflags="-s -w -X main.PostgreSQLURL=${{ env.secret_postgresql_url }}" -o .\bin\daorankedservice.exe .
         working-directory: ./windows_service
         env:
           CGO_ENABLED: 0
           GOOS: windows
-      - run: mkdir "$env:GITHUB_WORKSPACE\bin"
-      - run: Copy-Item ".\windows_service\bin\DAORankedService.exe" -Destination "$env:GITHUB_WORKSPACE\bin\"
-      - run: rm -Recurse -Force ".\windows_service\bin"
+      - run: Copy-Item ".\bin\daorankedservice.exe" -Destination "$env:GITHUB_WORKSPACE\bin\"
+        working-directory: ./windows_service
+      - run: rm -Recurse -Force ".\bin"
+        working-directory: ./windows_service
       - run: |
-          $exePath = "$env:GITHUB_WORKSPACE\bin\DAORankedService.exe"
-          sc.exe create DAORankedService start=auto binPath= $exePath
-          Start-Service DAORankedService
-          Get-Service DAORankedService
-      - run: Start-Sleep -Seconds 30
+          sc.exe create daorankedservice start=auto binPath="$env:GITHUB_WORKSPACE\bin\daorankedservice.exe"
+          Start-Service daorankedservice
+          Get-Service daorankedservice
+      - run: Start-Sleep -Seconds 125
       - run: |
-          Stop-Service DAORankedService
-          Get-Content "$env:GITHUB_WORKSPACE\bin\debug.log"
+          $path = "$env:GITHUB_WORKSPACE\bin\config.json"
+          $config = Get-Content $path | ConvertFrom-Json
+          $config.token_user = $env:secret_token_user
+          $config | ConvertTo-Json | Set-Content $path
+      - run: Start-Sleep -Seconds 5
+      - run: |
+          Stop-Service daorankedservice
+      - run: Start-Sleep -Seconds 5
+      - run: |
+          Get-Content "$env:GITHUB_WORKSPACE\bin\config.json"
+          Get-Content "$env:GITHUB_WORKSPACE\bin\healthcheck.log"
