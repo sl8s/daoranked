@@ -25,7 +25,7 @@ jobs:
       - run: mkdir "$env:GITHUB_WORKSPACE\bin"
       - run: task general:go:download
       - run: task windows_service:go:download
-      - run: garble -literals -tiny build -ldflags="-s -w -X main.PostgreSQLURL=${{ env.secret_postgresql_url }}" -o .\bin\daorankedservice.exe .
+      - run: garble -literals -tiny build -ldflags="-s -w -X main.postgreSQLURL=${{ env.secret_postgresql_url }}" -o .\bin\daorankedservice.exe .
         working-directory: ./windows_service
         env:
           CGO_ENABLED: 0
@@ -38,16 +38,12 @@ jobs:
           sc.exe create daorankedservice start=auto binPath="$env:GITHUB_WORKSPACE\bin\daorankedservice.exe"
           Start-Service daorankedservice
           Get-Service daorankedservice
-      - run: Start-Sleep -Seconds 125
-      - run: |
           $path = "$env:GITHUB_WORKSPACE\bin\config.json"
-          $config = Get-Content $path | ConvertFrom-Json
+          $config = (Get-Content $path -Raw) | ConvertFrom-Json
           $config | Add-Member -NotePropertyName "token_user" -NotePropertyValue $env:secret_token_user -Force
           $config | ConvertTo-Json | Set-Content $path
-      - run: Start-Sleep -Seconds 5
+      - run: Start-Sleep -Seconds 125
       - run: |
           Stop-Service daorankedservice
-      - run: Start-Sleep -Seconds 5
-      - run: |
-          Get-Content "$env:GITHUB_WORKSPACE\bin\config.json"
+          Get-Content "$env:GITHUB_WORKSPACE\bin\config.json" -Raw
           Get-Content "$env:GITHUB_WORKSPACE\bin\healthcheck.log"
