@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-var PostgreSQLURL = ""
+var postgreSQLURL = ""
 
 type myService struct {
 	logFile *os.File
@@ -23,7 +23,7 @@ func (m *myService) Execute(args []string, request <-chan svc.ChangeRequest, sta
 	status <- svc.Status{State: svc.StartPending}
 	status <- svc.Status{State: svc.Running, Accepts: svc.AcceptStop | svc.AcceptShutdown}
 	m.writeLog("Service started")
-	m.writeLog(PostgreSQLURL)
+	m.writeLog(os.Getenv("POSTGRE_SQLURL"))
 	ticker := time.NewTicker(1 * time.Second)
 	defer ticker.Stop()
 	secondsPassed := 1
@@ -54,6 +54,7 @@ func (m *myService) Execute(args []string, request <-chan svc.ChangeRequest, sta
 }
 
 func main() {
+	os.Setenv("POSTGRE_SQLURL", postgreSQLURL)
 	exePath, _ := os.Executable()
 	healthcheckFile, _ := os.OpenFile(
 		filepath.Join(filepath.Dir(exePath), "healthcheck.log"),
