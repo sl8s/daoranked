@@ -23,7 +23,6 @@ func (m *myService) Execute(args []string, request <-chan svc.ChangeRequest, sta
 	status <- svc.Status{State: svc.StartPending}
 	status <- svc.Status{State: svc.Running, Accepts: svc.AcceptStop | svc.AcceptShutdown}
 	m.writeLog("Service started")
-	m.writeLog(os.Getenv("POSTGRE_SQLURL"))
 	ticker := time.NewTicker(1 * time.Second)
 	defer ticker.Stop()
 	secondsPassed := 1
