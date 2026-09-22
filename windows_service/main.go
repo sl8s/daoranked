@@ -29,10 +29,10 @@ func (m *myService) Execute(args []string, request <-chan svc.ChangeRequest, sta
 	for {
 		select {
 		case <-ticker.C:
-			if secondsPassed % 60 == 0 {
+			if secondsPassed%60 == 0 {
 				m.writeLog(fmt.Sprintf("1 minutes have passed: %d", secondsPassed))
 			}
-			if secondsPassed % 120 == 0 {
+			if secondsPassed%120 == 0 {
 				m.writeLog(fmt.Sprintf("2 minutes have passed: %d", secondsPassed))
 				m.writeLog(fmt.Sprintf("Before dropping: %d", secondsPassed))
 				secondsPassed = 0
@@ -59,9 +59,8 @@ func main() {
 		filepath.Join(filepath.Dir(exePath), "healthcheck.log"),
 		os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 	defer healthcheckFile.Close()
-	configFile, _ := os.OpenFile(
+	os.WriteFile(
 		filepath.Join(filepath.Dir(exePath), "config.json"),
-		os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
-	defer configFile.Close()
+		[]byte("{}"), 0666)
 	svc.Run("myservice", &myService{logFile: healthcheckFile})
 }
