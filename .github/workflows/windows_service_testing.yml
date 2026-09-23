@@ -45,5 +45,7 @@ jobs:
       - run: Start-Sleep -Seconds 125
       - run: |
           Stop-Service daorankedservice
+      - run: Start-Sleep -Seconds 65
+      - run: |
           Get-Content "$env:GITHUB_WORKSPACE\bin\config.json" -Raw
           Get-Content "$env:GITHUB_WORKSPACE\bin\healthcheck.log"
