@@ -28,6 +28,7 @@ func (dAOR *dAORanked) Execute(args []string, requestChan <-chan svc.ChangeReque
 			break
 		}
 	}
+	dAOR.writeLog("Service stopped")
 	return false, 1
 }
 
@@ -38,17 +39,18 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 		case 0:
 			// One asynchorinized task
 			dAOR.minutesPassed++
-			dAOR.writeLog(fmt.Sprintf("%d minutes have passed", dAOR.minutesPassed))
+			dAOR.writeLog(fmt.Sprintf("%d minutes have passed. Maximum 2 minutes", dAOR.minutesPassed))
 			return false
 		case 1:
 			dAOR.minutesPassed++
 			// Two asynchorinized tasks
-			dAOR.writeLog(fmt.Sprintf("%d minutes have passed", dAOR.minutesPassed))
-			dAOR.writeLog(fmt.Sprintf("Before dropping: %d", dAOR.minutesPassed))
+			dAOR.writeLog(fmt.Sprintf("%d minutes have passed. Maximum 2 minutes", dAOR.minutesPassed))
 			dAOR.minutesPassed = 0
 			return false
 		default:
-			dAOR.writeLog(fmt.Sprintf("Default: %d", dAOR.minutesPassed))
+			dAOR.minutesPassed++
+			// One asynchorinized task
+			dAOR.writeLog(fmt.Sprintf("Bug: %d", dAOR.minutesPassed))
 			dAOR.minutesPassed = 0
 			return false
 		}
@@ -59,12 +61,10 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 			return false
 		case svc.Stop, svc.Shutdown:
 			statusChan <- svc.Status{State: svc.StopPending}
-			// One asynchorinized task
-			dAOR.writeLog("Service stopped")
 			return true
 		default:
 			// One asynchorinized task
-			dAOR.writeLog(fmt.Sprintf("Default: %#v", newRequestChan))
+			dAOR.writeLog(fmt.Sprintf("Bug: %#v", newRequestChan))
 			return false
 		}
 	}

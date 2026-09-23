@@ -15,6 +15,7 @@ func main() {
 		filepath.Join(filepath.Dir(exePath), "healthcheck.log"),
 		os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 	defer healthcheckFile.Close()
+	// Default JSON: { "character_path" : "q", "token_user" : ""}
 	os.WriteFile(
 		filepath.Join(filepath.Dir(exePath), "config.json"),
 		[]byte("{}"), 0666)
