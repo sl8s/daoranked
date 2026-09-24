@@ -4,12 +4,16 @@ import (
 	"strings"
 )
 
-func GetNewStrIfNotHasPathSeparators(str string, newStr string) string {
+func HasPathSeparatorsFromStr(str string) bool {
 	if strings.ContainsAny(str, "/") {
-		return str
+		return true
 	}
 	if strings.ContainsAny(str, `\`) {
-		return str
+		return true
 	}
-	return newStr
+	return false
+}
+
+func NotHasSuffixFromStrAndSuffix(str string, suffix string) bool {
+	return !(strings.HasSuffix(str, suffix))
 }
