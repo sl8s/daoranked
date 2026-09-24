@@ -74,3 +74,7 @@ tasks:
       - go mod tidy
       - go mod verify
       - go fmt ./...
+  windows_service:go:os_file_service_main:
+    dir: "{{.windows_service_directory}}"
+    cmds:
+      - go run ./main/os_file_service_main.go 
