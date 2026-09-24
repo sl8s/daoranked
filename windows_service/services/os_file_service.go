@@ -1,8 +1,11 @@
 package services
 
 import (
+	"encoding/json"
+	"fmt"
 	"general/services"
 	"general/utilities"
+	"github.com/sl8s/smv/packages/smvgo/v2"
 	"os"
 	"path/filepath"
 	"sync"
@@ -17,35 +20,129 @@ var instanceOSFileService = &oSFileService{}
 func (oSFS *oSFileService) ReadString(filename string) (string, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	exePath, errorExePath := os.Executable()
-	if errorExePath != nil {
-		return errorExePath
+	df, errorDF := oSFS.determiningFilename(filename)
+	if errorDF != nil {
+		return "", errorDF
 	}
-	bytes, error := os.ReadFile(utilities.GetNewStrIfNotHasPathSeparators(filename, filepath.Join(filepath.Dir(exePath), filename)))
-	if error != nil {
-		return nil, error
+	bytes, errorRF := os.ReadFile(df)
+	if errorRF != nil {
+		return "", errorRF
 	}
 	return string(bytes), nil
 }
 
-func (oSFS *oSFileService) WriteString(filename string, str string) error {
+func (oSFS *oSFileService) ReadJSON(filename string) (map[string]any, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	if errorDF != nil {
+		return nil, errorDF
+	}
+	bytes, errorRF := os.ReadFile(df)
+	if errorRF != nil {
+		return nil, errorRF
+	}
+	var m map[string]any
+	errorJSON := json.Unmarshal(bytes, &m)
+	if errorJSON != nil {
+		return nil, errorJSON
+	}
+	return m, nil
+}
+
+func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]any, error) {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	if errorDF != nil {
+		return nil, errorDF
+	}
+	bytes, errorRF := os.ReadFile(df)
+	if errorRF != nil {
+		return nil, errorRF
+	}
+	var ms []map[string]any
+	errorJSON := json.Unmarshal(bytes, &ms)
+	if errorJSON != nil {
+		return nil, errorJSON
+	}
+	return ms, nil
+}
+
+func (oSFS *oSFileService) AppendString(filename string, str string) error {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilename(filename)
+	if errorDF != nil {
+		return errorDF
+	}
+	file, errorOF := os.OpenFile(df, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
+	defer file.Close()
+	if errorOF != nil {
+		return errorOF
+	}
+	fileInfo, errorStatByFile := file.Stat()
+	if errorStatByFile != nil {
+		return errorStatByFile
+	}
+	if fileInfo.Size() <= 0 {
+		return os.WriteFile(df, []byte(fmt.Sprintf("%s", str)), 0666)
+	}
+	_, errorWSByFile := file.WriteString(fmt.Sprintf("\n%s", str))
+	if errorWSByFile != nil {
+		return errorWSByFile
+	}
+	return file.Sync()
+}
+
+func (oSFS *oSFileService) WriteJSON(filename string, m map[string]any) error {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	if errorDF != nil {
+		return errorDF
+	}
+	bytesM, errorJSON := json.Marshal(m)
+	if errorJSON != nil {
+		return errorJSON
+	}
+	return os.WriteFile(df, []byte(string(bytesM)), 0666)
+}
+
+func (oSFS *oSFileService) WriteJSONs(filename string, ms []map[string]any) error {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	if errorDF != nil {
+		return errorDF
+	}
+	bytesMs, errorJSON := json.Marshal(ms)
+	if errorJSON != nil {
+		return errorJSON
+	}
+	return os.WriteFile(df, []byte(string(bytesMs)), 0666)
+}
+
+func (oSFS *oSFileService) determiningFilenameAndCheckFileformat(filename string, fileformat string) (string, error) {
+	df, error := oSFS.determiningFilename(filename)
+	if error != nil {
+		return "", error
+	}
+	if utilities.NotHasSuffixFromStrAndSuffix(df, fileformat) {
+		return "", smvgo.NewLocalError("OSFileService", smvgo.DeveloperByEnumGuilty(), fmt.Sprintf("Filename: %s - Fileformat: %s", df, fileformat))
+	}
+	return df, nil
+}
+
+func (oSFS *oSFileService) determiningFilename(filename string) (string, error) {
+	if utilities.HasPathSeparatorsFromStr(filename) {
+		return filename, nil
+	}
 	exePath, errorExePath := os.Executable()
 	if errorExePath != nil {
-		return errorExePath
+		return "", errorExePath
 	}
-	newFilename := utilities.GetNewStrIfNotHasPathSeparators(filename, filepath.Join(filepath.Dir(exePath), filename))
-	file, error := os.OpenFile(newFilename, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
-	defer file.close()
-	if error != nil && os.IsExist(error) {
-		return error
-	}
-	if error != nil && os.IsNotExist(error) {
-		return os.WriteFile(newFilename, []byte{}, 0666)
-	}
-	_, newError := file.WriteString(str)
-	return newError
+	return filepath.Join(filepath.Dir(exePath), filename), nil
 }
 
 func InstanceOSFileService() services.IFileService {
