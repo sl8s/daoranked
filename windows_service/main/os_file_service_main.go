@@ -10,6 +10,7 @@ func main() {
 	mainOSFileServiceFuncAppendStringAndReadString()
 	mainOSFileServiceFuncWriteJSONAndReadJSON()
 	mainOSFileServiceFuncWriteJSONsAndReadJSONs()
+	mainOSFileServiceFuncReadXML()
 	mainOSFileServiceMultithreading()
 }
 
@@ -42,7 +43,7 @@ func mainOSFileServiceFuncWriteJSONAndReadJSON() {
 		fmt.Println(errorWJ)
 		return
 	}
-	secondErrorWJ := iOSFS.WriteJSON("2.json", map[string]any{"catq": "meow", "qwqwnumber": 1212})
+	secondErrorWJ := iOSFS.WriteJSON("2.json", map[string]any{"catq": map[string]any{"meow": "deutch"}, "qwqwnumber": 1212})
 	if secondErrorWJ != nil {
 		fmt.Println(secondErrorWJ)
 		return
@@ -81,6 +82,17 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 		return
 	}
 	fmt.Println(jsons)
+}
+
+// Success
+func mainOSFileServiceFuncReadXML() {
+	iOSFS := services.InstanceOSFileService()
+	xml, errorRX := iOSFS.ReadXML("./assets/disk_descriptor.xml")
+	if errorRX != nil {
+		fmt.Println(errorRX)
+		return
+	}
+	fmt.Println(xml)
 }
 
 // Success

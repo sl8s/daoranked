@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"general/services"
 	"general/utilities"
+	"github.com/clbanning/mxj/v2"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 	"os"
 	"path/filepath"
@@ -31,7 +32,7 @@ func (oSFS *oSFileService) ReadString(filename string) (string, error) {
 	return string(bytes), nil
 }
 
-func (oSFS *oSFileService) ReadJSON(filename string) (map[string]any, error) {
+func (oSFS *oSFileService) ReadJSON(filename string) (map[string]interface{}, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
@@ -42,7 +43,7 @@ func (oSFS *oSFileService) ReadJSON(filename string) (map[string]any, error) {
 	if errorRF != nil {
 		return nil, errorRF
 	}
-	var m map[string]any
+	var m map[string]interface{}
 	errorJSON := json.Unmarshal(bytes, &m)
 	if errorJSON != nil {
 		return nil, errorJSON
@@ -50,7 +51,7 @@ func (oSFS *oSFileService) ReadJSON(filename string) (map[string]any, error) {
 	return m, nil
 }
 
-func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]any, error) {
+func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]interface{}, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
@@ -61,12 +62,39 @@ func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]any, error) 
 	if errorRF != nil {
 		return nil, errorRF
 	}
-	var ms []map[string]any
+	var ms []map[string]interface{}
 	errorJSON := json.Unmarshal(bytes, &ms)
 	if errorJSON != nil {
 		return nil, errorJSON
 	}
 	return ms, nil
+}
+
+func (oSFS *oSFileService) ReadXML(filename string) (map[string]interface{}, error) {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".xml")
+	if errorDF != nil {
+		return nil, errorDF
+	}
+	bytes, errorRF := os.ReadFile(df)
+	if errorRF != nil {
+		return nil, errorRF
+	}
+	mapByMxj, errorXMLByMxj := mxj.NewMapXml(bytes)
+	if errorXMLByMxj != nil {
+		return nil, errorXMLByMxj
+	}
+	bytesJSONByMxj, errorJSONByMxj := mapByMxj.Json()
+	if errorJSONByMxj != nil {
+		return nil, errorJSONByMxj
+	}
+	var m map[string]interface{}
+	errorJSON := json.Unmarshal(bytesJSONByMxj, &m)
+	if errorJSON != nil {
+		return nil, errorJSON
+	}
+	return m, nil
 }
 
 func (oSFS *oSFileService) AppendString(filename string, str string) error {
@@ -95,7 +123,7 @@ func (oSFS *oSFileService) AppendString(filename string, str string) error {
 	return file.Sync()
 }
 
-func (oSFS *oSFileService) WriteJSON(filename string, m map[string]any) error {
+func (oSFS *oSFileService) WriteJSON(filename string, m map[string]interface{}) error {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
@@ -109,7 +137,7 @@ func (oSFS *oSFileService) WriteJSON(filename string, m map[string]any) error {
 	return os.WriteFile(df, []byte(string(bytesM)), 0666)
 }
 
-func (oSFS *oSFileService) WriteJSONs(filename string, ms []map[string]any) error {
+func (oSFS *oSFileService) WriteJSONs(filename string, ms []map[string]interface{}) error {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
