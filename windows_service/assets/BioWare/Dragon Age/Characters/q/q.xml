@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PlayerCharacter Name="q" Folder="q" Portrait="q_portrait.png" Avatar="q.jpg" Race="2" Class="1" Gender="1" Area="Комнаты учеников" Origin="3" SoundSet="ss_pc_melf_wise" Money="110024" CurrentHealth="180" MaxHealth="180" CurrentStamina="75" MaxStamina="75" Level="6" XP="16118" XPNeeded="19501" Platform="PC" Tint="1">
+    <SpellList />
+    <TalentList>
+        <Talent Index="0" ID="4022" />
+        <Talent Index="1" ID="3044" />
+        <Talent Index="2" ID="3035" />
+        <Talent Index="3" ID="6" />
+        <Talent Index="4" ID="8" />
+        <Talent Index="5" ID="717" />
+        <Talent Index="6" ID="11" />
+        <Talent Index="7" ID="9" />
+        <Talent Index="8" ID="14" />
+        <Talent Index="9" ID="808" />
+    </TalentList>
+    <SkillList>
+        <Skill Index="0" ID="4001" />
+        <Skill Index="1" ID="4002" />
+        <Skill Index="2" ID="100100" />
+        <Skill Index="3" ID="100011" />
+        <Skill Index="4" ID="100101" />
+        <Skill Index="5" ID="100102" />
+        <Skill Index="6" ID="100103" />
+    </SkillList>
+    <StatList>
+        <Strength Base="23" Modifier="0" />
+        <Dexterity Base="24" Modifier="0" />
+        <Willpower Base="12" Modifier="0" />
+        <Magic Base="12" Modifier="0" />
+        <Cunning Base="10" Modifier="0" />
+        <Constitution Base="13" Modifier="2" />
+    </StatList>
+    <HeroicStatList>
+        <number_of_kills ID="1001" Current="-1" Base="65" Total="65" />
+        <total_damage_dealt ID="1002" Current="-1" Base="9126" Total="9126" />
+        <total_friendly_fire ID="1003" Current="-1" Base="0" Total="0" />
+        <most_damage_hit ID="1004" Current="-1" Base="42" Total="42" />
+        <total_damage_percent ID="1005" Current="-1" Base="0" Total="0" />
+        <hit_rate ID="1006" Current="-1" Base="98" Total="98" />
+        <most_powerful_foe_slain ID="1007" Current="-1" Base="163289" Total="163289" />
+        <total_injuries_incurred ID="1008" Current="-1" Base="0" Total="0" />
+        <most_powerful_rating ID="1009" Current="-1" Base="24" Total="24" />
+        <attack_count ID="1010" Current="-1" Base="471" Total="471" />
+        <hit_count ID="1011" Current="-1" Base="465" Total="465" />
+    </HeroicStatList>
+    <HeroicPartyStatList>
+        <total_creatures_slain ID="2001" Current="-1" Base="152" Total="152" />
+        <total_damage_party ID="2002" Current="-1" Base="14707" Total="14707" />
+        <most_powerful_foe_slain_party ID="2003" Current="-1" Base="163289" Total="163289" />
+        <kills_demons ID="2004" Current="-1" Base="0" Total="0" />
+        <kills_fantastical ID="2005" Current="-1" Base="0" Total="0" />
+        <kills_constructs ID="2006" Current="-1" Base="0" Total="0" />
+        <kills_humanoids ID="2007" Current="-1" Base="39" Total="39" />
+        <kills_darkspawn ID="2008" Current="-1" Base="99" Total="99" />
+        <kills_bosses ID="2009" Current="-1" Base="1" Total="1" />
+        <kills_dragonkin ID="2010" Current="-1" Base="0" Total="0" />
+        <kills_corrupted ID="2011" Current="-1" Base="0" Total="0" />
+        <kills_vermin ID="2012" Current="-1" Base="0" Total="0" />
+        <kills_animals ID="2013" Current="-1" Base="13" Total="13" />
+        <kills_harmless ID="2014" Current="-1" Base="0" Total="0" />
+        <stealing_success ID="2015" Current="-1" Base="0" Total="0" />
+        <stealing_failure ID="2016" Current="-1" Base="0" Total="0" />
+        <most_money_ever ID="2017" Current="-1" Base="126936" Total="126936" />
+        <money_spent ID="2018" Current="-1" Base="26936" Total="26936" />
+        <total_dialogues_started ID="2019" Current="-1" Base="95" Total="95" />
+        <number_of_codex_entries ID="2020" Current="-1" Base="33" Total="33" />
+        <total_miles_walked ID="2021" Current="-1" Base="0" Total="0" />
+        <percent_areas_explored ID="2022" Current="-1" Base="12" Total="12" />
+        <total_time_played ID="2023" Current="-1" Base="0" Total="0" />
+        <previous_money ID="2024" Current="-1" Base="110024" Total="110024" />
+        <current_time_played ID="2025" Current="-1" Base="0" Total="0" />
+        <position_x ID="2026" Current="-1" Base="0" Total="0" />
+        <position_y ID="2027" Current="-1" Base="0" Total="0" />
+        <total_meters_walked ID="2028" Current="-1" Base="0" Total="0" />
+        <most_powerful_rating_party ID="2029" Current="-1" Base="24" Total="24" />
+        <formatted_time ID="2030" Current="-1" Base="0" Total="2" />
+        <items_crafted ID="2031" Current="-1" Base="0" Total="0" />
+    </HeroicPartyStatList>
+    <EquippedItems ActiveSet="0">
+        <Slot Index="0" Set="0" ResRef="gen_im_wep_mel_lsw_mes">
+            <ItemPropertyList>
+                <ItemProperty Index="0" ID="6099" />
+                <ItemProperty Index="1" ID="10017" />
+            </ItemPropertyList>
+            <ItemPropertyPowerList>
+                <ItemPropertyPower Index="0" ID="1" />
+                <ItemPropertyPower Index="1" ID="10" />
+            </ItemPropertyPowerList>
+        </Slot>
+        <Slot Index="1" Set="0" ResRef="gen_im_wep_mel_dag_thn">
+            <ItemPropertyList>
+                <ItemProperty Index="0" ID="1200" />
+                <ItemProperty Index="1" ID="1504" />
+            </ItemPropertyList>
+            <ItemPropertyPowerList>
+                <ItemPropertyPower Index="0" ID="2" />
+                <ItemPropertyPower Index="1" ID="4" />
+            </ItemPropertyPowerList>
+        </Slot>
+        <Slot Index="4" ResRef="gen_im_arm_cht_hvy_hch" />
+        <Slot Index="5" ResRef="gen_im_arm_hel_hvy_sol" />
+        <Slot Index="6" ResRef="gen_im_arm_bot_med_chn" />
+        <Slot Index="7" ResRef="gen_im_arm_glv_med_chn" />
+        <Slot Index="11" ResRef="gen_im_acc_amu_war">
+            <ItemPropertyList>
+                <ItemProperty Index="0" ID="1005" />
+                <ItemProperty Index="1" ID="10018" />
+            </ItemPropertyList>
+            <ItemPropertyPowerList>
+                <ItemPropertyPower Index="0" ID="2" />
+                <ItemPropertyPower Index="1" ID="1" />
+            </ItemPropertyPowerList>
+        </Slot>
+    </EquippedItems>
+</PlayerCharacter>
