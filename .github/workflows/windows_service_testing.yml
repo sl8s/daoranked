@@ -9,7 +9,7 @@ env:
   go_version: 1.27.1
   task_version: 3.45.4
   secret_token_user: ${{ secrets.TOKEN_USER }}
-  secret_postgresql_url: ${{ secrets.POSTGRESQL_URL }}
+  secret_postgre_sql_url: ${{ secrets.POSTGRE_SQL_URL }}
 jobs:
   task:
     runs-on: windows-latest
