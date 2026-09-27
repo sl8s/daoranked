@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 )
 
-var postgreSQLURL = ""
+var postgreSQLURL string
 
 func main() {
-	os.Setenv("POSTGRE_SQLURL", postgreSQLURL)
+	os.Setenv("POSTGRE_SQL_URL", postgreSQLURL)
 	exePath, _ := os.Executable()
 	healthcheckFile, _ := os.OpenFile(
 		filepath.Join(filepath.Dir(exePath), "healthcheck.log"),
