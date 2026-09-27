@@ -105,10 +105,10 @@ func (oSFS *oSFileService) AppendString(filename string, str string) error {
 		return errorDF
 	}
 	file, errorOF := os.OpenFile(df, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
-	defer file.Close()
 	if errorOF != nil {
 		return errorOF
 	}
+	defer file.Close()
 	fileInfo, errorStatByFile := file.Stat()
 	if errorStatByFile != nil {
 		return errorStatByFile
