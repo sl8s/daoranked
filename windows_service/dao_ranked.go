@@ -77,7 +77,7 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 	return false
 }
 
-func (dAOR *dAORanked) final(ticker *Ticker) {
+func (dAOR *dAORanked) final(ticker *time.Ticker) {
 	ticker.Stop()
 	errorCloseDB := services.CloseToPostgreSQLDatabaseService()
 	if errorCloseDB != nil {
