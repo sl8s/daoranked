@@ -4,8 +4,15 @@ go 1.27.1
 
 require (
 	github.com/clbanning/mxj/v2 v2.7.0
+	github.com/jackc/pgx/v5 v5.11.0
+	github.com/jmoiron/sqlx v1.4.0
 	github.com/sl8s/smv/packages/smvgo/v2 v2.1.1
 	golang.org/x/sys v0.48.0
 )
 
-require github.com/google/go-cmp v0.7.0 // indirect
+require (
+	github.com/google/go-cmp v0.7.0 // indirect
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
+	golang.org/x/text v0.29.0 // indirect
+)
