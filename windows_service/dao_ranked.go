@@ -21,7 +21,7 @@ func (dAOR *dAORanked) writeLog(message string) {
 func (dAOR *dAORanked) Execute(args []string, requestChan <-chan svc.ChangeRequest, statusChan chan<- svc.Status) (bool, uint32) {
 	statusChan <- svc.Status{State: svc.StartPending}
 	statusChan <- svc.Status{State: svc.Running, Accepts: svc.AcceptStop | svc.AcceptShutdown}
-	errorInitDB := services.InitToPostgreSQLDatabaseService(2)
+	errorInitDB := services.InitToPostgreSQLDatabaseService()
 	if errorInitDB != nil {
 		// Write to .log
 		return false, 1
