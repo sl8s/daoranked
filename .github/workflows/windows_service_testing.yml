@@ -10,6 +10,7 @@ env:
   task_version: 3.45.4
   secret_token_user: ${{ secrets.TOKEN_USER }}
   secret_postgre_sql_url: ${{ secrets.POSTGRE_SQL_URL }}
+  secret_pool_db: ${{ secrets.POOL_DB }}
 jobs:
   task:
     runs-on: windows-latest
@@ -25,7 +26,7 @@ jobs:
       - run: mkdir "$env:GITHUB_WORKSPACE\bin"
       - run: task general:go:download
       - run: task windows_service:go:download
-      - run: garble -literals -tiny build -ldflags="-s -w -X main.postgreSQLURL=${{ env.secret_postgre_sql_url }}" -o .\bin\daorankedservice.exe .
+      - run: garble -literals -tiny build -ldflags="-s -w -X main.postgreSQLURL=${{ env.secret_postgre_sql_url }} -X main.poolDB=${{ env.secret_pool_db }}" -o .\bin\daorankedservice.exe .
         working-directory: ./windows_service
         env:
           CGO_ENABLED: 0
