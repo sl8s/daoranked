@@ -3,7 +3,7 @@ module general
 go 1.27.1
 
 require (
-	github.com/sl8s/smv/packages/smvgo/v2 v2.1.1
+	github.com/sl8s/smv/packages/smvgo/v2 v2.1.2
 	github.com/stretchr/testify v1.12.1
 )
 

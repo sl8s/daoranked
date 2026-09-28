@@ -6,7 +6,7 @@ require (
 	github.com/clbanning/mxj/v2 v2.7.0
 	github.com/jackc/pgx/v5 v5.11.0
 	github.com/jmoiron/sqlx v1.4.0
-	github.com/sl8s/smv/packages/smvgo/v2 v2.1.1
+	github.com/sl8s/smv/packages/smvgo/v2 v2.1.2
 	golang.org/x/sys v0.48.0
 )
 
