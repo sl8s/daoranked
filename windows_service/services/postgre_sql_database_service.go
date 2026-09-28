@@ -4,12 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"general/services"
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 	"os"
+	"strconv"
+	"time"
 )
 
 type postgreSQLDatabaseService struct {
@@ -165,7 +166,7 @@ func (pSQLDS *postgreSQLDatabaseService) choiceQueryx(ctx context.Context, query
 	return pSQLDS.db.Queryx(query, args...)
 }
 
-func InitToPostgreSQLDatabaseService(pool int) error {
+func InitToPostgreSQLDatabaseService() error {
 	if instancePostgreSQLDatabaseService != nil {
 		return smvgo.NewLocalError(
 			"PostgreSQLDatabaseService",
@@ -173,16 +174,18 @@ func InitToPostgreSQLDatabaseService(pool int) error {
 			"instancePostgreSQLDatabaseService != nul. Please not call func InitToPostgreSQLDatabaseService",
 		)
 	}
-	if pool < 2 || pool%2 != 0 {
+	poolDB, errorAtoi := strconv.Atoi(os.Getenv("POOL_DB"))
+	if errorAtoi != nil {
 		return smvgo.NewLocalError(
 			"PostgreSQLDatabaseService",
 			smvgo.DeveloperByEnumGuilty(),
-			fmt.Sprintf("Pool less than 2 or is odd number (1, 3, 5, etc.): %d", pool),
+			"poolDB is not a number",
 		)
 	}
 	db := sqlx.MustOpen("pgx", os.Getenv("POSTGRE_SQL_URL"))
-	db.SetMaxOpenConns(pool)
-	db.SetMaxIdleConns(pool / 2)
+	db.SetMaxOpenConns(poolDB)
+	db.SetMaxIdleConns(poolDB)
+	db.SetConnMaxLifetime(15 * time.Minute)
 	instancePostgreSQLDatabaseService = &postgreSQLDatabaseService{
 		db: db,
 	}

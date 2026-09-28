@@ -8,12 +8,13 @@ import (
 
 // CREATE TABLE person (id text, name text)
 func main() {
-	if len(os.Args) < 1 {
-		fmt.Println("Need: POSTGRE_SQL_URL")
+	if len(os.Args) < 2 {
+		fmt.Println("Need: POSTGRE_SQL_URL And POOL_DB")
 		return
 	}
 	os.Setenv("POSTGRE_SQL_URL", os.Args[1])
-	errorITPSQLDS := services.InitToPostgreSQLDatabaseService(2)
+	os.Setenv("POOL_DB", os.Args[2])
+	errorITPSQLDS := services.InitToPostgreSQLDatabaseService()
 	if errorITPSQLDS != nil {
 		fmt.Println(errorITPSQLDS)
 		return

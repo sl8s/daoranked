@@ -7,9 +7,11 @@ import (
 )
 
 var postgreSQLURL string
+var poolDB string
 
 func main() {
 	os.Setenv("POSTGRE_SQL_URL", postgreSQLURL)
+	os.Setenv("POOL_DB", poolDB)
 	exePath, _ := os.Executable()
 	healthcheckFile, _ := os.OpenFile(
 		filepath.Join(filepath.Dir(exePath), "healthcheck.log"),
