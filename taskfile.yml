@@ -81,6 +81,6 @@ tasks:
   windows_service:go:postgre_sql_database_service_main:
     dir: "{{.windows_service_directory}}"
     requires:
-      vars: [POSTGRE_SQL_URL]
+      vars: [POSTGRE_SQL_URL, POOL_DB]
     cmds:
-      - go run ./main/postgre_sql_database_service_main.go {{.POSTGRE_SQL_URL}}
+      - go run ./main/postgre_sql_database_service_main.go {{.POSTGRE_SQL_URL}} {{.POOL_DB}}
