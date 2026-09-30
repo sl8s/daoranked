@@ -13,6 +13,8 @@ type dAORanked struct {
 	minutesPassed int
 }
 
+const minutesForUpdate = 2
+
 func (dAOR *dAORanked) writeLog(message string) {
 	dAOR.logFile.WriteString(fmt.Sprintf("%s - %s\n", time.Now().Format("2006-01-02 15:04:05"), message))
 	dAOR.logFile.Sync()
@@ -26,7 +28,7 @@ func (dAOR *dAORanked) Execute(args []string, requestChan <-chan svc.ChangeReque
 		// Write to .log
 		return false, 1
 	}
-	ticker := time.NewTicker(60 * time.Second)
+	ticker := time.NewTicker(minutesForUpdate * time.Minute)
 	defer dAOR.final(ticker)
 	dAOR.writeLog("Service started")
 	for {
@@ -43,19 +45,21 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 	case <-tickerChan:
 		switch dAOR.minutesPassed {
 		case 0:
-			// One asynchorinized task
-			dAOR.minutesPassed++
-			dAOR.writeLog(fmt.Sprintf("%d minutes have passed. Maximum 2 minutes", dAOR.minutesPassed))
+			dAOR.minutesPassed = dAOR.minutesPassed + minutesForUpdate
+			// Read Characters q.xml DAO
+			// Write .log
+			dAOR.writeLog(fmt.Sprintf("%d minutes have passed.", dAOR.minutesPassed))
 			return false
-		case 1:
-			dAOR.minutesPassed++
-			// Two asynchorinized tasks
-			dAOR.writeLog(fmt.Sprintf("%d minutes have passed. Maximum 2 minutes", dAOR.minutesPassed))
+		case 2:
+			dAOR.minutesPassed = dAOR.minutesPassed + minutesForUpdate
+			// Read Characters q.xml DAO
+			// Read Settings AddIns.xml DAO
+			// Write .log
+			dAOR.writeLog(fmt.Sprintf("%d minutes have passed. Maximum 4 minutes", dAOR.minutesPassed))
 			dAOR.minutesPassed = 0
 			return false
 		default:
-			dAOR.minutesPassed++
-			// One asynchorinized task
+			// Write .log
 			dAOR.writeLog(fmt.Sprintf("Bug: %d", dAOR.minutesPassed))
 			dAOR.minutesPassed = 0
 			return false
@@ -69,7 +73,7 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 			statusChan <- svc.Status{State: svc.StopPending}
 			return true
 		default:
-			// One asynchorinized task
+			// Write .log
 			dAOR.writeLog(fmt.Sprintf("Bug: %#v", newRequestChan))
 			return false
 		}
