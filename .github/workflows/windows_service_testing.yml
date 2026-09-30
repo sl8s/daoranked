@@ -43,10 +43,10 @@ jobs:
           $config = (Get-Content $path -Raw) | ConvertFrom-Json
           $config | Add-Member -NotePropertyName "token_user" -NotePropertyValue $env:secret_token_user -Force
           $config | ConvertTo-Json | Set-Content $path
-      - run: Start-Sleep -Seconds 125
+      - run: Start-Sleep -Seconds 245
       - run: |
           Stop-Service daorankedservice
-      - run: Start-Sleep -Seconds 65
+      - run: Start-Sleep -Seconds 125
       - run: |
           Get-Content "$env:GITHUB_WORKSPACE\bin\config.json" -Raw
           Get-Content "$env:GITHUB_WORKSPACE\bin\healthcheck.log"
