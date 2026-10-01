@@ -4,7 +4,6 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"os"
 	"path/filepath"
-	"time"
 )
 
 var postgreSQLURL string
