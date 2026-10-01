@@ -5,7 +5,6 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"os"
 	"time"
-	"windows_service/services"
 )
 
 type dAORanked struct {
@@ -23,13 +22,8 @@ func (dAOR *dAORanked) writeLog(message string) {
 func (dAOR *dAORanked) Execute(args []string, requestChan <-chan svc.ChangeRequest, statusChan chan<- svc.Status) (bool, uint32) {
 	statusChan <- svc.Status{State: svc.StartPending}
 	statusChan <- svc.Status{State: svc.Running, Accepts: svc.AcceptStop | svc.AcceptShutdown}
-	errorInitDB := services.InitToPostgreSQLDatabaseService()
-	if errorInitDB != nil {
-		// Write to .log
-		return false, 1
-	}
 	ticker := time.NewTicker(minutesForUpdate * time.Minute)
-	defer dAOR.final(ticker)
+	defer dispose(ticker)
 	dAOR.writeLog("Service started")
 	for {
 		if dAOR.isRecursionCompletedForFuncExecute(ticker.C, requestChan, statusChan) {
@@ -79,13 +73,4 @@ func (dAOR *dAORanked) isRecursionCompletedForFuncExecute(tickerChan <-chan time
 		}
 	}
 	return false
-}
-
-func (dAOR *dAORanked) final(ticker *time.Ticker) {
-	ticker.Stop()
-	errorCloseDB := services.CloseToPostgreSQLDatabaseService()
-	if errorCloseDB != nil {
-		// Write to .log
-		return
-	}
 }
