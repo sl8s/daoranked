@@ -1,6 +1,7 @@
 package services
 
 type IFileService interface {
+	GetBytes(filename string) ([]byte, error)
 	ReadString(filename string) (string, error)
 	ReadJSON(filename string) (map[string]any, error)
 	ReadJSONs(filename string) ([]map[string]any, error)
