@@ -29,6 +29,9 @@ func (oSFS *oSFileService) GetBytes(filename string) ([]byte, error) {
 	if errorRF != nil {
 		return []byte{}, errorRF
 	}
+	if len(bytes) <= 0 {
+		return []byte{}, nil
+	}
 	return bytes, nil
 }
 
@@ -43,6 +46,9 @@ func (oSFS *oSFileService) ReadString(filename string) (string, error) {
 	if errorRF != nil {
 		return "", errorRF
 	}
+	if len(bytes) <= 0 {
+		return "", nil
+	}
 	return string(bytes), nil
 }
 
@@ -56,6 +62,9 @@ func (oSFS *oSFileService) ReadJSON(filename string) (map[string]interface{}, er
 	bytes, errorRF := os.ReadFile(df)
 	if errorRF != nil {
 		return nil, errorRF
+	}
+	if len(bytes) <= 0 {
+		return map[string]interface{}{}, nil
 	}
 	var m map[string]interface{}
 	errorJSON := json.Unmarshal(bytes, &m)
@@ -76,6 +85,9 @@ func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]interface{},
 	if errorRF != nil {
 		return nil, errorRF
 	}
+	if len(bytes) <= 0 {
+		return []map[string]interface{}{}, nil
+	}
 	var ms []map[string]interface{}
 	errorJSON := json.Unmarshal(bytes, &ms)
 	if errorJSON != nil {
@@ -94,6 +106,9 @@ func (oSFS *oSFileService) ReadXML(filename string) (map[string]interface{}, err
 	bytes, errorRF := os.ReadFile(df)
 	if errorRF != nil {
 		return nil, errorRF
+	}
+	if len(bytes) <= 0 {
+		return map[string]interface{}{}, nil
 	}
 	mapByMxj, errorXMLByMxj := mxj.NewMapXml(bytes)
 	if errorXMLByMxj != nil {
