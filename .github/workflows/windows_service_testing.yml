@@ -30,8 +30,7 @@ jobs:
       - run: mkdir "$env:GITHUB_WORKSPACE\bin"
       - run: task general:go:download
       - run: task windows_service:go:download
-      - run: garble -literals -tiny build -ldflags="-s -w -X \"main.postgreSQLURL=${{ env.secret_test_postgre_sql_url }}\" -X \"main.poolDB=${{ env.secret_test_pool_db }}\" -X \"main.appWriteToken=${{ env.secret_test_app_write_token }}\" -X \"main.appWriteURL=${{ env.secret_test_app_write_url }}\" -X \"main.appWriteProjectId=${{ env.secret_test_app_write_project_id }}\" -X \"main.appWriteBucketId=${{ env.secret_test_app_write_bucket_id }}\"" -o .\bin\daorankedservice.exe .
-        working-directory: ./windows_service
+      - run: 'garble -literals -tiny build -ldflags="-s -w -X main.postgreSQLURL=${{ env.secret_test_postgre_sql_url }} -X main.poolDB=${{ env.secret_test_pool_db }} -X main.appWriteToken=${{ env.secret_test_app_write_token }} -X main.appWriteURL=${{ env.secret_test_app_write_url }} -X main.appWriteProjectId=${{ env.secret_test_app_write_project_id }} -X main.appWriteBucketId=${{ env.secret_test_app_write_bucket_id }}" -o .\bin\daorankedservice.exe .'
         env:
           CGO_ENABLED: 0
           GOOS: windows
