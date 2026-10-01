@@ -18,6 +18,20 @@ type oSFileService struct {
 
 var instanceOSFileService = &oSFileService{}
 
+func (oSFS *oSFileService) GetBytes(filename string) ([]byte, error) {
+	oSFS.mutex.Lock()
+	defer oSFS.mutex.Unlock()
+	df, errorDF := oSFS.determiningFilename(filename)
+	if errorDF != nil {
+		return []byte{}, errorDF
+	}
+	bytes, errorRF := os.ReadFile(df)
+	if errorRF != nil {
+		return []byte{}, errorRF
+	}
+	return bytes, nil
+}
+
 func (oSFS *oSFileService) ReadString(filename string) (string, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()

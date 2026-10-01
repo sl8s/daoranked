@@ -7,11 +7,23 @@ import (
 )
 
 func main() {
+	mainOSFileServiceFuncGetBytes()
+	mainOSFileServiceFuncAppendStringAndReadString()
 	mainOSFileServiceFuncAppendStringAndReadString()
 	mainOSFileServiceFuncWriteJSONAndReadJSON()
 	mainOSFileServiceFuncWriteJSONsAndReadJSONs()
 	mainOSFileServiceFuncReadXML()
 	mainOSFileServiceMultithreading()
+}
+
+func mainOSFileServiceFuncGetBytes() {
+	iOSFS := services.InstanceOSFileService()
+	bytes, errorGB := iOSFS.GetBytes("./assets/disk_descriptor.xml")
+	if errorGB != nil {
+		fmt.Println(errorGB)
+		return
+	}
+	fmt.Println(bytes)
 }
 
 // Success
