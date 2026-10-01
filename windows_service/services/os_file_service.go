@@ -18,7 +18,7 @@ type oSFileService struct {
 
 var instanceOSFileService = &oSFileService{}
 
-func (oSFS *oSFileService) GetBytes(filename string) ([]byte, error) {
+func (oSFS *oSFileService) GetBytes(source string, filename string) ([]byte, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilename(filename)
@@ -35,7 +35,7 @@ func (oSFS *oSFileService) GetBytes(filename string) ([]byte, error) {
 	return bytes, nil
 }
 
-func (oSFS *oSFileService) ReadString(filename string) (string, error) {
+func (oSFS *oSFileService) ReadString(source string, filename string) (string, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilename(filename)
@@ -52,10 +52,10 @@ func (oSFS *oSFileService) ReadString(filename string) (string, error) {
 	return string(bytes), nil
 }
 
-func (oSFS *oSFileService) ReadJSON(filename string) (map[string]interface{}, error) {
+func (oSFS *oSFileService) ReadJSON(source string, filename string) (map[string]interface{}, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(source, filename, ".json")
 	if errorDF != nil {
 		return nil, errorDF
 	}
@@ -74,10 +74,10 @@ func (oSFS *oSFileService) ReadJSON(filename string) (map[string]interface{}, er
 	return m, nil
 }
 
-func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]interface{}, error) {
+func (oSFS *oSFileService) ReadJSONs(source string, filename string) ([]map[string]interface{}, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(source, filename, ".json")
 	if errorDF != nil {
 		return nil, errorDF
 	}
@@ -96,10 +96,10 @@ func (oSFS *oSFileService) ReadJSONs(filename string) ([]map[string]interface{},
 	return ms, nil
 }
 
-func (oSFS *oSFileService) ReadXML(filename string) (map[string]interface{}, error) {
+func (oSFS *oSFileService) ReadXML(source string, filename string) (map[string]interface{}, error) {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".xml")
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(source, filename, ".xml")
 	if errorDF != nil {
 		return nil, errorDF
 	}
@@ -126,7 +126,7 @@ func (oSFS *oSFileService) ReadXML(filename string) (map[string]interface{}, err
 	return m, nil
 }
 
-func (oSFS *oSFileService) AppendString(filename string, str string) error {
+func (oSFS *oSFileService) AppendString(source string, filename string, str string) error {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
 	df, errorDF := oSFS.determiningFilename(filename)
@@ -152,10 +152,10 @@ func (oSFS *oSFileService) AppendString(filename string, str string) error {
 	return file.Sync()
 }
 
-func (oSFS *oSFileService) WriteJSON(filename string, m map[string]interface{}) error {
+func (oSFS *oSFileService) WriteJSON(source string, filename string, m map[string]interface{}) error {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(source, filename, ".json")
 	if errorDF != nil {
 		return errorDF
 	}
@@ -166,10 +166,10 @@ func (oSFS *oSFileService) WriteJSON(filename string, m map[string]interface{}) 
 	return os.WriteFile(df, []byte(string(bytesM)), 0666)
 }
 
-func (oSFS *oSFileService) WriteJSONs(filename string, ms []map[string]interface{}) error {
+func (oSFS *oSFileService) WriteJSONs(source string, filename string, ms []map[string]interface{}) error {
 	oSFS.mutex.Lock()
 	defer oSFS.mutex.Unlock()
-	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(filename, ".json")
+	df, errorDF := oSFS.determiningFilenameAndCheckFileformat(source, filename, ".json")
 	if errorDF != nil {
 		return errorDF
 	}
@@ -180,13 +180,13 @@ func (oSFS *oSFileService) WriteJSONs(filename string, ms []map[string]interface
 	return os.WriteFile(df, []byte(string(bytesMs)), 0666)
 }
 
-func (oSFS *oSFileService) determiningFilenameAndCheckFileformat(filename string, fileformat string) (string, error) {
+func (oSFS *oSFileService) determiningFilenameAndCheckFileformat(source string, filename string, fileformat string) (string, error) {
 	df, error := oSFS.determiningFilename(filename)
 	if error != nil {
 		return "", error
 	}
 	if utilities.NotHasSuffixFromStrAndSuffix(df, fileformat) {
-		return "", smvgo.NewLocalError("OSFileService", smvgo.DeveloperByEnumGuilty(), fmt.Sprintf("Filename: %s - Fileformat: %s", df, fileformat))
+		return "", smvgo.NewLocalError(source, smvgo.DeveloperByEnumGuilty(), fmt.Sprintf("Filename: %s - Fileformat: %s", df, fileformat))
 	}
 	return df, nil
 }

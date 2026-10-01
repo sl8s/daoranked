@@ -19,27 +19,27 @@ type postgreSQLDatabaseService struct {
 
 var instancePostgreSQLDatabaseService *postgreSQLDatabaseService
 
-func (pSQLDS *postgreSQLDatabaseService) Exec(query string, args []any) error {
+func (pSQLDS *postgreSQLDatabaseService) Exec(source string, query string, args []any) error {
 	_, err := pSQLDS.exec(nil, query, args)
 	return err
 }
 
-func (pSQLDS *postgreSQLDatabaseService) Execs(query string, argss [][]any) error {
+func (pSQLDS *postgreSQLDatabaseService) Execs(source string, query string, argss [][]any) error {
 	return pSQLDS.execs(nil, query, argss)
 }
 
-func (pSQLDS *postgreSQLDatabaseService) Row(query string, args []any) (map[string]interface{}, error) {
+func (pSQLDS *postgreSQLDatabaseService) Row(source string, query string, args []any) (map[string]interface{}, error) {
 	return pSQLDS.row(nil, query, args)
 }
 
-func (pSQLDS *postgreSQLDatabaseService) Rows(query string, args []any) ([]map[string]interface{}, error) {
+func (pSQLDS *postgreSQLDatabaseService) Rows(source string, query string, args []any) ([]map[string]interface{}, error) {
 	return pSQLDS.rows(nil, query, args)
 }
 
-func (pSQLDS *postgreSQLDatabaseService) ExecContext(ctx context.Context, query string, args []any) error {
+func (pSQLDS *postgreSQLDatabaseService) ExecContext(source string, ctx context.Context, query string, args []any) error {
 	if ctx == nil {
 		return smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			source,
 			smvgo.DeveloperByEnumGuilty(),
 			"ctx == nil. In the func ExecContext",
 		)
@@ -48,10 +48,10 @@ func (pSQLDS *postgreSQLDatabaseService) ExecContext(ctx context.Context, query 
 	return err
 }
 
-func (pSQLDS *postgreSQLDatabaseService) ExecsContext(ctx context.Context, query string, argss [][]any) error {
+func (pSQLDS *postgreSQLDatabaseService) ExecsContext(source string, ctx context.Context, query string, argss [][]any) error {
 	if ctx == nil {
 		return smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			source,
 			smvgo.DeveloperByEnumGuilty(),
 			"ctx == nil. In the func ExecsContext",
 		)
@@ -59,10 +59,10 @@ func (pSQLDS *postgreSQLDatabaseService) ExecsContext(ctx context.Context, query
 	return pSQLDS.execs(ctx, query, argss)
 }
 
-func (pSQLDS *postgreSQLDatabaseService) RowContext(ctx context.Context, query string, args []any) (map[string]interface{}, error) {
+func (pSQLDS *postgreSQLDatabaseService) RowContext(source string, ctx context.Context, query string, args []any) (map[string]interface{}, error) {
 	if ctx == nil {
 		return nil, smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			source,
 			smvgo.DeveloperByEnumGuilty(),
 			"ctx == nil. In the func RowContext",
 		)
@@ -70,10 +70,10 @@ func (pSQLDS *postgreSQLDatabaseService) RowContext(ctx context.Context, query s
 	return pSQLDS.row(ctx, query, args)
 }
 
-func (pSQLDS *postgreSQLDatabaseService) RowsContext(ctx context.Context, query string, args []any) ([]map[string]interface{}, error) {
+func (pSQLDS *postgreSQLDatabaseService) RowsContext(source string, ctx context.Context, query string, args []any) ([]map[string]interface{}, error) {
 	if ctx == nil {
 		return nil, smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			source,
 			smvgo.DeveloperByEnumGuilty(),
 			"ctx == nil. In the func RowsContext",
 		)

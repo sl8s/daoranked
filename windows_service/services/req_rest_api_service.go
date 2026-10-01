@@ -12,7 +12,7 @@ type reqRESTAPIService struct {
 
 var instanceReqRESTAPIService = &reqRESTAPIService{client: req.C()}
 
-func (rRESTAPIS *reqRESTAPIService) Post(url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
+func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
 	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
@@ -23,7 +23,7 @@ func (rRESTAPIS *reqRESTAPIService) Post(url string, headers map[string]string, 
 		return nil, errorPost
 	}
 	if !(response.IsSuccessState()) {
-		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode("ReqRESTAPIService", response.GetStatusCode())
+		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
 	if len(response.Bytes()) <= 0 {
 		return map[string]interface{}{}, nil
@@ -36,7 +36,7 @@ func (rRESTAPIS *reqRESTAPIService) Post(url string, headers map[string]string, 
 	return m, nil
 }
 
-func (rRESTAPIS *reqRESTAPIService) Delete(url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
+func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
 	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
@@ -45,7 +45,7 @@ func (rRESTAPIS *reqRESTAPIService) Delete(url string, headers map[string]string
 		return nil, errorDelete
 	}
 	if !(response.IsSuccessState()) {
-		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode("ReqRESTAPIService", response.GetStatusCode())
+		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
 	if len(response.Bytes()) <= 0 {
 		return map[string]interface{}{}, nil

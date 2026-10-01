@@ -10,7 +10,7 @@ import (
 // "%s/v1/storage/buckets/%s/files/%s/view?project=%s"- url, bucketID, characterID, projectID
 func main() {
 	if len(os.Args) < 4 {
-		fmt.Println("Need: APP_WRITE_TOKEN And APP_WRITE_URL And APP_WRITE_PROJECT_ID And APP_WRITE_BUCKET_ID ")
+		fmt.Println("Need: APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID")
 		return
 	}
 	token := os.Args[1]
@@ -45,7 +45,7 @@ func mainReqRESTAPIServiceFuncPostAndDelete(token string, url string, projectID 
 			"bytes_file": bytesFile,
 		},
 	}
-	mPost, errorPost := iRRESTAPIS.Post(endpoint, headers, body)
+	mPost, errorPost := iRRESTAPIS.Post("ReqRESTAPIServiceMain", endpoint, headers, body)
 	if errorPost != nil {
 		fmt.Println(errorPost)
 		return
@@ -59,7 +59,7 @@ func mainReqRESTAPIServiceFuncPostAndDelete(token string, url string, projectID 
 		"X-Appwrite-Response-Format": "2.3.0",
 		"Authorization":              fmt.Sprintf("Bearer %s", token),
 	}
-	mDelete, errorDelete := iRRESTAPIS.Delete(secondEndpoint, secondHeaders, map[string]any{})
+	mDelete, errorDelete := iRRESTAPIS.Delete("ReqRESTAPIServiceMain", secondEndpoint, secondHeaders, map[string]any{})
 	if errorDelete != nil {
 		fmt.Println(errorDelete)
 		return

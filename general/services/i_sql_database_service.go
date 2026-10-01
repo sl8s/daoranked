@@ -5,12 +5,12 @@ import (
 )
 
 type ISQLDatabaseService interface {
-	Exec(query string, args []any) error
-	Execs(query string, argss [][]any) error
-	Row(query string, args []any) (map[string]any, error)
-	Rows(query string, args []any) ([]map[string]any, error)
-	ExecContext(ctx context.Context, query string, args []any) error
-	ExecsContext(ctx context.Context, query string, argss [][]any) error
-	RowContext(ctx context.Context, query string, args []any) (map[string]any, error)
-	RowsContext(ctx context.Context, query string, args []any) ([]map[string]any, error)
+	Exec(source string, query string, args []any) error
+	Execs(source string, query string, argss [][]any) error
+	Row(source string, query string, args []any) (map[string]any, error)
+	Rows(source string, query string, args []any) ([]map[string]any, error)
+	ExecContext(source string, ctx context.Context, query string, args []any) error
+	ExecsContext(source string, ctx context.Context, query string, argss [][]any) error
+	RowContext(source string, ctx context.Context, query string, args []any) (map[string]any, error)
+	RowsContext(source string, ctx context.Context, query string, args []any) ([]map[string]any, error)
 }

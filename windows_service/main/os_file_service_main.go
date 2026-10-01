@@ -18,7 +18,7 @@ func main() {
 
 func mainOSFileServiceFuncGetBytes() {
 	iOSFS := services.InstanceOSFileService()
-	bytes, errorGB := iOSFS.GetBytes("./assets/disk_descriptor.xml")
+	bytes, errorGB := iOSFS.GetBytes("OSFileServiceMain", "./assets/disk_descriptor.xml")
 	if errorGB != nil {
 		fmt.Println(errorGB)
 		return
@@ -29,17 +29,17 @@ func mainOSFileServiceFuncGetBytes() {
 // Success
 func mainOSFileServiceFuncAppendStringAndReadString() {
 	iOSFS := services.InstanceOSFileService()
-	errorWS := iOSFS.AppendString("1.log", "HaHaNaotiebistesti")
+	errorWS := iOSFS.AppendString("OSFileServiceMain", "1.log", "HaHaNaotiebistesti")
 	if errorWS != nil {
 		fmt.Println(errorWS)
 		return
 	}
-	secondErrorWS := iOSFS.AppendString("1.log", "HaHwqw")
+	secondErrorWS := iOSFS.AppendString("OSFileServiceMain", "1.log", "HaHwqw")
 	if secondErrorWS != nil {
 		fmt.Println(secondErrorWS)
 		return
 	}
-	str, errorRS := iOSFS.ReadString("1.log")
+	str, errorRS := iOSFS.ReadString("OSFileServiceMain", "1.log")
 	if errorRS != nil {
 		fmt.Println(errorRS)
 		return
@@ -50,17 +50,17 @@ func mainOSFileServiceFuncAppendStringAndReadString() {
 // Success
 func mainOSFileServiceFuncWriteJSONAndReadJSON() {
 	iOSFS := services.InstanceOSFileService()
-	errorWJ := iOSFS.WriteJSON("2.json", map[string]any{"cat": "meow", "number": 1212})
+	errorWJ := iOSFS.WriteJSON("OSFileServiceMain", "2.json", map[string]any{"cat": "meow", "number": 1212})
 	if errorWJ != nil {
 		fmt.Println(errorWJ)
 		return
 	}
-	secondErrorWJ := iOSFS.WriteJSON("2.json", map[string]any{"catq": map[string]any{"meow": "deutch"}, "qwqwnumber": 1212})
+	secondErrorWJ := iOSFS.WriteJSON("OSFileServiceMain", "2.json", map[string]any{"catq": map[string]any{"meow": "deutch"}, "qwqwnumber": 1212})
 	if secondErrorWJ != nil {
 		fmt.Println(secondErrorWJ)
 		return
 	}
-	json, errorRJ := iOSFS.ReadJSON("2.json")
+	json, errorRJ := iOSFS.ReadJSON("OSFileServiceMain", "2.json")
 	if errorRJ != nil {
 		fmt.Println(errorRJ)
 		return
@@ -71,7 +71,7 @@ func mainOSFileServiceFuncWriteJSONAndReadJSON() {
 // Success
 func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 	iOSFS := services.InstanceOSFileService()
-	errorWJs := iOSFS.WriteJSONs("3.json", []map[string]any{
+	errorWJs := iOSFS.WriteJSONs("OSFileServiceMain", "3.json", []map[string]any{
 		{"cat": "meow", "number": 1212},
 		{"cat": "meow2", "number": 12122},
 	})
@@ -79,7 +79,7 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 		fmt.Println(errorWJs)
 		return
 	}
-	secondErrorWJs := iOSFS.WriteJSONs("3.json", []map[string]any{
+	secondErrorWJs := iOSFS.WriteJSONs("OSFileServiceMain", "3.json", []map[string]any{
 		{"cat": "meoww1fewewe2", "number": 1212},
 		{"cat": "meoww121212", "number": 1212},
 		{"cat": "meow2", "number": 12122},
@@ -88,7 +88,7 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 		fmt.Println(secondErrorWJs)
 		return
 	}
-	jsons, errorRJs := iOSFS.ReadJSONs("3.json")
+	jsons, errorRJs := iOSFS.ReadJSONs("OSFileServiceMain", "3.json")
 	if errorRJs != nil {
 		fmt.Println(errorRJs)
 		return
@@ -99,7 +99,7 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 // Success
 func mainOSFileServiceFuncReadXML() {
 	iOSFS := services.InstanceOSFileService()
-	xml, errorRX := iOSFS.ReadXML("./assets/disk_descriptor.xml")
+	xml, errorRX := iOSFS.ReadXML("OSFileServiceMain", "./assets/disk_descriptor.xml")
 	if errorRX != nil {
 		fmt.Println(errorRX)
 		return
@@ -114,18 +114,18 @@ func mainOSFileServiceMultithreading() {
 	wg.Add(3)
 	go func() {
 		defer wg.Done()
-		iOSFS.AppendString("4.log", "1")
+		iOSFS.AppendString("OSFileServiceMain", "4.log", "1")
 	}()
 	go func() {
 		defer wg.Done()
-		iOSFS.AppendString("4.log", "2")
+		iOSFS.AppendString("OSFileServiceMain", "4.log", "2")
 	}()
 	go func() {
 		defer wg.Done()
-		iOSFS.AppendString("4.log", "3")
+		iOSFS.AppendString("OSFileServiceMain", "4.log", "3")
 	}()
 	wg.Wait()
-	str, error := iOSFS.ReadString("4.log")
+	str, error := iOSFS.ReadString("OSFileServiceMain", "4.log")
 	if error != nil {
 		fmt.Println(error)
 		return
