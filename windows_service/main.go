@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"time"
-	"windows_service/services"
 )
 
 var postgreSQLURL string
@@ -14,27 +13,6 @@ var appWriteToken string
 var appWriteURL string
 var appWriteProjectId string
 var appWriteBucketId string
-
-func init() {
-	errorInitDB := services.InitToPostgreSQLDatabaseService()
-	if errorInitDB != nil {
-		// Write to .log
-		os.Exit(1)
-		return
-	}
-}
-
-func dispose(ticker *time.Ticker) {
-	ticker.Stop()
-	services.CloseToReqRESTAPIService()
-	errorCloseDB := services.CloseToPostgreSQLDatabaseService()
-	if errorCloseDB != nil {
-		// Write to .log
-		os.Exit(1)
-		return
-	}
-	os.Exit(0)
-}
 
 func main() {
 	os.Setenv("POSTGRE_SQL_URL", postgreSQLURL)
