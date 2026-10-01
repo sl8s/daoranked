@@ -84,3 +84,9 @@ tasks:
       vars: [POSTGRE_SQL_URL, POOL_DB]
     cmds:
       - go run ./main/postgre_sql_database_service_main.go {{.POSTGRE_SQL_URL}} {{.POOL_DB}}
+  windows_service:go:req_rest_api_service_main:
+    dir: "{{.windows_service_directory}}"
+    requires:
+      vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
+    cmds:
+      - go run ./main/req_rest_api_service_main.go {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}}
