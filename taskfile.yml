@@ -3,7 +3,6 @@ version: "3"
 env:
   general_directory: ./general
   website_directory: ./website
-  windows_service_directory: ./windows_service
   website_version: 0.0.1
 tasks:
   root:docker:website:start:
@@ -58,34 +57,18 @@ tasks:
       - go mod tidy
       - go mod verify
       - go fmt ./...
-  windows_service:go:download:
-    dir: "{{.windows_service_directory}}"
-    cmds:
-      - go mod download
-  windows_service:go:check:
-    dir: "{{.windows_service_directory}}"
-    cmds:
-      - go mod tidy -diff
-      - go mod verify
-      - go fmt -n ./...
-  windows_service:go:adjust:
-    dir: "{{.windows_service_directory}}"
-    cmds:
-      - go mod tidy
-      - go mod verify
-      - go fmt ./...
-  windows_service:go:os_file_service_main:
-    dir: "{{.windows_service_directory}}"
+  website:go:os_file_service_main:
+    dir: "{{.website_directory}}"
     cmds:
       - go run ./main/os_file_service_main.go
-  windows_service:go:postgre_sql_database_service_main:
-    dir: "{{.windows_service_directory}}"
+  website:go:postgre_sql_database_service_main:
+    dir: "{{.website_directory}}"
     requires:
       vars: [POSTGRE_SQL_URL, POOL_DB]
     cmds:
       - go run ./main/postgre_sql_database_service_main.go {{.POSTGRE_SQL_URL}} {{.POOL_DB}}
-  windows_service:go:req_rest_api_service_main:
-    dir: "{{.windows_service_directory}}"
+  website:go:req_rest_api_service_main:
+    dir: "{{.website_directory}}"
     requires:
       vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
     cmds:
