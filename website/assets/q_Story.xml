@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Story Version="1.1" Name="q" Module="single player">
+    <EventList>
+        <e ID="299192" t="44" utc="1787805527" />
+        <e ID="297508" t="54" utc="1787805537" />
+        <e ID="360094" t="115" utc="1787805597" />
+        <e ID="270937" t="119" utc="1787805602" />
+        <e ID="298073" t="119" utc="1787805602" />
+        <e ID="231844" t="119" utc="1787805602" />
+        <e ID="298060" t="119" utc="1787805602" />
+        <e ID="352834" t="126" utc="1787805609" />
+        <e ID="231858" t="189" utc="1787805671" />
+        <e ID="378493" t="517" utc="1787805999" />
+        <e ID="378730" t="517" utc="1787805999" />
+        <e ID="270942" t="519" utc="1787806002" />
+        <e ID="271947" t="519" utc="1787806002" />
+        <e ID="271942" t="519" utc="1787806002" />
+        <e ID="369876" t="519" utc="1787806002" />
+        <e ID="369185" t="530" utc="1787806012" />
+        <e ID="274763" t="561" utc="1787806044" />
+        <e ID="274761" t="563" utc="1787806045" />
+        <e ID="270791" t="583" utc="1787806065" />
+        <e ID="369209" t="709" utc="1787806192" />
+        <e ID="369168" t="752" utc="1787806235" />
+        <e ID="369172" t="757" utc="1787806240" />
+        <e ID="369170" t="828" utc="1787806311" />
+        <e ID="369169" t="905" utc="1787806387" />
+        <e ID="271819" t="972" utc="1787806454" />
+        <e ID="213" t="1124" utc="1787806606" />
+        <e ID="369174" t="1316" utc="1787806798" />
+        <e ID="369173" t="1560" utc="1787807042" />
+        <e ID="369154" t="1708" utc="1787807190" />
+        <e ID="379110" t="1710" utc="1787807192" />
+        <e ID="215" t="1735" utc="1787807217" />
+        <e ID="214" t="1735" utc="1787807217" />
+        <e ID="270943" t="1736" utc="1787807218" />
+        <e ID="270938" t="1736" utc="1787807218" />
+        <e ID="271948" t="1736" utc="1787807218" />
+        <e ID="272705" t="1736" utc="1787807218" />
+        <e ID="378505" t="1751" utc="1787807234" />
+        <e ID="378733" t="1751" utc="1787807234" />
+        <e ID="271113" t="1782" utc="1787807264" />
+        <e ID="270792" t="1790" utc="1787807274" />
+        <e ID="271820" t="1790" utc="1787807274" />
+        <e ID="271534" t="1790" utc="1787807274" />
+        <e ID="271111" t="1821" utc="1787807304" />
+        <e ID="271943" t="1821" utc="1787807304" />
+        <e ID="272057" t="1821" utc="1787807304" />
+        <e ID="273824" t="1821" utc="1787807304" />
+        <e ID="273602" t="1860" utc="1787807342" />
+        <e ID="273600" t="1860" utc="1787807342" />
+        <e ID="299169" t="1947" utc="1787807430" />
+        <e ID="273203" t="2115" utc="1787807597" />
+        <e ID="273201" t="2115" utc="1787807597" />
+        <e ID="273205" t="2143" utc="1787807625" />
+        <e ID="373044" t="2260" utc="1787807742" />
+        <e ID="380774" t="2340" utc="1787807823" />
+        <e ID="275029" t="2558" utc="1787808040" />
+        <e ID="275030" t="2558" utc="1787808040" />
+        <e ID="275014" t="2565" utc="1787808047" />
+        <e ID="369134" t="4289" utc="1790752458" />
+        <e ID="369148" t="4503" utc="1790752671" />
+        <e ID="369144" t="4635" utc="1790754287" />
+        <e ID="369218" t="4749" utc="1790754401" />
+        <e ID="379189" t="4750" utc="1790754403" />
+        <e ID="369220" t="4796" utc="1790754449" />
+        <e ID="369142" t="4873" utc="1790754585" />
+        <e ID="369227" t="4882" utc="1790754594" />
+        <e ID="369150" t="4912" utc="1790754624" />
+        <e ID="369156" t="4948" utc="1790754661" />
+        <e ID="299949" t="4948" utc="1790754661" />
+        <e ID="378030" t="4952" utc="1790754665" />
+        <e ID="369180" t="4983" utc="1790754695" />
+        <e ID="369152" t="5163" utc="1791358699" />
+        <e ID="292" t="5265" utc="1791358800" ss="q_292.jpg" />
+        <e ID="290" t="5268" utc="1791358803" ss="q_290.jpg" />
+        <e ID="378589" t="5268" utc="1791358804" />
+        <e ID="273737" t="5268" utc="1791358804" />
+        <e ID="275013" t="5268" utc="1791358804" />
+        <e ID="275017" t="5268" utc="1791358804" />
+        <e ID="100001" t="33" utc="1787805516" L="7">
+            <LevelData Area="" Money="0" CurrentHealth="115" MaxHealth="115" CurrentStamina="110" MaxStamina="110" Level="1" XP="0">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="14" Modifier="0" />
+                    <Dexterity Base="18" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="0" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="gen_im_wep_mel_dag_dag" StackSize="1" />
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_dag" StackSize="1" />
+                    <Slot Index="4" ResRef="gen_im_arm_cht_lgt_ltr" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_lgt_ltr" StackSize="1" />
+                    <Slot Index="7" ResRef="gen_im_arm_glv_lgt_ltr" StackSize="1" />
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100002" t="222" utc="1787805704" L="7">
+            <LevelData Area="Поместье эрла Денерима" Money="0" CurrentHealth="121" MaxHealth="121" CurrentStamina="84" MaxStamina="115" Level="2" XP="2033">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="14" Modifier="0" />
+                    <Dexterity Base="21" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="0" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="bec100im_duncan_longsword" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1504" />
+                            <ItemProperty Index="1" ID="6099" />
+                            <ItemProperty Index="2" ID="10000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="3" />
+                            <ItemPropertyPower Index="2" ID="0" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_dag" StackSize="1" />
+                    <Slot Index="4" ResRef="gen_im_cth_com_e03" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_lgt_ada" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1519" />
+                            <ItemProperty Index="1" ID="10000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="0" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100003" t="485" utc="1787805967" L="7">
+            <LevelData Area="Эльфинаж" Money="0" CurrentHealth="127" MaxHealth="127" CurrentStamina="120" MaxStamina="120" Level="3" XP="4728">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                    <Tal ID="717" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                    <Sk ID="100102" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="14" Modifier="0" />
+                    <Dexterity Base="24" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="0" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="bec100im_duncan_longsword" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1504" />
+                            <ItemProperty Index="1" ID="6099" />
+                            <ItemProperty Index="2" ID="10000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="3" />
+                            <ItemPropertyPower Index="2" ID="0" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_dag" StackSize="1" />
+                    <Slot Index="4" ResRef="gen_im_arm_cht_med_chn" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_lgt_ada" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1519" />
+                            <ItemProperty Index="1" ID="10000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="0" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100004" t="1056" utc="1787806539" L="7">
+            <LevelData Area="Остагар" Money="1882" CurrentHealth="133" MaxHealth="133" CurrentStamina="125" MaxStamina="125" Level="4" XP="9933">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                    <Tal ID="717" />
+                    <Tal ID="11" />
+                    <Tal ID="9" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                    <Sk ID="100102" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="17" Modifier="0" />
+                    <Dexterity Base="24" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="0" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="gen_im_wep_mel_lsw_mes" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                            <ItemProperty Index="1" ID="10017" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="10" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_enc" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="4" ResRef="gen_im_arm_cht_med_chn" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_lgt_ada" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1519" />
+                            <ItemProperty Index="1" ID="10000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="0" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100005" t="1393" utc="1787806875" L="7">
+            <LevelData Area="Башня Ишала, первый этаж" Money="1882" CurrentHealth="174" MaxHealth="174" CurrentStamina="44" MaxStamina="70" Level="5" XP="11230">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                    <Tal ID="717" />
+                    <Tal ID="11" />
+                    <Tal ID="9" />
+                    <Tal ID="14" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                    <Sk ID="100102" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="20" Modifier="0" />
+                    <Dexterity Base="24" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="2" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="gen_im_wep_mel_lsw_mes" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                            <ItemProperty Index="1" ID="10017" />
+                            <ItemProperty Index="2" ID="3000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="10" />
+                            <ItemPropertyPower Index="2" ID="1" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_enc" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                            <ItemProperty Index="1" ID="3000" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="1" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="4" ResRef="gen_im_arm_cht_med_chn" StackSize="1" />
+                    <Slot Index="5" ResRef="gen_im_arm_hel_lgt_ltr" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_med_chn" StackSize="1" />
+                    <Slot Index="7" ResRef="gen_im_arm_glv_med_chn" StackSize="1" />
+                    <Slot Index="11" ResRef="gen_im_acc_amu_war" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1005" />
+                            <ItemProperty Index="1" ID="10018" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="1" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100006" t="2005" utc="1787807487" L="7">
+            <LevelData Area="Лотеринг" Money="16882" CurrentHealth="180" MaxHealth="180" CurrentStamina="63" MaxStamina="75" Level="6" XP="15245">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                    <Tal ID="717" />
+                    <Tal ID="11" />
+                    <Tal ID="9" />
+                    <Tal ID="14" />
+                    <Tal ID="808" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                    <Sk ID="100102" />
+                    <Sk ID="100103" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="23" Modifier="0" />
+                    <Dexterity Base="24" Modifier="0" />
+                    <Willpower Base="12" Modifier="0" />
+                    <Magic Base="12" Modifier="0" />
+                    <Cunning Base="10" Modifier="0" />
+                    <Constitution Base="13" Modifier="2" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="gen_im_wep_mel_lsw_mes" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                            <ItemProperty Index="1" ID="10017" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="10" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_enc" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="4" ResRef="gen_im_arm_cht_med_chn" StackSize="1" />
+                    <Slot Index="5" ResRef="gen_im_arm_hel_lgt_ltr" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_med_chn" StackSize="1" />
+                    <Slot Index="7" ResRef="gen_im_arm_glv_med_chn" StackSize="1" />
+                    <Slot Index="11" ResRef="gen_im_acc_amu_war" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1005" />
+                            <ItemProperty Index="1" ID="10018" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="1" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+        <e ID="100007" t="5078" utc="1790754871" L="7">
+            <LevelData Area="Комнаты храмовников" Money="110024" CurrentHealth="148" MaxHealth="196" CurrentStamina="73" MaxStamina="100" Level="7" XP="20539">
+                <TalentList>
+                    <Tal ID="4022" />
+                    <Tal ID="3044" />
+                    <Tal ID="3035" />
+                    <Tal ID="6" />
+                    <Tal ID="8" />
+                    <Tal ID="717" />
+                    <Tal ID="11" />
+                    <Tal ID="9" />
+                    <Tal ID="14" />
+                    <Tal ID="808" />
+                    <Tal ID="10" />
+                </TalentList>
+                <SkillList>
+                    <Sk ID="4001" />
+                    <Sk ID="4002" />
+                    <Sk ID="100100" />
+                    <Sk ID="100011" />
+                    <Sk ID="100101" />
+                    <Sk ID="100102" />
+                    <Sk ID="100103" />
+                </SkillList>
+                <StatList>
+                    <Strength Base="30" Modifier="0" />
+                    <Dexterity Base="28" Modifier="0" />
+                    <Willpower Base="16" Modifier="0" />
+                    <Magic Base="14" Modifier="0" />
+                    <Cunning Base="15" Modifier="0" />
+                    <Constitution Base="15" Modifier="2" />
+                </StatList>
+                <EquippedItems>
+                    <Slot Index="0" ResRef="gen_im_wep_mel_lsw_mes" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="6099" />
+                            <ItemProperty Index="1" ID="10017" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="1" />
+                            <ItemPropertyPower Index="1" ID="10" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="1" ResRef="gen_im_wep_mel_dag_thn" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1200" />
+                            <ItemProperty Index="1" ID="1504" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="4" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                    <Slot Index="4" ResRef="gen_im_arm_cht_hvy_hch" StackSize="1" />
+                    <Slot Index="5" ResRef="gen_im_arm_hel_hvy_sol" StackSize="1" />
+                    <Slot Index="6" ResRef="gen_im_arm_bot_med_chn" StackSize="1" />
+                    <Slot Index="7" ResRef="gen_im_arm_glv_med_chn" StackSize="1" />
+                    <Slot Index="11" ResRef="gen_im_acc_amu_war" StackSize="1">
+                        <ItemPropertyList>
+                            <ItemProperty Index="0" ID="1005" />
+                            <ItemProperty Index="1" ID="10018" />
+                        </ItemPropertyList>
+                        <ItemPropertyPowerList>
+                            <ItemPropertyPower Index="0" ID="2" />
+                            <ItemPropertyPower Index="1" ID="1" />
+                        </ItemPropertyPowerList>
+                    </Slot>
+                </EquippedItems>
+            </LevelData>
+        </e>
+    </EventList>
+</Story>
