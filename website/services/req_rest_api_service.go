@@ -66,11 +66,11 @@ func (rRESTAPIS *reqRESTAPIService) setHeadersInRequestIfExistsFromHeaders(reque
 }
 
 func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
-	secondBody, existsBody := body["body"]
-	if !existsBody {
+	bodyJson, existsBodyJson := body["body_json"]
+	if !existsBodyJson {
 		return
 	}
-	request.SetBodyJsonMarshal(secondBody)
+	request.SetBodyJsonMarshal(bodyJson)
 }
 
 func (rRESTAPIS *reqRESTAPIService) setFormDataForFileInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
