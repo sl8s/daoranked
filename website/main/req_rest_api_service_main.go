@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"website/services"
 )
@@ -10,7 +11,7 @@ import (
 // "%s/v1/storage/buckets/%s/files/%s/view?project=%s"- url, bucketID, characterID, projectID
 func main() {
 	if len(os.Args) < 4 {
-		fmt.Println("Need: APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID")
+		log.Println("Need: APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID")
 		return
 	}
 	token := os.Args[1]
@@ -25,7 +26,7 @@ func main() {
 func mainReqRESTAPIServiceFuncPostAndDelete(token string, url string, projectID string, bucketID string) {
 	bytesFile, errorRF := os.ReadFile("./assets/q_portrait.png")
 	if errorRF != nil {
-		fmt.Println(errorRF)
+		log.Println(errorRF)
 		return
 	}
 	iRRESTAPIS := services.InstanceReqRESTAPIService()
@@ -47,10 +48,10 @@ func mainReqRESTAPIServiceFuncPostAndDelete(token string, url string, projectID 
 	}
 	mPost, errorPost := iRRESTAPIS.Post("ReqRESTAPIServiceMain", endpoint, headers, body)
 	if errorPost != nil {
-		fmt.Println(errorPost)
+		log.Println(errorPost)
 		return
 	}
-	fmt.Println(mPost)
+	log.Println(mPost)
 	secondEndpoint := fmt.Sprintf("%s/v1/storage/buckets/%s/files/%s", url, bucketID, mPost["$id"])
 	secondHeaders := map[string]string{
 		"Content-Type":               "application/json",
@@ -61,8 +62,8 @@ func mainReqRESTAPIServiceFuncPostAndDelete(token string, url string, projectID 
 	}
 	mDelete, errorDelete := iRRESTAPIS.Delete("ReqRESTAPIServiceMain", secondEndpoint, secondHeaders, map[string]any{})
 	if errorDelete != nil {
-		fmt.Println(errorDelete)
+		log.Println(errorDelete)
 		return
 	}
-	fmt.Println(mDelete)
+	log.Println(mDelete)
 }

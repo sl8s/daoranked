@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"sync"
 	"website/services"
 )
@@ -20,10 +20,10 @@ func mainOSFileServiceFuncGetBytes() {
 	iOSFS := services.InstanceOSFileService()
 	bytes, errorGB := iOSFS.GetBytes("OSFileServiceMain", "./assets/disk_descriptor.xml")
 	if errorGB != nil {
-		fmt.Println(errorGB)
+		log.Println(errorGB)
 		return
 	}
-	fmt.Println(bytes)
+	log.Println(bytes)
 }
 
 // Success
@@ -31,20 +31,20 @@ func mainOSFileServiceFuncAppendStringAndReadString() {
 	iOSFS := services.InstanceOSFileService()
 	errorWS := iOSFS.AppendString("OSFileServiceMain", "1.log", "HaHaNaotiebistesti")
 	if errorWS != nil {
-		fmt.Println(errorWS)
+		log.Println(errorWS)
 		return
 	}
 	secondErrorWS := iOSFS.AppendString("OSFileServiceMain", "1.log", "HaHwqw")
 	if secondErrorWS != nil {
-		fmt.Println(secondErrorWS)
+		log.Println(secondErrorWS)
 		return
 	}
 	str, errorRS := iOSFS.ReadString("OSFileServiceMain", "1.log")
 	if errorRS != nil {
-		fmt.Println(errorRS)
+		log.Println(errorRS)
 		return
 	}
-	fmt.Println(str)
+	log.Println(str)
 }
 
 // Success
@@ -52,20 +52,20 @@ func mainOSFileServiceFuncWriteJSONAndReadJSON() {
 	iOSFS := services.InstanceOSFileService()
 	errorWJ := iOSFS.WriteJSON("OSFileServiceMain", "2.json", map[string]any{"cat": "meow", "number": 1212})
 	if errorWJ != nil {
-		fmt.Println(errorWJ)
+		log.Println(errorWJ)
 		return
 	}
 	secondErrorWJ := iOSFS.WriteJSON("OSFileServiceMain", "2.json", map[string]any{"catq": map[string]any{"meow": "deutch"}, "qwqwnumber": 1212})
 	if secondErrorWJ != nil {
-		fmt.Println(secondErrorWJ)
+		log.Println(secondErrorWJ)
 		return
 	}
 	json, errorRJ := iOSFS.ReadJSON("OSFileServiceMain", "2.json")
 	if errorRJ != nil {
-		fmt.Println(errorRJ)
+		log.Println(errorRJ)
 		return
 	}
-	fmt.Println(json)
+	log.Println(json)
 }
 
 // Success
@@ -76,7 +76,7 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 		{"cat": "meow2", "number": 12122},
 	})
 	if errorWJs != nil {
-		fmt.Println(errorWJs)
+		log.Println(errorWJs)
 		return
 	}
 	secondErrorWJs := iOSFS.WriteJSONs("OSFileServiceMain", "3.json", []map[string]any{
@@ -85,15 +85,15 @@ func mainOSFileServiceFuncWriteJSONsAndReadJSONs() {
 		{"cat": "meow2", "number": 12122},
 	})
 	if secondErrorWJs != nil {
-		fmt.Println(secondErrorWJs)
+		log.Println(secondErrorWJs)
 		return
 	}
 	jsons, errorRJs := iOSFS.ReadJSONs("OSFileServiceMain", "3.json")
 	if errorRJs != nil {
-		fmt.Println(errorRJs)
+		log.Println(errorRJs)
 		return
 	}
-	fmt.Println(jsons)
+	log.Println(jsons)
 }
 
 // Success
@@ -101,10 +101,10 @@ func mainOSFileServiceFuncReadXML() {
 	iOSFS := services.InstanceOSFileService()
 	xml, errorRX := iOSFS.ReadXML("OSFileServiceMain", "./assets/disk_descriptor.xml")
 	if errorRX != nil {
-		fmt.Println(errorRX)
+		log.Println(errorRX)
 		return
 	}
-	fmt.Println(xml)
+	log.Println(xml)
 }
 
 // Success
@@ -127,8 +127,8 @@ func mainOSFileServiceMultithreading() {
 	wg.Wait()
 	str, error := iOSFS.ReadString("OSFileServiceMain", "4.log")
 	if error != nil {
-		fmt.Println(error)
+		log.Println(error)
 		return
 	}
-	fmt.Println(str)
+	log.Println(str)
 }

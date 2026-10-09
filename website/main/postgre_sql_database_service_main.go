@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"os"
 	"website/services"
 )
@@ -9,21 +9,21 @@ import (
 // CREATE TABLE person (id text, name text)
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Need: POSTGRE_SQL_URL, POOL_DB")
+		log.Println("Need: POSTGRE_SQL_URL, POOL_DB")
 		return
 	}
 	os.Setenv("POSTGRE_SQL_URL", os.Args[1])
 	os.Setenv("POOL_DB", os.Args[2])
 	errorITPSQLDS := services.InitToPostgreSQLDatabaseService()
 	if errorITPSQLDS != nil {
-		fmt.Println(errorITPSQLDS)
+		log.Println(errorITPSQLDS)
 		return
 	}
 	mainPostgreSQLDatabaseServiceFuncExecAndRow()
 	mainPostgreSQLDatabaseServiceFuncExecsAndRows()
 	errorCTPSQLDS := services.CloseToPostgreSQLDatabaseService()
 	if errorCTPSQLDS != nil {
-		fmt.Println(errorCTPSQLDS)
+		log.Println(errorCTPSQLDS)
 		return
 	}
 }
@@ -32,44 +32,44 @@ func main() {
 func mainPostgreSQLDatabaseServiceFuncExecAndRow() {
 	iPSQLDS, errorPSQLDS := services.InstancePostgreSQLDatabaseService()
 	if errorPSQLDS != nil {
-		fmt.Println(errorPSQLDS)
+		log.Println(errorPSQLDS)
 		return
 	}
 	errorExec := iPSQLDS.Exec("PostgreSQLDatabaseServiceMain", "INSERT INTO person (id, name) VALUES ($1, $2)", []any{"id52", "name52"})
 	if errorExec != nil {
-		fmt.Println(errorExec)
+		log.Println(errorExec)
 		return
 	}
 	m, errorRow := iPSQLDS.Row("PostgreSQLDatabaseServiceMain", "SELECT * FROM person WHERE id=$1", []any{"id52"})
 	if errorRow != nil {
-		fmt.Println(errorRow)
+		log.Println(errorRow)
 		return
 	}
-	fmt.Println(m)
+	log.Println(m)
 }
 
 // Success
 func mainPostgreSQLDatabaseServiceFuncExecsAndRows() {
 	iPSQLDS, errorPSQLDS := services.InstancePostgreSQLDatabaseService()
 	if errorPSQLDS != nil {
-		fmt.Println(errorPSQLDS)
+		log.Println(errorPSQLDS)
 		return
 	}
 	errorExecs := iPSQLDS.Execs("PostgreSQLDatabaseServiceMain", "INSERT INTO person (id, name) VALUES ($1, $2)", [][]any{[]any{"id32", "name32"}, []any{"id12", "name12"}})
 	if errorExecs != nil {
-		fmt.Println(errorExecs)
+		log.Println(errorExecs)
 		return
 	}
 	ms, errorRows := iPSQLDS.Rows("PostgreSQLDatabaseServiceMain", "SELECT * FROM person WHERE id=$1", []any{"id32"})
 	if errorRows != nil {
-		fmt.Println(errorRows)
+		log.Println(errorRows)
 		return
 	}
 	fmt.Println(ms)
 	secondMs, secondErrorRows := iPSQLDS.Rows("PostgreSQLDatabaseServiceMain", "SELECT * FROM person", []any{})
 	if secondErrorRows != nil {
-		fmt.Println(secondErrorRows)
+		log.Println(secondErrorRows)
 		return
 	}
-	fmt.Println(secondMs)
+	log.Println(secondMs)
 }
