@@ -4,3 +4,4 @@ bin/
 **/.DS_Store
 **/.env
 **/*_templ.go
+**/test_file_*
