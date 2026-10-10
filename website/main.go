@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"general/utilities"
 	"github.com/a-h/templ"
 	"log"
 	"net/http"
@@ -14,18 +15,21 @@ import (
 )
 
 func init() {
-	err := services.InitToPostgreSQLDatabaseService()
-	if err != nil {
-		log.Printf("InitToPostgreSQLDatabaseService: %v", err)
+	error := services.InitToPostgreSQLDatabaseServiceFromUrlAndPool(
+		os.Getenv(utilities.DBURL),
+		os.Getenv(utilities.DBPool),
+	)
+	if error != nil {
+		log.Println(error)
 		return
 	}
 }
 
 func dispose() {
 	services.CloseToReqRESTAPIService()
-	err := services.CloseToPostgreSQLDatabaseService()
-	if err != nil {
-		log.Printf("CloseToPostgreSQLDatabaseService: %v", err)
+	error := services.CloseToPostgreSQLDatabaseService()
+	if error != nil {
+		log.Println(error)
 		return
 	}
 }
@@ -54,18 +58,14 @@ func callShutdownIfErrorFromOfficialCode(srv *http.Server) {
 }
 
 func main() {
-	addr := fmt.Sprintf("%s:%s", os.Getenv("HOST"), os.Getenv("PORT"))
-	log.Printf("Listen: %s", addr)
-	log.Printf("Version: %s", Version)
-	log.Printf("Version templ: %s", templ.Version())
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", views.HomeView)
-	srv := &http.Server{
-		Addr:    addr,
+	server := &http.Server{
+		Addr:    fmt.Sprintf("%s:%s", os.Getenv(utilities.Host), os.Getenv(utilities.Port)),
 		Handler: mux,
 	}
-	srv.RegisterOnShutdown(func() {
+	server.RegisterOnShutdown(func() {
 		dispose()
 	})
-	callShutdownIfErrorFromOfficialCode(srv)
+	callShutdownIfErrorFromOfficialCode(server)
 }
