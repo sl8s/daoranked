@@ -57,19 +57,21 @@ tasks:
       - go mod tidy
       - go mod verify
       - go fmt ./...
-  website:go:os_file_service_main:
-    dir: "{{.website_directory}}"
-    cmds:
-      - go run ./main/os_file_service_main.go
-  website:go:postgre_sql_database_service_main:
+  website:go:file_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [POSTGRE_SQL_URL, POOL_DB]
+      vars: [FILE_SERVICE]
     cmds:
-      - go run ./main/postgre_sql_database_service_main.go {{.POSTGRE_SQL_URL}} {{.POOL_DB}}
-  website:go:req_rest_api_service_main:
+      - go run ./main/file_service_main.go {{.FILE_SERVICE}}
+  website:go:sql_database_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
+      vars: [SQL_DATABASE_SERVICE, DB_URL, DB_POOL]
     cmds:
-      - go run ./main/req_rest_api_service_main.go {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}}
+      - go run ./main/sql_database_service_main.go {{.SQL_DATABASE_SERVICE}} {{.DB_URL}} {{.DB_POOL}}
+  website:go:rest_api_service_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
+    cmds:
+      - go run ./main/rest_api_service_main.go {{.REST_API_SERVICE}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}}
