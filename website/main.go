@@ -15,7 +15,7 @@ import (
 )
 
 func init() {
-	error := services.InitToPostgreSQLDatabaseServiceFromUrlAndPool(
+	error := services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(
 		os.Getenv(utilities.DBURL),
 		os.Getenv(utilities.DBPool),
 	)

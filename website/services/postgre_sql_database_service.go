@@ -166,25 +166,25 @@ func (pSQLDS *postgreSQLDatabaseService) choiceQueryx(ctx context.Context, query
 	return pSQLDS.db.Queryx(query, args...)
 }
 
-func InitToPostgreSQLDatabaseService() error {
+func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(url string, strPool string) error {
 	if instancePostgreSQLDatabaseService != nil {
 		return smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			"InitToPostgreSQLDatabaseServiceFromUrlAndPool",
 			smvgo.DeveloperByEnumGuilty(),
 			"instancePostgreSQLDatabaseService != nul. Please not call func InitToPostgreSQLDatabaseService",
 		)
 	}
-	poolDB, errorAtoi := strconv.Atoi(os.Getenv("POOL_DB"))
+	pool, errorAtoi := strconv.Atoi(strPool)
 	if errorAtoi != nil {
 		return smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			"InitToPostgreSQLDatabaseServiceFromUrlAndPool",
 			smvgo.DeveloperByEnumGuilty(),
-			"poolDB is not a number",
+			"pool is not a number",
 		)
 	}
-	db := sqlx.MustOpen("pgx", os.Getenv("POSTGRE_SQL_URL"))
-	db.SetMaxOpenConns(poolDB)
-	db.SetMaxIdleConns(poolDB)
+	db := sqlx.MustOpen("pgx", url)
+	db.SetMaxOpenConns(pool)
+	db.SetMaxIdleConns(pool)
 	db.SetConnMaxLifetime(15 * time.Minute)
 	instancePostgreSQLDatabaseService = &postgreSQLDatabaseService{
 		db: db,
@@ -195,7 +195,7 @@ func InitToPostgreSQLDatabaseService() error {
 func CloseToPostgreSQLDatabaseService() error {
 	if instancePostgreSQLDatabaseService == nil {
 		return smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			"CloseToPostgreSQLDatabaseService",
 			smvgo.DeveloperByEnumGuilty(),
 			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseService before call func CloseToPostgreSQLDatabaseService",
 		)
@@ -206,7 +206,7 @@ func CloseToPostgreSQLDatabaseService() error {
 func InstancePostgreSQLDatabaseService() (services.ISQLDatabaseService, error) {
 	if instancePostgreSQLDatabaseService == nil {
 		return nil, smvgo.NewLocalError(
-			"PostgreSQLDatabaseService",
+			"InstancePostgreSQLDatabaseService",
 			smvgo.DeveloperByEnumGuilty(),
 			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseService before call func InstancePostgreSQLDatabaseService",
 		)
