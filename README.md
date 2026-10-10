@@ -1,3 +1,3 @@
-## Maximum nesting depth in source code
+## Maximum level of encapsulation
 
 - 6
