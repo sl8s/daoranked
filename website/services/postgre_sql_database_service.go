@@ -8,7 +8,6 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	"github.com/sl8s/smv/packages/smvgo/v2"
-	"os"
 	"strconv"
 	"time"
 )
