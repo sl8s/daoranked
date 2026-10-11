@@ -58,10 +58,13 @@ func callShutdownIfErrorFromOfficialCode(srv *http.Server) {
 }
 
 func main() {
+	// Version TEMPL
+	log.Printf("Version templ: %s", templ.Version())
+	// Version TEMPL
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", views.HomeView)
 	server := &http.Server{
-		Addr:    fmt.Sprintf("%s:%s", os.Getenv(utilities.Host), os.Getenv(utilities.Port)),
+		Addr:    fmt.Sprintf(":%s", os.Getenv(utilities.Port)),
 		Handler: mux,
 	}
 	server.RegisterOnShutdown(func() {
