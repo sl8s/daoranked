@@ -1,0 +1,17 @@
+name: website_deployment
+run-name: ${{ github.actor }}
+on:
+  push:
+    tags:
+        - "website/v*"
+  workflow_dispatch:
+env:
+  website_version: 0.0.1
+  secret_docker_username: ${{ secrets.DOCKER_USERNAME }}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t ${{ env.secret_docker_username }}/daoranked_website:${{ env.website_version }} -f Dockerfile.website .
+      - run: docker image push ${{ env.secret_docker_username }}/daoranked_website:${{ env.website_version }}
