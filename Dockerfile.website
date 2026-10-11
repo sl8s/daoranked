@@ -1,4 +1,4 @@
-FROM golang:1.27-alpine
+FROM golang:1.27-alpine AS builder
 
 ENV PATH=/go/bin:${PATH}
 
@@ -7,8 +7,6 @@ RUN go install github.com/go-task/task/v3/cmd/task@v3.45.4
 RUN mkdir daoranked
 
 WORKDIR /daoranked
-
-RUN mkdir bin
 
 COPY taskfile.yml .dockerignore ./
 COPY ./general ./general
@@ -21,9 +19,9 @@ WORKDIR website
 
 RUN templ generate
 RUN CGO_ENABLED=0 GOOS=linux go build -o ./bin/daoranked.app .
-RUN cp ./bin/daoranked.app /daoranked/bin/daoranked.app
-RUN rm -rf ./bin
 
-WORKDIR /daoranked
+FROM alpine:latest
 
-CMD ["sh", "-c", "./bin/daoranked.app"]
+COPY --from=builder /daoranked/website/bin/daoranked.app .
+
+CMD ["sh", "-c", "./daoranked.app"]
