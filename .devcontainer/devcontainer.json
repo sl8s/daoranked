@@ -1,0 +1,5 @@
+{
+  "name": "Codespaces secrets",
+  "image": "mcr.microsoft.com",
+  "postCreateCommand": "for secret in $(gh secret list --repo $GITHUB_REPOSITORY --json name -q '.[].name'); do [ -n \"${!secret}\" ] && echo \"$secret=${!secret}\" >> .env; done"
+}
