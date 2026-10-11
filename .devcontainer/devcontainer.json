@@ -17,5 +17,5 @@
     "PROD_DB_URL": "${localEnv:PROD_DB_URL}",
     "PROD_PORT": "${localEnv:PROD_PORT}"
   },
-  "postStartCommand": "chmod +x .devcontainer/export-secrets.sh && .devcontainer/export-secrets.sh"
+  "postStartCommand": "chmod +x .devcontainer/export_codespaces_secrets.sh && .devcontainer/export_codespaces_secrets.sh"
 }
