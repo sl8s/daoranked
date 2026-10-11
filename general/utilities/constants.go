@@ -1,6 +1,5 @@
 package utilities
 
-const Host = "HOST"
 const Port = "PORT"
 const DBURL = "DB_URL"
 const DBPool = "DB_POOL"
