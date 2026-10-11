@@ -1,5 +1,21 @@
 {
   "name": "Codespaces secrets",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "postCreateCommand": "for secret in $(gh secret list --repo $GITHUB_REPOSITORY --json name -q '.[].name'); do [ -n \"${!secret}\" ] && echo \"$secret=${!secret}\" >> .env; done"
+  "containerEnv": {
+    "APP_WRITE_BUCKET_ID": "${localEnv:APP_WRITE_BUCKET_ID}",
+    "APP_WRITE_PROJECT_ID": "${localEnv:APP_WRITE_PROJECT_ID}",
+    "APP_WRITE_TOKEN": "${localEnv:APP_WRITE_TOKEN}",
+    "APP_WRITE_URL": "${localEnv:APP_WRITE_URL}",
+    "DB_POOL": "${localEnv:DB_POOL}",
+    "DB_URL": "${localEnv:DB_URL}",
+    "PORT": "${localEnv:PORT}",
+    "PROD_APP_WRITE_BUCKET_ID": "${localEnv:PROD_APP_WRITE_BUCKET_ID}",
+    "PROD_APP_WRITE_PROJECT_ID": "${localEnv:PROD_APP_WRITE_PROJECT_ID}",
+    "PROD_APP_WRITE_TOKEN": "${localEnv:PROD_APP_WRITE_TOKEN}",
+    "PROD_APP_WRITE_URL": "${localEnv:PROD_APP_WRITE_URL}",
+    "PROD_DB_POOL": "${localEnv:PROD_DB_POOL}",
+    "PROD_DB_URL": "${localEnv:PROD_DB_URL}",
+    "PROD_PORT": "${localEnv:PROD_PORT}"
+  },
+  "postStartCommand": "./export_codespaces_secrets.sh"
 }
