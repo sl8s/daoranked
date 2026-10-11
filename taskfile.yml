@@ -9,10 +9,9 @@ tasks:
     requires:
       vars: [PORT]
     cmds:
-      - docker rm -f website
-      - docker build -t website:{{.website_version}} -f Dockerfile.website .
-      - cmd: docker run --restart unless-stopped --env-file {{.website_directory}}/.env --name website -p {{.PORT}}:{{.PORT}} website:{{.website_version}}
-        if: "{{not (empty .PORT)}}"
+      - docker rm -f daoranked_website
+      - docker build -t daoranked_website:{{.website_version}} -f Dockerfile.website .
+      - docker run --restart unless-stopped --env-file {{.website_directory}}/.env --name daoranked_website -p {{.PORT}}:{{.PORT}} daoranked_website:{{.website_version}}
   root:docker:website:stop:
     cmds:
       - docker stop website
