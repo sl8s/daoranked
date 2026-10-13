@@ -71,6 +71,6 @@ tasks:
   website:go:rest_api_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
+      vars: [REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
     cmds:
-      - go run ./main/rest_api_service_main.go {{.REST_API_SERVICE}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}}
+      - go run ./main/rest_api_service_main.go {{.REST_API_SERVICE}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
