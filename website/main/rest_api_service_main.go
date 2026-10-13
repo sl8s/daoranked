@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"fmt"
 	gservices "general/services"
 	"log"
@@ -41,9 +42,18 @@ func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, end
 	log.Printf("Success: %v", mDelete)
 }
 
+func mainRESTAPIServiceFuncPost(rESTAPIS gservices.IRESTAPIService, endpoint string, headers map[string]string, body map[string]any) {
+	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPost", endpoint, headers, body)
+	if errorPost != nil {
+		log.Printf("Error: %v", errorPost)
+		return
+	}
+	log.Printf("Success: %v", mPost)
+}
+
 func main() {
-	if len(os.Args) < 5 {
-		log.Println("Need: REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID")
+	if len(os.Args) < 6 {
+		log.Println("Need: REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY")
 		return
 	}
 	nameRESTAPIService := os.Args[1]
@@ -51,8 +61,10 @@ func main() {
 	appWriteUrl := os.Args[3]
 	appWriteProjectID := os.Args[4]
 	appWriteBucketID := os.Args[5]
+	cohereAPIKey := os.Args[6]
 	rESTAPIS := mainInstanceRESTAPIService(nameRESTAPIService)
 	bytesFile, _ := os.ReadFile("./assets/q_portrait.png")
+	encodePng := base64.StdEncoding.EncodeToString(bytesFile)
 	mainRESTAPIServiceFuncPostAndDelete(
 		rESTAPIS,
 		fmt.Sprintf("%s/v1/storage/buckets/%s/files", appWriteUrl, appWriteBucketID),
@@ -80,6 +92,37 @@ func main() {
 			"Authorization":              fmt.Sprintf("Bearer %s", appWriteToken),
 		},
 		map[string]any{},
+	)
+	mainRESTAPIServiceFuncPost(
+		rESTAPIS,
+		"https://api.cohere.com/v2/chat",
+		map[string]string{
+			"accept":        "application/json",
+			"content-type":  "application/json",
+			"Authorization": fmt.Sprintf("bearer %s", cohereAPIKey),
+		},
+		map[string]any{
+			"body_json": map[string]any{
+				"model": "command-a-vision-07-2025",
+				"messages": []map[string]any{
+					{
+						"role": "user",
+						"content": []map[string]any{
+							{
+								"type": "text",
+								"text": "Is this image a portrait of a character from the game Dragon Age: Origins, and does it contain nothing pornographic? If so, send the response 'true'; if not, send the response 'false'.",
+							},
+							{
+								"type": "image_url",
+								"image_url": map[string]any{
+									"url": fmt.Sprintf("data:image/png;base64,%s", encodePng),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	)
 	mainCloseToRESTAPIService(nameRESTAPIService)
 }
