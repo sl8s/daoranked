@@ -6,6 +6,7 @@
     "APP_WRITE_PROJECT_ID": "${localEnv:APP_WRITE_PROJECT_ID}",
     "APP_WRITE_TOKEN": "${localEnv:APP_WRITE_TOKEN}",
     "APP_WRITE_URL": "${localEnv:APP_WRITE_URL}",
+	"COHERE_API_KEY": "${localEnv:COHERE_API_KEY}",
     "DB_POOL": "${localEnv:DB_POOL}",
     "DB_URL": "${localEnv:DB_URL}",
     "PORT": "${localEnv:PORT}",
@@ -13,6 +14,7 @@
     "PROD_APP_WRITE_PROJECT_ID": "${localEnv:PROD_APP_WRITE_PROJECT_ID}",
     "PROD_APP_WRITE_TOKEN": "${localEnv:PROD_APP_WRITE_TOKEN}",
     "PROD_APP_WRITE_URL": "${localEnv:PROD_APP_WRITE_URL}",
+	"PROD_COHERE_API_KEY": "${localEnv:PROD_COHERE_API_KEY}",
     "PROD_DB_POOL": "${localEnv:PROD_DB_POOL}",
     "PROD_DB_URL": "${localEnv:PROD_DB_URL}",
     "PROD_PORT": "${localEnv:PROD_PORT}"
