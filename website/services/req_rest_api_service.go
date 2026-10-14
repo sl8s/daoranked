@@ -12,6 +12,29 @@ type reqRESTAPIService struct {
 
 var instanceReqRESTAPIService = &reqRESTAPIService{client: req.C()}
 
+func (rRESTAPIS *reqRESTAPIService) Get(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string) (map[string]interface{}, error) {
+	request := rRESTAPIS.client.R()
+	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
+	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
+	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
+	response, errorGet := request.Get(url)
+	if errorGet != nil {
+		return nil, errorGet
+	}
+	if !(response.IsSuccessState()) {
+		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
+	}
+	if len(response.Bytes()) <= 0 {
+		return map[string]interface{}{}, nil
+	}
+	var m map[string]interface{}
+	errorUJ := response.UnmarshalJson(&m)
+	if errorUJ != nil {
+		return nil, errorUJ
+	}
+	return m, nil
+}
+
 func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
@@ -63,6 +86,20 @@ func (rRESTAPIS *reqRESTAPIService) setHeadersInRequestIfExistsFromHeaders(reque
 		return
 	}
 	request.SetHeaders(headers)
+}
+
+func (rRESTAPIS *reqRESTAPIService) setPathParamsInRequestIfExistsFromPathParams(request *req.Request, pathParams map[string]string) {
+	if len(pathParams) <= 0 {
+		return
+	}
+	request.SetPathParams(pathParams)
+}
+
+func (rRESTAPIS *reqRESTAPIService) setQueryParamsInRequestIfExistsFromQueryParams(request *req.Request, queryParams map[string]string) {
+	if len(queryParams) <= 0 {
+		return
+	}
+	request.SetQueryParams(queryParams)
 }
 
 func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(request *req.Request, body map[string]any) {

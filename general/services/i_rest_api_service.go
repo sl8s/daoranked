@@ -1,6 +1,7 @@
 package services
 
 type IRESTAPIService interface {
+	Get(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string) (map[string]any, error)
 	Post(source string, url string, headers map[string]string, body map[string]any) (map[string]any, error)
 	Delete(source string, url string, headers map[string]string, body map[string]any) (map[string]any, error)
 }
