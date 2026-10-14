@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"general/utilities"
 	"github.com/a-h/templ"
+	"github.com/sl8s/smv/packages/smvgo/v2"
 	"log"
 	"net/http"
 	"os"
@@ -14,7 +15,7 @@ import (
 	"website/views"
 )
 
-func init() {
+func initToPostgreSQLDatabaseService() {
 	error := services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(
 		os.Getenv(utilities.DBURL),
 		os.Getenv(utilities.DBPool),
@@ -25,9 +26,26 @@ func init() {
 	}
 }
 
-func dispose() {
-	services.CloseToReqRESTAPIService()
-	error := services.CloseToPostgreSQLDatabaseService()
+func initToJWTGeneratorService() {
+	error := services.InitToJWTGeneratorServiceFromSecretKey(
+		os.Getenv(utilities.JWTSecretKey),
+	)
+	if error != nil {
+		log.Println(error)
+		return
+	}
+}
+
+func disposeToPostgreSQLDatabaseService() {
+	error := services.DisposeToPostgreSQLDatabaseService()
+	if error != nil {
+		log.Println(error)
+		return
+	}
+}
+
+func disposeToJWTGeneratorService() {
+	error := services.DisposeToJWTGeneratorService()
 	if error != nil {
 		log.Println(error)
 		return
@@ -55,6 +73,50 @@ func callShutdownIfErrorFromOfficialCode(srv *http.Server) {
 		return
 	}
 	<-idleConnsClosed
+}
+
+func notHasLeastOneEnvsFromNamesEnvs(namesEnvs []string) bool {
+	notHasLeastOneEnvs := false
+	if len(namesEnvs) <= 0 {
+		return notHasLeastOneEnvs
+	}
+	for _, nameEnv := range namesEnvs {
+		_, existsEnv := os.LookupEnv(nameEnv)
+		if existsEnv {
+			continue
+		}
+		log.Println(smvgo.NewLocalError("notHasLeastOneEnvsFromNamesEnvs", smvgo.DeveloperByEnumGuilty(), fmt.Sprintf("not exists env: %s", nameEnv)))
+		if notHasLeastOneEnvs {
+			continue
+		}
+		notHasLeastOneEnvs = true
+	}
+	return notHasLeastOneEnvs
+}
+
+func init() {
+	namesEnvs := []string{
+		utilities.Port,
+		utilities.DBURL,
+		utilities.DBPool,
+		utilities.AppWriteToken,
+		utilities.AppWriteURL,
+		utilities.AppWriteProjectID,
+		utilities.AppWriteBucketID,
+		utilities.CohereAPIKey,
+		utilities.JWTSecretKey,
+	}
+	if notHasLeastOneEnvsFromNamesEnvs(namesEnvs) {
+		return
+	}
+	initToPostgreSQLDatabaseService()
+	initToJWTGeneratorService()
+}
+
+func dispose() {
+	services.DisposeToReqRESTAPIService()
+	disposeToPostgreSQLDatabaseService()
+	disposeToJWTGeneratorService()
 }
 
 func main() {
