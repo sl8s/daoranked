@@ -18,10 +18,10 @@ func mainInstanceRESTAPIService(nameRESTAPIService string) gservices.IRESTAPISer
 	}
 }
 
-func mainCloseToRESTAPIService(nameRESTAPIService string) {
+func mainDisposeToRESTAPIService(nameRESTAPIService string) {
 	switch nameRESTAPIService {
 	case "req":
-		services.CloseToReqRESTAPIService()
+		services.DisposeToReqRESTAPIService()
 	default:
 		panic(fmt.Sprintf("NOT FOUND REST API SERVICE: %s", nameRESTAPIService))
 	}
@@ -142,5 +142,5 @@ func main() {
 		map[string]string{},
 		map[string]string{},
 	)
-	mainCloseToRESTAPIService(nameRESTAPIService)
+	mainDisposeToRESTAPIService(nameRESTAPIService)
 }

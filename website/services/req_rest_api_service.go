@@ -1,6 +1,7 @@
 package services
 
 import (
+	"fmt"
 	"general/services"
 	"github.com/imroc/req/v3"
 	"github.com/sl8s/smv/packages/smvgo/v2"
@@ -38,9 +39,18 @@ func (rRESTAPIS *reqRESTAPIService) Get(source string, url string, headers map[s
 func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
-	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
-	rRESTAPIS.setFormDataForFileInRequestIfExistsFromBody(request, body)
-	rRESTAPIS.setFileBytesForFileInRequestIfExistsFromBody(request, body)
+	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
+	if errorBodyJsonMarshal != nil {
+		return nil, errorBodyJsonMarshal
+	}
+	errorFormDataForFile := rRESTAPIS.setFormDataForFileInRequestIfExistsFromBody(source, request, body)
+	if errorFormDataForFile != nil {
+		return nil, errorFormDataForFile
+	}
+	errorFileBytesForFile := rRESTAPIS.setFileBytesForFileInRequestIfExistsFromBody(source, request, body)
+	if errorFileBytesForFile != nil {
+		return nil, errorFileBytesForFile
+	}
 	response, errorPost := request.Post(url)
 	if errorPost != nil {
 		return nil, errorPost
@@ -62,7 +72,10 @@ func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[
 func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
-	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
+	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
+	if errorBodyJsonMarshal != nil {
+		return nil, errorBodyJsonMarshal
+	}
 	response, errorDelete := request.Delete(url)
 	if errorDelete != nil {
 		return nil, errorDelete
@@ -102,35 +115,93 @@ func (rRESTAPIS *reqRESTAPIService) setQueryParamsInRequestIfExistsFromQueryPara
 	request.SetQueryParams(queryParams)
 }
 
-func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
+func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
 	bodyJson, existsBodyJson := body["body_json"]
 	if !existsBodyJson {
-		return
+		return nil
 	}
-	request.SetBodyJsonMarshal(bodyJson)
+	mapBodyJson, existsMapBodyJson := bodyJson.(map[string]any)
+	if !existsMapBodyJson {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists map[string]any (type data) bodyJson",
+		)
+	}
+	request.SetBodyJsonMarshal(mapBodyJson)
+	return nil
 }
 
-func (rRESTAPIS *reqRESTAPIService) setFormDataForFileInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
+func (rRESTAPIS *reqRESTAPIService) setFormDataForFileInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
 	formDataForFile, existsFormDataForFile := body["form_data_for_file"]
 	if !existsFormDataForFile {
-		return
+		return nil
 	}
-	request.SetFormData(formDataForFile.(map[string]string))
+	mapFormDataForFile, existsMapFormDataForFile := formDataForFile.(map[string]string)
+	if !existsMapFormDataForFile {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists map[string]string (type data) formDataForFile",
+		)
+	}
+	request.SetFormData(mapFormDataForFile)
+	return nil
 }
 
-func (rRESTAPIS *reqRESTAPIService) setFileBytesForFileInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
+func (rRESTAPIS *reqRESTAPIService) setFileBytesForFileInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
 	fileBytesForFile, existsFileBytesForFile := body["file_bytes_for_file"]
 	if !existsFileBytesForFile {
-		return
+		return nil
 	}
-	mFBFF := fileBytesForFile.(map[string]any)
-	request.SetFileBytes("file", mFBFF["filename"].(string), mFBFF["bytes_file"].([]byte))
+	mapFileBytesForFile, existsMapFileBytesForFile := fileBytesForFile.(map[string]any)
+	if !existsMapFileBytesForFile {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists map[string]any (type data) fileBytesForFile",
+		)
+	}
+	filename, existsFilename := mapFileBytesForFile["filename"]
+	if !existsFilename {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			fmt.Sprintf("not exists key filename in the mapFileBytesForFile: %v", mapFileBytesForFile),
+		)
+	}
+	strFilename, existsStrFilename := filename.(string)
+	if !existsStrFilename {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists string (type data) filename",
+		)
+	}
+	bytesFile, existsBytesFile := mapFileBytesForFile["bytes_file"]
+	if !existsBytesFile {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			fmt.Sprintf("not exists key bytes_file in the mapFileBytesForFile: %v", mapFileBytesForFile),
+		)
+	}
+	bBytesFile, existsBytesFile := bytesFile.([]byte)
+	if !existsBytesFile {
+		return smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists []byte (type data) bytesFile",
+		)
+	}
+	request.SetFileBytes("file", strFilename, bBytesFile)
+	return nil
+}
+
+func DisposeToReqRESTAPIService() {
+	instanceReqRESTAPIService.client.CloseIdleConnections()
 }
 
 func InstanceReqRESTAPIService() services.IRESTAPIService {
 	return instanceReqRESTAPIService
-}
-
-func CloseToReqRESTAPIService() {
-	instanceReqRESTAPIService.client.CloseIdleConnections()
 }
