@@ -17,10 +17,10 @@ func mainInitToSQLDatabaseServiceFromUrlAndStrPool(nameSQLDatabaseService string
 	}
 }
 
-func mainCloseToSQLDatabaseService(nameSQLDatabaseService string) error {
+func mainDisposeToSQLDatabaseService(nameSQLDatabaseService string) error {
 	switch nameSQLDatabaseService {
 	case "postgre":
-		return services.CloseToPostgreSQLDatabaseService()
+		return services.DisposeToPostgreSQLDatabaseService()
 	default:
 		panic(fmt.Sprintf("NOT FOUND SQL DATABASE SERVICE: %s", nameSQLDatabaseService))
 	}
@@ -95,7 +95,7 @@ func main() {
 		"SELECT * FROM person",
 		[]any{},
 	)
-	thirdError := mainCloseToSQLDatabaseService(nameSQLDatabaseService)
+	thirdError := mainDisposeToSQLDatabaseService(nameSQLDatabaseService)
 	if thirdError != nil {
 		log.Printf("Error: %v", thirdError)
 		return

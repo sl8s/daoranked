@@ -170,7 +170,7 @@ func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(url string, strPool string
 		return smvgo.NewLocalError(
 			"InitToPostgreSQLDatabaseServiceFromUrlAndPool",
 			smvgo.DeveloperByEnumGuilty(),
-			"instancePostgreSQLDatabaseService != nul. Please not call func InitToPostgreSQLDatabaseService",
+			"instancePostgreSQLDatabaseService != nul. Please not call func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool",
 		)
 	}
 	pool, errorAtoi := strconv.Atoi(strPool)
@@ -191,12 +191,12 @@ func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(url string, strPool string
 	return nil
 }
 
-func CloseToPostgreSQLDatabaseService() error {
+func DisposeToPostgreSQLDatabaseService() error {
 	if instancePostgreSQLDatabaseService == nil {
 		return smvgo.NewLocalError(
-			"CloseToPostgreSQLDatabaseService",
+			"DisposeToPostgreSQLDatabaseService",
 			smvgo.DeveloperByEnumGuilty(),
-			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseService before call func CloseToPostgreSQLDatabaseService",
+			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool before call func DisposeToPostgreSQLDatabaseService",
 		)
 	}
 	return instancePostgreSQLDatabaseService.db.Close()
@@ -207,7 +207,7 @@ func InstancePostgreSQLDatabaseService() (services.ISQLDatabaseService, error) {
 		return nil, smvgo.NewLocalError(
 			"InstancePostgreSQLDatabaseService",
 			smvgo.DeveloperByEnumGuilty(),
-			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseService before call func InstancePostgreSQLDatabaseService",
+			"instancePostgreSQLDatabaseService == nil. Please call func InitToPostgreSQLDatabaseServiceFromUrlAndStrPool before call func InstancePostgreSQLDatabaseService",
 		)
 	}
 	return instancePostgreSQLDatabaseService, nil
