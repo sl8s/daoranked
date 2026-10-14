@@ -27,14 +27,14 @@ func mainCloseToRESTAPIService(nameRESTAPIService string) {
 	}
 }
 
-func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, endpoint string, headers map[string]string, body map[string]any, secondEndpoint string, secondHeaders map[string]string, secondBody map[string]any) {
-	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPostAndDelete", endpoint, headers, body)
+func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, body map[string]any, secondUrl string, secondHeaders map[string]string, secondBody map[string]any) {
+	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPostAndDelete", url, headers, body)
 	if errorPost != nil {
 		log.Printf("Error: %v", errorPost)
 		return
 	}
 	log.Printf("Success: %v", mPost)
-	mDelete, errorDelete := rESTAPIS.Delete("mainRESTAPIServiceFuncPostAndDelete", secondEndpoint, secondHeaders, secondBody)
+	mDelete, errorDelete := rESTAPIS.Delete("mainRESTAPIServiceFuncPostAndDelete", secondUrl, secondHeaders, secondBody)
 	if errorDelete != nil {
 		log.Printf("Error: %v", errorDelete)
 		return
@@ -42,13 +42,22 @@ func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, end
 	log.Printf("Success: %v", mDelete)
 }
 
-func mainRESTAPIServiceFuncPost(rESTAPIS gservices.IRESTAPIService, endpoint string, headers map[string]string, body map[string]any) {
-	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPost", endpoint, headers, body)
+func mainRESTAPIServiceFuncPost(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, body map[string]any) {
+	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPost", url, headers, body)
 	if errorPost != nil {
 		log.Printf("Error: %v", errorPost)
 		return
 	}
 	log.Printf("Success: %v", mPost)
+}
+
+func mainRESTAPIServiceFuncGet(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string) {
+	mGet, errorGet := rESTAPIS.Get("mainRESTAPIServiceFuncGet", url, headers, pathParams, queryParams)
+	if errorGet != nil {
+		log.Printf("Error: %v", errorGet)
+		return
+	}
+	log.Printf("Success: %v", mGet)
 }
 
 func main() {
@@ -110,7 +119,7 @@ func main() {
 						"content": []map[string]any{
 							{
 								"type": "text",
-								"text": "Is this image a portrait of a character from the game Dragon Age: Origins, and does it contain nothing pornographic? If so, send the response 'true'; if not, send the response 'false'.",
+								"text": "Is this image a portrait of a character from the game Dragon Age: Origins, and does it contain nothing pornographic? Provide an exact answer without capitalization or periods: 'true' or 'false'",
 							},
 							{
 								"type": "image_url",
@@ -123,6 +132,15 @@ func main() {
 				},
 			},
 		},
+	)
+	mainRESTAPIServiceFuncGet(
+		rESTAPIS,
+		"https://jsonip.com",
+		map[string]string{
+			"Content-Type": "application/json",
+		},
+		map[string]string{},
+		map[string]string{},
 	)
 	mainCloseToRESTAPIService(nameRESTAPIService)
 }
