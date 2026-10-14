@@ -5,6 +5,7 @@ go 1.27.1
 require (
 	github.com/a-h/templ v0.3.1020
 	github.com/clbanning/mxj/v2 v2.7.0
+	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/imroc/req/v3 v3.61.0
 	github.com/jackc/pgx/v5 v5.11.0
 	github.com/jmoiron/sqlx v1.4.0
