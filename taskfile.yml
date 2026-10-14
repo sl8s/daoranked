@@ -74,3 +74,9 @@ tasks:
       vars: [REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
     cmds:
       - go run ./main/rest_api_service_main.go {{.REST_API_SERVICE}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
+  website:go:generator_service_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [GENERATOR_SERVICE, JWT_SECRET_KEY]
+    cmds:
+      - go run ./main/generator_service_main.go {{.GENERATOR_SERVICE}} {{.JWT_SECRET_KEY}}
