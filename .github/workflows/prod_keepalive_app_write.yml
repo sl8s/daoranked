@@ -16,12 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: appwrite/setup-for-appwrite@v2
-          with:
-            method: key
-            key: ${{ env.prod_app_write_token }}
-            project: ${{ env.prod_app_write_project_id }}
-            endpoint: ${{ env.prod_app_write_url }}
-            self_signed: true
+        with:
+          method: key
+          key: ${{ env.prod_app_write_token }}
+          project: ${{ env.prod_app_write_project_id }}
+          endpoint: ${{ env.prod_app_write_url }}
+          self_signed: true
       - run: |
           appwrite databases createStringAttribute \
             --databaseId "$prod_app_write_database_id" \
