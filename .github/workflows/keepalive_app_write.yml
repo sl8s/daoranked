@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: appwrite/setup-for-appwrite@v2
+      - uses: appwrite/setup-for-appwrite@main
         with:
           method: key
           key: ${{ env.prod_app_write_token }}
