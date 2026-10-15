@@ -23,16 +23,16 @@ jobs:
           key: ${{ env.prod_app_write_token }}
           self_signed: true
       - run: |
-          appwrite databases createStringAttribute \
-            "$prod_app_write_database_id" \
-            "$prod_app_write_table_id" \
-            "keepalive_ping" \
-            10 \
-            false
+          appwrite databases create-string-attribute \
+            --databaseId "$prod_app_write_database_id" \
+            --collectionId "$prod_app_write_table_id" \
+            --key "keepalive_ping" \
+            --size 10 \
+            --required false
           
           sleep 10
           
-          appwrite databases deleteAttribute \
-            "$prod_app_write_database_id" \
-            "$prod_app_write_table_id" \
-            "keepalive_ping"
+          appwrite databases delete-attribute \
+            --databaseId "$prod_app_write_database_id" \
+            --collectionId "$prod_app_write_table_id" \
+            --key "keepalive_ping"
