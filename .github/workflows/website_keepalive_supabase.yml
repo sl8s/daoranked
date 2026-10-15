@@ -1,0 +1,27 @@
+name: website_keepalive_supabase
+run-name: ${{ github.actor }}
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+env:
+  go_version: 1.27.1
+  task_version: 3.45.4
+  sql_database_service: ${{ vars.SQL_DATABASE_SERVICE }}
+  db_url: ${{ secrets.DB_URL }}
+  db_pool: ${{ secrets.DB_POOL }}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.go_version }}
+      - uses: go-task/setup-task@v2
+        with:
+          version: ${{ env.task_version }}
+      - run: task general:go:download
+      - run: task website:go:download
+      - run: task website:go:keepalive_supabase_main SQL_DATABASE_SERVICE=${{ env.sql_database_service }} DB_URL=${{ env.db_url }} DB_POOL=${{ env.db_pool }}
+      

@@ -1,0 +1,38 @@
+name: keepalive_app_write
+run-name: ${{ github.actor }}
+on:
+  schedule:
+    - cron: "0 0 */3 * *"
+  workflow_dispatch:
+env:
+  app_write_token: ${{ secrets.APP_WRITE_TOKEN }}
+  app_write_url: ${{ secrets.APP_WRITE_URL }}
+  app_write_project_id: ${{ secrets.APP_WRITE_PROJECT_ID }}
+  app_write_database_id: ${{ secrets.APP_WRITE_DATABASE_ID }}
+  app_write_table_id: ${{ secrets.APP_WRITE_TABLE_ID }}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: appwrite/setup-for-appwrite@v2
+          with:
+            method: key
+            key: ${{ env.app_write_token }}
+            project: ${{ env.app_write_project_id }}
+            endpoint: ${{ env.app_write_url }}
+            self_signed: true
+      - run: |
+          appwrite databases createStringAttribute \
+            --databaseId "$app_write_database_id" \
+            --collectionId "$app_write_table_id" \
+            --key "keepalive_ping" \
+            --size 10 \
+            --required false
+          
+          sleep 10
+          
+          appwrite databases deleteAttribute \
+            --databaseId "$app_write_database_id" \
+            --collectionId "$app_write_table_id" \
+            --key "keepalive_ping"

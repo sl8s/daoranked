@@ -1,0 +1,38 @@
+name: prod_keepalive_app_write
+run-name: ${{ github.actor }}
+on:
+  schedule:
+    - cron: "0 0 */3 * *"
+  workflow_dispatch:
+env:
+  prod_app_write_token: ${{ secrets.PROD_APP_WRITE_TOKEN }}
+  prod_app_write_url: ${{ secrets.PROD_APP_WRITE_URL }}
+  prod_app_write_project_id: ${{ secrets.PROD_APP_WRITE_PROJECT_ID }}
+  prod_app_write_database_id: ${{ secrets.PROD_APP_WRITE_DATABASE_ID }}
+  prod_app_write_table_id: ${{ secrets.PROD_APP_WRITE_TABLE_ID }}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: appwrite/setup-for-appwrite@v2
+          with:
+            method: key
+            key: ${{ env.prod_app_write_token }}
+            project: ${{ env.prod_app_write_project_id }}
+            endpoint: ${{ env.prod_app_write_url }}
+            self_signed: true
+      - run: |
+          appwrite databases createStringAttribute \
+            --databaseId "$prod_app_write_database_id" \
+            --collectionId "$prod_app_write_table_id" \
+            --key "keepalive_ping" \
+            --size 10 \
+            --required false
+          
+          sleep 10
+          
+          appwrite databases deleteAttribute \
+            --databaseId "$prod_app_write_database_id" \
+            --collectionId "$prod_app_write_table_id" \
+            --key "keepalive_ping"
