@@ -1,3 +1,3 @@
 ## Maximum level of encapsulation
 
-- 6
+- 5
