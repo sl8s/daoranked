@@ -5,6 +5,7 @@ import (
 	gservices "general/services"
 	"log"
 	"os"
+	"time"
 	"website/services"
 )
 
@@ -41,6 +42,7 @@ func mainSQLDatabaseServiceFuncExecAndRow(iSQLDS gservices.ISQLDatabaseService, 
 		log.Printf("Error: %v", errorExec)
 		return
 	}
+	log.Printf("Success: nil")
 	m, errorRow := iSQLDS.Row("mainSQLDatabaseServiceFuncExecAndRow", secondQuery, secondArgs)
 	if errorRow != nil {
 		log.Printf("Error: %v", errorRow)
@@ -55,12 +57,22 @@ func mainSQLDatabaseServiceFuncExecsAndRows(iSQLDS gservices.ISQLDatabaseService
 		log.Printf("Error: %v", errorExecs)
 		return
 	}
+	log.Printf("Success: nil")
 	ms, errorRows := iSQLDS.Rows("mainSQLDatabaseServiceFuncExecsAndRows", secondQuery, args)
 	if errorRows != nil {
 		log.Printf("Error: %v", errorRows)
 		return
 	}
 	log.Printf("Success: %v", ms)
+}
+
+func mainSQLDatabaseServiceFuncExec(iSQLDS gservices.ISQLDatabaseService, query string, args []any) {
+	errorExec := iSQLDS.Exec("mainSQLDatabaseServiceFuncExec", query, args)
+	if errorExec != nil {
+		log.Printf("Error: %v", errorExec)
+		return
+	}
+	log.Printf("Success: nil")
 }
 
 func main() {
@@ -83,16 +95,24 @@ func main() {
 	}
 	mainSQLDatabaseServiceFuncExecAndRow(
 		mISQLDS,
-		"INSERT INTO person (id, name) VALUES ($1, $2)",
-		[]any{"id52", "name52"},
-		"SELECT * FROM person WHERE id=$1",
-		[]any{"id52"},
+		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
+		[]any{"test_id_52", time.Now().UTC(), "test_name_52"},
+		"SELECT * FROM tests WHERE id=$1",
+		[]any{"test_id_52"},
 	)
 	mainSQLDatabaseServiceFuncExecsAndRows(
 		mISQLDS,
-		"INSERT INTO person (id, name) VALUES ($1, $2)",
-		[][]any{[]any{"id32", "name32"}, []any{"id12", "name12"}},
-		"SELECT * FROM person",
+		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
+		[][]any{
+			[]any{"test_id_32", time.Now().UTC(), "test_name_32"},
+			[]any{"test_id_12", time.Now().UTC(), "test_name_12"},
+		},
+		"SELECT * FROM tests",
+		[]any{},
+	)
+	mainSQLDatabaseServiceFuncExec(
+		mISQLDS,
+		"DELETE FROM tests",
 		[]any{},
 	)
 	thirdError := mainDisposeToSQLDatabaseService(nameSQLDatabaseService)
