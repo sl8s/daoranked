@@ -24,15 +24,15 @@ jobs:
           self_signed: true
       - run: |
           appwrite databases createStringAttribute \
-            --databaseId "$app_write_database_id" \
-            --collectionId "$app_write_table_id" \
-            --key "keepalive_ping" \
-            --size 10 \
-            --required false
+            "$app_write_database_id" \
+            "$app_write_table_id" \
+            "keepalive_ping" \
+            10 \
+            false
           
           sleep 10
           
           appwrite databases deleteAttribute \
-            --databaseId "$app_write_database_id" \
-            --collectionId "$app_write_table_id" \
-            --key "keepalive_ping"
+            "$app_write_database_id" \
+            "$app_write_table_id" \
+            "keepalive_ping"
