@@ -18,7 +18,7 @@ jobs:
       - uses: appwrite/setup-for-appwrite@main
         with:
           method: key
-          endpoint: ${{ env.prod_app_write_url }}
+          endpoint: ${{ env.prod_app_write_url }}/v1
           project: ${{ env.prod_app_write_project_id }}
           key: ${{ env.prod_app_write_token }}
           self_signed: true
