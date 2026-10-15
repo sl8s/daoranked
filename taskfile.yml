@@ -80,3 +80,9 @@ tasks:
       vars: [GENERATOR_SERVICE, JWT_SECRET_KEY]
     cmds:
       - go run ./main/generator_service_main.go {{.GENERATOR_SERVICE}} {{.JWT_SECRET_KEY}}
+  website:go:keepalive_supabase_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [SQL_DATABASE_SERVICE, DB_URL, DB_POOL]
+    cmds:
+      - go run ./main/keepalive_supabase_main.go {{.SQL_DATABASE_SERVICE}} {{.DB_URL}} {{.DB_POOL}}
