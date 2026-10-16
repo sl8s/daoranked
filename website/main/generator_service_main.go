@@ -13,6 +13,10 @@ func mainInitToGeneratorServiceFromJWTSecretKey(nameGeneratorService string, jWT
 	switch nameGeneratorService {
 	case "jwt":
 		return services.InitToJWTGeneratorServiceFromSecretKey(jWTSecretKey)
+	case "uuid":
+		return nil
+	case "random":
+		return nil
 	default:
 		panic(fmt.Sprintf("NOT FOUND GENERATOR SERVICE: %s", nameGeneratorService))
 	}
@@ -22,6 +26,10 @@ func mainDisposeToGeneratorService(nameGeneratorService string) error {
 	switch nameGeneratorService {
 	case "jwt":
 		return services.DisposeToJWTGeneratorService()
+	case "uuid":
+		return nil
+	case "random":
+		return nil
 	default:
 		panic(fmt.Sprintf("NOT FOUND GENERATOR SERVICE: %s", nameGeneratorService))
 	}
@@ -31,6 +39,10 @@ func mainInstanceGeneratorService(nameGeneratorService string) (gservices.IGener
 	switch nameGeneratorService {
 	case "jwt":
 		return services.InstanceJWTGeneratorService()
+	case "uuid":
+		return services.InstanceUUIDGeneratorService(), nil
+	case "random":
+		return services.InstanceRandomGeneratorService(), nil
 	default:
 		panic(fmt.Sprintf("NOT FOUND GENERATOR SERVICE: %s", nameGeneratorService))
 	}
@@ -71,10 +83,18 @@ func main() {
 	mainGeneratorServiceFuncGenerateAndCheck(
 		mIGS,
 		map[string]any{
-			"user_id": "eff9f1e2-010b-47e7-9338-ea6e5f05f3af",
-			"ip":      "35.32.45.12",
-			"iat":     time.Now().Unix(),
-			"exp":     time.Now().Add(time.Hour * 2).Unix(),
+			"jwt": map[string]any{
+				"user_id": "eff9f1e2-010b-47e7-9338-ea6e5f05f3af",
+				"ip":      "35.32.45.12",
+				"iat":     time.Now().Unix(),
+				"exp":     time.Now().Add(time.Hour * 2).Unix(),
+			},
+			"uuid": map[string]any{
+				"version": "4",
+			},
+			"random": map[string]any{
+				"pattern": "^[a-zA-Z0-9]{10}$",
+			},
 		},
 	)
 	thirdError := mainDisposeToGeneratorService(nameGeneratorService)
