@@ -14,21 +14,55 @@ type jWTGeneratorService struct {
 var instanceJWTGeneratorService *jWTGeneratorService
 
 func (jWTGS *jWTGeneratorService) Generate(source string, data map[string]any) (map[string]any, error) {
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims(data))
+	qJWT, existsJWT := data["jwt"]
+	if !existsJWT {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			fmt.Sprintf("not exists key jwt in the data: %v", data),
+		)
+	}
+	mapJWT, existsMapJWT := qJWT.(map[string]any)
+	if !existsMapJWT {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists map[string]any (type data) qJWT",
+		)
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims(mapJWT))
 	tokenString, errorSignedString := token.SignedString([]byte(jWTGS.secretKey))
 	if errorSignedString != nil {
 		return nil, errorSignedString
 	}
-	return map[string]any{"token": tokenString}, nil
+	return map[string]any{
+		"jwt": map[string]any{"token": tokenString},
+	}, nil
 }
 
 func (jWTGS *jWTGeneratorService) Check(source string, data map[string]any) (map[string]any, error) {
-	token, existsToken := data["token"]
+	qJWT, existsJWT := data["jwt"]
+	if !existsJWT {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			fmt.Sprintf("not exists key jwt in the data: %v", data),
+		)
+	}
+	mapJWT, existsMapJWT := qJWT.(map[string]any)
+	if !existsMapJWT {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"not exists map[string]any (type data) qJWT",
+		)
+	}
+	token, existsToken := mapJWT["token"]
 	if !existsToken {
 		return nil, smvgo.NewLocalError(
 			source,
 			smvgo.DeveloperByEnumGuilty(),
-			fmt.Sprintf("not exists key token in the data: %v", data),
+			fmt.Sprintf("not exists key token in the mapJWT: %v", mapJWT),
 		)
 	}
 	strToken, existsStrToken := token.(string)
@@ -60,7 +94,7 @@ func (jWTGS *jWTGeneratorService) Check(source string, data map[string]any) (map
 			"not exists jwt.MapClaims (type data) mapClaims",
 		)
 	}
-	return map[string]any(mapClaims), nil
+	return map[string]any{"jwt": map[string]any(mapClaims)}, nil
 }
 
 func InitToJWTGeneratorServiceFromSecretKey(secretKey string) error {
