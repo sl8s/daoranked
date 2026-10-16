@@ -1,3 +1,4 @@
 ## Maximum level of encapsulation
 
-- 6
+- [./general](./general) - 3
+- [./website](./website) - 6
