@@ -36,9 +36,11 @@ func (rRESTAPIS *reqRESTAPIService) Get(source string, url string, headers map[s
 	return m, nil
 }
 
-func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
+func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
+	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
+	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
 	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
 	if errorBodyJsonMarshal != nil {
 		return nil, errorBodyJsonMarshal
@@ -69,9 +71,11 @@ func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[
 	return m, nil
 }
 
-func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers map[string]string, body map[string]any) (map[string]interface{}, error) {
+func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string, body map[string]any) (map[string]interface{}, error) {
 	request := rRESTAPIS.client.R()
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
+	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
+	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
 	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
 	if errorBodyJsonMarshal != nil {
 		return nil, errorBodyJsonMarshal

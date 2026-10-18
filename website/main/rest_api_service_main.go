@@ -27,14 +27,14 @@ func mainDisposeToRESTAPIService(nameRESTAPIService string) {
 	}
 }
 
-func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, body map[string]any, secondUrl string, secondHeaders map[string]string, secondBody map[string]any) {
-	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPostAndDelete", url, headers, body)
+func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string, body map[string]any, secondUrl string, secondHeaders map[string]string, secondPathParams map[string]string, secondQueryParams map[string]string, secondBody map[string]any) {
+	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPostAndDelete", url, headers, pathParams, queryParams, body)
 	if errorPost != nil {
 		log.Printf("Error: %v", errorPost)
 		return
 	}
 	log.Printf("Success: %v", mPost)
-	mDelete, errorDelete := rESTAPIS.Delete("mainRESTAPIServiceFuncPostAndDelete", secondUrl, secondHeaders, secondBody)
+	mDelete, errorDelete := rESTAPIS.Delete("mainRESTAPIServiceFuncPostAndDelete", secondUrl, secondHeaders, secondPathParams, secondQueryParams, secondBody)
 	if errorDelete != nil {
 		log.Printf("Error: %v", errorDelete)
 		return
@@ -42,8 +42,8 @@ func mainRESTAPIServiceFuncPostAndDelete(rESTAPIS gservices.IRESTAPIService, url
 	log.Printf("Success: %v", mDelete)
 }
 
-func mainRESTAPIServiceFuncPost(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, body map[string]any) {
-	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPost", url, headers, body)
+func mainRESTAPIServiceFuncPost(rESTAPIS gservices.IRESTAPIService, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string, body map[string]any) {
+	mPost, errorPost := rESTAPIS.Post("mainRESTAPIServiceFuncPost", url, headers, pathParams, queryParams, body)
 	if errorPost != nil {
 		log.Printf("Error: %v", errorPost)
 		return
@@ -76,13 +76,18 @@ func main() {
 	encodePng := base64.StdEncoding.EncodeToString(bytesFile)
 	mainRESTAPIServiceFuncPostAndDelete(
 		rESTAPIS,
-		fmt.Sprintf("%s/v1/storage/buckets/%s/files", appWriteUrl, appWriteBucketID),
+		"https://{appWriteUrl}/v1/storage/buckets/{appWriteBucketID}/files",
 		map[string]string{
 			"Accept":                     "application/json",
 			"X-Appwrite-Project":         appWriteProjectID,
 			"X-Appwrite-Response-Format": "2.3.0",
 			"Authorization":              fmt.Sprintf("Bearer %s", appWriteToken),
 		},
+		map[string]string{
+			"appWriteUrl":      appWriteUrl,
+			"appWriteBucketID": appWriteBucketID,
+		},
+		map[string]string{},
 		map[string]any{
 			"form_data_for_file": map[string]string{
 				"fileId": "q",
@@ -92,7 +97,7 @@ func main() {
 				"bytes_file": bytesFile,
 			},
 		},
-		fmt.Sprintf("%s/v1/storage/buckets/%s/files/%s", appWriteUrl, appWriteBucketID, "q"),
+		"https://{appWriteUrl}/v1/storage/buckets/{appWriteBucketID}/files/{filename}",
 		map[string]string{
 			"Content-Type":               "application/json",
 			"Accept":                     "application/json",
@@ -100,6 +105,12 @@ func main() {
 			"X-Appwrite-Response-Format": "2.3.0",
 			"Authorization":              fmt.Sprintf("Bearer %s", appWriteToken),
 		},
+		map[string]string{
+			"appWriteUrl":      appWriteUrl,
+			"appWriteBucketID": appWriteBucketID,
+			"filename":         "q",
+		},
+		map[string]string{},
 		map[string]any{},
 	)
 	mainRESTAPIServiceFuncPost(
@@ -110,6 +121,8 @@ func main() {
 			"content-type":  "application/json",
 			"Authorization": fmt.Sprintf("bearer %s", cohereAPIKey),
 		},
+		map[string]string{},
+		map[string]string{},
 		map[string]any{
 			"body_json": map[string]any{
 				"model": "command-a-vision-07-2025",
