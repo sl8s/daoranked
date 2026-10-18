@@ -11,6 +11,9 @@
     "DB_POOL": "${localEnv:DB_POOL}",
     "DB_URL": "${localEnv:DB_URL}",
     "PORT": "${localEnv:PORT}",
+	"GOOGLE_OAUTH_CLIENT_ID": "${localEnv:GOOGLE_OAUTH_CLIENT_ID}",
+	"GOOGLE_OAUTH_CLIENT_SECRET": "${localEnv:GOOGLE_OAUTH_CLIENT_SECRET}",
+	"GOOGLE_OAUTH_URL_CALLBACK": "${localEnv:GOOGLE_OAUTH_URL_CALLBACK}",
     "PROD_APP_WRITE_BUCKET_ID": "${localEnv:PROD_APP_WRITE_BUCKET_ID}",
     "PROD_APP_WRITE_PROJECT_ID": "${localEnv:PROD_APP_WRITE_PROJECT_ID}",
     "PROD_APP_WRITE_TOKEN": "${localEnv:PROD_APP_WRITE_TOKEN}",
@@ -19,7 +22,10 @@
 	"PROD_JWT_SECRET_KEY": "${localEnv:PROD_JWT_SECRET_KEY}",
     "PROD_DB_POOL": "${localEnv:PROD_DB_POOL}",
     "PROD_DB_URL": "${localEnv:PROD_DB_URL}",
-    "PROD_PORT": "${localEnv:PROD_PORT}"
+    "PROD_PORT": "${localEnv:PROD_PORT}",
+	"PROD_GOOGLE_OAUTH_CLIENT_ID": "${localEnv:PROD_GOOGLE_OAUTH_CLIENT_ID}",
+	"PROD_GOOGLE_OAUTH_CLIENT_SECRET": "${localEnv:PROD_GOOGLE_OAUTH_CLIENT_SECRET}",
+	"PROD_GOOGLE_OAUTH_URL_CALLBACK": "${localEnv:PROD_GOOGLE_OAUTH_URL_CALLBACK}",
   },
   "postStartCommand": "chmod +x .devcontainer/export_codespaces_secrets.sh && .devcontainer/export_codespaces_secrets.sh"
 }
