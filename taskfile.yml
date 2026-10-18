@@ -86,3 +86,9 @@ tasks:
       vars: [SQL_DATABASE_SERVICE, DB_URL, DB_POOL]
     cmds:
       - go run ./main/keepalive_supabase_main.go {{.SQL_DATABASE_SERVICE}} {{.DB_URL}} {{.DB_POOL}}
+  website:go:google_oauth_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [REST_API_SERVICE, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK]
+    cmds:
+      - go run ./main/google_oauth_main.go {{.REST_API_SERVICE}} {{.GOOGLE_OAUTH_CLIENT_ID}} {{.GOOGLE_OAUTH_CLIENT_SECRET}} {{.GOOGLE_OAUTH_URL_CALLBACK}}
