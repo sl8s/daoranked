@@ -19,7 +19,7 @@ jobs:
         with:
           username: ${{ env.prod_docker_username }}
           password: ${{ env.prod_docker_token }}
-      - run: docker build -t ${{ env.prod_docker_username }}/daoranked_website:${{ env.prod_website_version }} -f Dockerfile.website .
+      - run: docker build --platform linux/amd64 -t ${{ env.prod_docker_username }}/daoranked_website:${{ env.prod_website_version }} -f Dockerfile.website .
       - run: docker image push ${{ env.prod_docker_username }}/daoranked_website:${{ env.prod_website_version }}
       - run: |
           curl -X POST "$prod_render_deploy_hook_url&imgURL=docker.io%2F$prod_docker_username%2Fdaoranked_website%3A$prod_website_version"
