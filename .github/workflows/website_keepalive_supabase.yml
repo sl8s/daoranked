@@ -7,7 +7,6 @@ on:
 env:
   go_version: 1.27.1
   task_version: 3.45.4
-  sql_database_service: ${{ vars.SQL_DATABASE_SERVICE }}
   db_url: ${{ secrets.DB_URL }}
   db_pool: ${{ secrets.DB_POOL }}
 jobs:
@@ -23,5 +22,5 @@ jobs:
           version: ${{ env.task_version }}
       - run: task general:go:download
       - run: task website:go:download
-      - run: task website:go:keepalive_supabase_main SQL_DATABASE_SERVICE=${{ env.sql_database_service }} DB_URL=${{ env.db_url }} DB_POOL=${{ env.db_pool }}
+      - run: task website:go:keepalive_supabase_main DB_URL=${{ env.db_url }} DB_POOL=${{ env.db_pool }}
       
