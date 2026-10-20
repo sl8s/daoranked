@@ -1,6 +1,6 @@
 package services
 
-type IFileService interface {
+type IOSFileService interface {
 	GetBytes(source string, filename string) ([]byte, error)
 	ReadString(source string, filename string) (string, error)
 	ReadJSON(source string, filename string) (map[string]any, error)

@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	gservices "general/services"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 	"html/template"
 	"log"
@@ -12,31 +11,12 @@ import (
 	"website/services"
 )
 
-var nameRESTAPIService string
 var googleOAuthClientId string
 var googleOAuthClientSecret string
 var googleOAuthURLCallback string
 
 type PageData struct {
 	Link string
-}
-
-func mainInstanceRESTAPIService(nameRESTAPIService string) gservices.IRESTAPIService {
-	switch nameRESTAPIService {
-	case "req":
-		return services.InstanceReqRESTAPIService()
-	default:
-		panic(fmt.Sprintf("NOT FOUND REST API SERVICE: %s", nameRESTAPIService))
-	}
-}
-
-func mainDisposeToRESTAPIService(nameRESTAPIService string) {
-	switch nameRESTAPIService {
-	case "req":
-		services.DisposeToReqRESTAPIService()
-	default:
-		panic(fmt.Sprintf("NOT FOUND REST API SERVICE: %s", nameRESTAPIService))
-	}
 }
 
 func page(w http.ResponseWriter, r *http.Request) {
@@ -64,53 +44,52 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 	code := r.URL.Query().Get("code")
 	if code == "" {
 		log.Printf("Missing authorization code: %s", code)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	rESTAPIService := mainInstanceRESTAPIService(nameRESTAPIService)
-	mGoogleOAuth, errorGoogleOAuth := rESTAPIService.Post(
+	instance := services.InstanceReqRESTAPIService()
+	mGoogleOAuth, errorGoogleOAuth := instance.Post(
 		"callbackGoogleOAuth",
 		"https://oauth2.googleapis.com/token",
 		map[string]string{},
 		map[string]string{},
 		map[string]string{},
 		map[string]any{
-			"body_json": map[string]any{
-				"code":          code,
-				"client_id":     googleOAuthClientId,
-				"client_secret": googleOAuthClientSecret,
-				"redirect_uri":  googleOAuthURLCallback,
-				"grant_type":    "authorization_code",
-			},
+			"code":          code,
+			"client_id":     googleOAuthClientId,
+			"client_secret": googleOAuthClientSecret,
+			"redirect_uri":  googleOAuthURLCallback,
+			"grant_type":    "authorization_code",
 		},
 	)
 	if errorGoogleOAuth != nil {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", errorGoogleOAuth)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	log.Printf("Success: %v", mGoogleOAuth)
-	mRefreshToken, errorRefreshToken := rESTAPIService.Post(
+	mRefreshToken, errorRefreshToken := instance.Post(
 		"callbackGoogleOAuth",
 		"https://oauth2.googleapis.com/token",
 		map[string]string{},
 		map[string]string{},
 		map[string]string{},
 		map[string]any{
-			"body_json": map[string]any{
-				"client_id":     googleOAuthClientId,
-				"client_secret": googleOAuthClientSecret,
-				"refresh_token": mGoogleOAuth["refresh_token"],
-				"grant_type":    "refresh_token",
-			},
+			"client_id":     googleOAuthClientId,
+			"client_secret": googleOAuthClientSecret,
+			"refresh_token": mGoogleOAuth["refresh_token"],
+			"grant_type":    "refresh_token",
 		},
 	)
 	if errorRefreshToken != nil {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", errorRefreshToken)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	log.Printf("Success: %v", mRefreshToken)
-	mGoogleOAuthV1UserInfo, errorGoogleOAuthV1UserInfo := rESTAPIService.Get(
+	mGoogleOAuthV1UserInfo, errorGoogleOAuthV1UserInfo := instance.Get(
 		"callbackGoogleOAuth",
 		"https://www.googleapis.com/oauth2/v1/userinfo",
 		map[string]string{
@@ -120,12 +99,13 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]string{},
 	)
 	if errorGoogleOAuthV1UserInfo != nil {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", errorGoogleOAuthV1UserInfo)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	log.Printf("Success: %v", mGoogleOAuthV1UserInfo)
-	mRevokeToken, errorRevokeToken := rESTAPIService.Post(
+	mRevokeToken, errorRevokeToken := instance.Post(
 		"callbackGoogleOAuth",
 		"https://oauth2.googleapis.com/revoke",
 		map[string]string{
@@ -138,13 +118,14 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]any{},
 	)
 	if errorRevokeToken != nil {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", errorRevokeToken)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	log.Printf("Success: %v", mRevokeToken)
 	time.Sleep(5 * time.Second)
-	secondMGoogleOAuthV1UserInfo, secondErrorGoogleOAuthV1UserInfo := rESTAPIService.Get(
+	secondMGoogleOAuthV1UserInfo, secondErrorGoogleOAuthV1UserInfo := instance.Get(
 		"callbackGoogleOAuth",
 		"https://www.googleapis.com/oauth2/v1/userinfo",
 		map[string]string{
@@ -154,35 +135,37 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]string{},
 	)
 	if secondErrorGoogleOAuthV1UserInfo == nil {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", secondMGoogleOAuthV1UserInfo)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	ne, existsNE := secondErrorGoogleOAuthV1UserInfo.(smvgo.NetworkError)
 	if !existsNE {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", secondErrorGoogleOAuthV1UserInfo)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	if ne.StatusCode() != 401 {
-		mainDisposeToRESTAPIService(nameRESTAPIService)
+		services.DisposeToReqRESTAPIService()
 		log.Printf("Error: %v", ne)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	mainDisposeToRESTAPIService(nameRESTAPIService)
+	services.DisposeToReqRESTAPIService()
 	log.Printf("Success: %v", ne)
-	http.Redirect(w, r, "/", 200)
+	http.Redirect(w, r, "/", http.StatusFound)
 }
 
 func main() {
-	if len(os.Args) < 4 {
-		log.Println("Need: REST_API_SERVICE, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK")
+	if len(os.Args) < 3 {
+		log.Println("Need: GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK")
 		return
 	}
-	nameRESTAPIService = os.Args[1]
-	googleOAuthClientId = os.Args[2]
-	googleOAuthClientSecret = os.Args[3]
-	googleOAuthURLCallback = os.Args[4]
+	googleOAuthClientId = os.Args[1]
+	googleOAuthClientSecret = os.Args[2]
+	googleOAuthURLCallback = os.Args[3]
 	http.HandleFunc("/", page)
 	http.HandleFunc("/callback_google_oauth", callbackGoogleOAuth)
 	http.ListenAndServe(":8080", nil)

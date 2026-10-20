@@ -193,7 +193,7 @@ func DisposeToPostgreSQLDatabaseService() error {
 	return instancePostgreSQLDatabaseService.db.Close()
 }
 
-func InstancePostgreSQLDatabaseService() (services.ISQLDatabaseService, error) {
+func InstancePostgreSQLDatabaseService() (services.IPostgreSQLDatabaseService, error) {
 	if instancePostgreSQLDatabaseService == nil {
 		return nil, smvgo.NewLocalError(
 			"InstancePostgreSQLDatabaseService",

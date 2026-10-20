@@ -1,7 +1,6 @@
 package services
 
 import (
-	"fmt"
 	"general/services"
 	"github.com/imroc/req/v3"
 	"github.com/sl8s/smv/packages/smvgo/v2"
@@ -41,18 +40,7 @@ func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
 	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
 	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
-	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
-	if errorBodyJsonMarshal != nil {
-		return nil, errorBodyJsonMarshal
-	}
-	errorFormDataForFile := rRESTAPIS.setFormDataForFileInRequestIfExistsFromBody(source, request, body)
-	if errorFormDataForFile != nil {
-		return nil, errorFormDataForFile
-	}
-	errorFileBytesForFile := rRESTAPIS.setFileBytesForFileInRequestIfExistsFromBody(source, request, body)
-	if errorFileBytesForFile != nil {
-		return nil, errorFileBytesForFile
-	}
+	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
 	response, errorPost := request.Post(url)
 	if errorPost != nil {
 		return nil, errorPost
@@ -76,13 +64,34 @@ func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers ma
 	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
 	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
 	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
-	errorBodyJsonMarshal := rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(source, request, body)
-	if errorBodyJsonMarshal != nil {
-		return nil, errorBodyJsonMarshal
-	}
+	rRESTAPIS.setBodyJsonMarshalInRequestIfExistsFromBody(request, body)
 	response, errorDelete := request.Delete(url)
 	if errorDelete != nil {
 		return nil, errorDelete
+	}
+	if !(response.IsSuccessState()) {
+		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
+	}
+	if len(response.Bytes()) <= 0 {
+		return map[string]interface{}{}, nil
+	}
+	var m map[string]interface{}
+	errorUJ := response.UnmarshalJson(&m)
+	if errorUJ != nil {
+		return nil, errorUJ
+	}
+	return m, nil
+}
+
+func (rRESTAPIS *reqRESTAPIService) PostFileAppWrite(source string, url string, headers map[string]string, pathParams map[string]string, formData map[string]string, filename string, bytesFile []byte) (map[string]interface{}, error) {
+	request := rRESTAPIS.client.R()
+	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
+	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
+	request.SetFormData(formData)
+	request.SetFileBytes("file", filename, bytesFile)
+	response, errorPost := request.Post(url)
+	if errorPost != nil {
+		return nil, errorPost
 	}
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
@@ -119,93 +128,17 @@ func (rRESTAPIS *reqRESTAPIService) setQueryParamsInRequestIfExistsFromQueryPara
 	request.SetQueryParams(queryParams)
 }
 
-func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
-	bodyJson, existsBodyJson := body["body_json"]
-	if !existsBodyJson {
-		return nil
+func (rRESTAPIS *reqRESTAPIService) setBodyJsonMarshalInRequestIfExistsFromBody(request *req.Request, body map[string]any) {
+	if len(body) <= 0 {
+		return
 	}
-	mapBodyJson, existsMapBodyJson := bodyJson.(map[string]any)
-	if !existsMapBodyJson {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			"not exists map[string]any (type data) bodyJson",
-		)
-	}
-	request.SetBodyJsonMarshal(mapBodyJson)
-	return nil
-}
-
-func (rRESTAPIS *reqRESTAPIService) setFormDataForFileInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
-	formDataForFile, existsFormDataForFile := body["form_data_for_file"]
-	if !existsFormDataForFile {
-		return nil
-	}
-	mapFormDataForFile, existsMapFormDataForFile := formDataForFile.(map[string]string)
-	if !existsMapFormDataForFile {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			"not exists map[string]string (type data) formDataForFile",
-		)
-	}
-	request.SetFormData(mapFormDataForFile)
-	return nil
-}
-
-func (rRESTAPIS *reqRESTAPIService) setFileBytesForFileInRequestIfExistsFromBody(source string, request *req.Request, body map[string]any) error {
-	fileBytesForFile, existsFileBytesForFile := body["file_bytes_for_file"]
-	if !existsFileBytesForFile {
-		return nil
-	}
-	mapFileBytesForFile, existsMapFileBytesForFile := fileBytesForFile.(map[string]any)
-	if !existsMapFileBytesForFile {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			"not exists map[string]any (type data) fileBytesForFile",
-		)
-	}
-	filename, existsFilename := mapFileBytesForFile["filename"]
-	if !existsFilename {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			fmt.Sprintf("not exists key filename in the mapFileBytesForFile: %v", mapFileBytesForFile),
-		)
-	}
-	strFilename, existsStrFilename := filename.(string)
-	if !existsStrFilename {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			"not exists string (type data) filename",
-		)
-	}
-	bytesFile, existsBytesFile := mapFileBytesForFile["bytes_file"]
-	if !existsBytesFile {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			fmt.Sprintf("not exists key bytes_file in the mapFileBytesForFile: %v", mapFileBytesForFile),
-		)
-	}
-	bBytesFile, existsBytesFile := bytesFile.([]byte)
-	if !existsBytesFile {
-		return smvgo.NewLocalError(
-			source,
-			smvgo.DeveloperByEnumGuilty(),
-			"not exists []byte (type data) bytesFile",
-		)
-	}
-	request.SetFileBytes("file", strFilename, bBytesFile)
-	return nil
+	request.SetBodyJsonMarshal(body)
 }
 
 func DisposeToReqRESTAPIService() {
 	instanceReqRESTAPIService.client.CloseIdleConnections()
 }
 
-func InstanceReqRESTAPIService() services.IRESTAPIService {
+func InstanceReqRESTAPIService() services.IReqRESTAPIService {
 	return instanceReqRESTAPIService
 }

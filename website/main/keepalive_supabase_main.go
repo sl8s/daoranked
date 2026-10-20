@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	gservices "general/services"
 	"log"
 	"os"
@@ -9,41 +8,14 @@ import (
 	"website/services"
 )
 
-func mainInitToSQLDatabaseServiceFromUrlAndStrPool(nameSQLDatabaseService string, url string, strPool string) error {
-	switch nameSQLDatabaseService {
-	case "postgre":
-		return services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(url, strPool)
-	default:
-		panic(fmt.Sprintf("NOT FOUND SQL DATABASE SERVICE: %s", nameSQLDatabaseService))
-	}
-}
-
-func mainDisposeToSQLDatabaseService(nameSQLDatabaseService string) error {
-	switch nameSQLDatabaseService {
-	case "postgre":
-		return services.DisposeToPostgreSQLDatabaseService()
-	default:
-		panic(fmt.Sprintf("NOT FOUND SQL DATABASE SERVICE: %s", nameSQLDatabaseService))
-	}
-}
-
-func mainInstanceSQLDatabaseService(nameSQLDatabaseService string) (gservices.ISQLDatabaseService, error) {
-	switch nameSQLDatabaseService {
-	case "postgre":
-		return services.InstancePostgreSQLDatabaseService()
-	default:
-		panic(fmt.Sprintf("NOT FOUND SQL DATABASE SERVICE: %s", nameSQLDatabaseService))
-	}
-}
-
-func mainSQLDatabaseServiceFuncExecsAndExec(iSQLDS gservices.ISQLDatabaseService, query string, argss [][]any, secondQuery string, args []any) {
-	errorExecs := iSQLDS.Execs("mainSQLDatabaseServiceFuncExecsAndExec", query, argss)
+func mainPostgreSQLDatabaseServiceFuncExecsAndExec(iPSQLDS gservices.IPostgreSQLDatabaseService, query string, argss [][]any, secondQuery string, args []any) {
+	errorExecs := iPSQLDS.Execs("mainPostgreSQLDatabaseServiceFuncExecsAndExec", query, argss)
 	if errorExecs != nil {
 		log.Printf("Error: %v", errorExecs)
 		return
 	}
 	log.Printf("Success: nil")
-	errorExec := iSQLDS.Exec("mainSQLDatabaseServiceFuncExecsAndExec", secondQuery, args)
+	errorExec := iPSQLDS.Exec("mainPostgreSQLDatabaseServiceFuncExecsAndExec", secondQuery, args)
 	if errorExec != nil {
 		log.Printf("Error: %v", errorExec)
 		return
@@ -52,25 +24,20 @@ func mainSQLDatabaseServiceFuncExecsAndExec(iSQLDS gservices.ISQLDatabaseService
 }
 
 func main() {
-	if len(os.Args) < 3 {
-		log.Println("Need: SQL_DATABASE_SERVICE, DB_URL, DB_POOL")
+	if len(os.Args) < 2 {
+		log.Println("Need: DB_URL, DB_POOL")
 		return
 	}
-	nameSQLDatabaseService := os.Args[1]
-	dBURL := os.Args[2]
-	dBPool := os.Args[3]
-	error := mainInitToSQLDatabaseServiceFromUrlAndStrPool(nameSQLDatabaseService, dBURL, dBPool)
-	if error != nil {
-		log.Printf("Error: %v", error)
+	dBURL := os.Args[1]
+	dBPool := os.Args[2]
+	services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(dBURL, dBPool)
+	instance, errorInstance := services.InstancePostgreSQLDatabaseService()
+	if errorInstance != nil {
+		log.Printf("Error: %v", errorInstance)
 		return
 	}
-	mISQLDS, secondError := mainInstanceSQLDatabaseService(nameSQLDatabaseService)
-	if secondError != nil {
-		log.Printf("Error: %v", secondError)
-		return
-	}
-	mainSQLDatabaseServiceFuncExecsAndExec(
-		mISQLDS,
+	mainPostgreSQLDatabaseServiceFuncExecsAndExec(
+		instance,
 		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
 		[][]any{
 			[]any{"test_id_1", time.Now().UTC(), "test_name_1"},
@@ -87,9 +54,9 @@ func main() {
 		"DELETE FROM tests",
 		[]any{},
 	)
-	thirdError := mainDisposeToSQLDatabaseService(nameSQLDatabaseService)
-	if thirdError != nil {
-		log.Printf("Error: %v", thirdError)
+	errorDispose := services.DisposeToPostgreSQLDatabaseService()
+	if errorDispose != nil {
+		log.Printf("Error: %v", errorDispose)
 		return
 	}
 }

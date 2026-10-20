@@ -145,6 +145,6 @@ func (oSFS *oSFileService) WriteJSONs(source string, filename string, ms []map[s
 	return os.WriteFile(filename, []byte(string(bytesMs)), 0666)
 }
 
-func InstanceOSFileService() services.IFileService {
+func InstanceOSFileService() services.IOSFileService {
 	return instanceOSFileService
 }

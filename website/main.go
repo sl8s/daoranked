@@ -26,8 +26,8 @@ func initToPostgreSQLDatabaseService() {
 	}
 }
 
-func initToJWTGeneratorService() {
-	error := services.InitToJWTGeneratorServiceFromSecretKey(
+func initToJWTService() {
+	error := services.InitToJWTServiceFromSecretKey(
 		os.Getenv(utilities.JWTSecretKey),
 	)
 	if error != nil {
@@ -44,8 +44,8 @@ func disposeToPostgreSQLDatabaseService() {
 	}
 }
 
-func disposeToJWTGeneratorService() {
-	error := services.DisposeToJWTGeneratorService()
+func disposeToJWTService() {
+	error := services.DisposeToJWTService()
 	if error != nil {
 		log.Println(error)
 		return
@@ -110,13 +110,13 @@ func init() {
 		return
 	}
 	initToPostgreSQLDatabaseService()
-	initToJWTGeneratorService()
+	initToJWTService()
 }
 
 func dispose() {
 	services.DisposeToReqRESTAPIService()
 	disposeToPostgreSQLDatabaseService()
-	disposeToJWTGeneratorService()
+	disposeToJWTService()
 }
 
 func main() {

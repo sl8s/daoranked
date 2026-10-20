@@ -4,7 +4,7 @@ import (
 	"context"
 )
 
-type ISQLDatabaseService interface {
+type IPostgreSQLDatabaseService interface {
 	Exec(source string, query string, args []any) error
 	Execs(source string, query string, argss [][]any) error
 	Row(source string, query string, args []any) (map[string]any, error)
