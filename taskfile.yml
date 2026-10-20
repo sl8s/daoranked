@@ -56,39 +56,45 @@ tasks:
       - go mod tidy
       - go mod verify
       - go fmt ./...
-  website:go:file_service_main:
+  website:go:os_file_service_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/os_file_service_main.go
+  website:go:postgre_sql_database_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [FILE_SERVICE]
+      vars: [DB_URL, DB_POOL]
     cmds:
-      - go run ./main/file_service_main.go {{.FILE_SERVICE}}
-  website:go:sql_database_service_main:
+      - go run ./main/postgre_sql_database_service_main.go {{.DB_URL}} {{.DB_POOL}}
+  website:go:req_rest_api_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [SQL_DATABASE_SERVICE, DB_URL, DB_POOL]
+      vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
     cmds:
-      - go run ./main/sql_database_service_main.go {{.SQL_DATABASE_SERVICE}} {{.DB_URL}} {{.DB_POOL}}
-  website:go:rest_api_service_main:
+      - go run ./main/req_rest_api_service_main.go {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
+  website:go:jwt_service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [REST_API_SERVICE, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
+      vars: [JWT_SECRET_KEY]
     cmds:
-      - go run ./main/rest_api_service_main.go {{.REST_API_SERVICE}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
-  website:go:generator_service_main:
+      - go run ./main/jwt_service_main.go {{.JWT_SECRET_KEY}}
+  website:go:uuid_service_main:
     dir: "{{.website_directory}}"
-    requires:
-      vars: [GENERATOR_SERVICE, JWT_SECRET_KEY]
     cmds:
-      - go run ./main/generator_service_main.go {{.GENERATOR_SERVICE}} {{.JWT_SECRET_KEY}}
+      - go run ./main/uuid_service_main.go
+  website:go:goregen_x_regexp_service_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/goregen_x_regexp_service_main.go
   website:go:keepalive_supabase_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [SQL_DATABASE_SERVICE, DB_URL, DB_POOL]
+      vars: [DB_URL, DB_POOL]
     cmds:
-      - go run ./main/keepalive_supabase_main.go {{.SQL_DATABASE_SERVICE}} {{.DB_URL}} {{.DB_POOL}}
+      - go run ./main/keepalive_supabase_main.go {{.DB_URL}} {{.DB_POOL}}
   website:go:google_oauth_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [REST_API_SERVICE, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK]
+      vars: [GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK]
     cmds:
-      - go run ./main/google_oauth_main.go {{.REST_API_SERVICE}} {{.GOOGLE_OAUTH_CLIENT_ID}} {{.GOOGLE_OAUTH_CLIENT_SECRET}} {{.GOOGLE_OAUTH_URL_CALLBACK}}
+      - go run ./main/google_oauth_main.go {{.GOOGLE_OAUTH_CLIENT_ID}} {{.GOOGLE_OAUTH_CLIENT_SECRET}} {{.GOOGLE_OAUTH_URL_CALLBACK}}
