@@ -98,3 +98,7 @@ tasks:
       vars: [GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK]
     cmds:
       - go run ./main/google_oauth_main.go {{.GOOGLE_OAUTH_CLIENT_ID}} {{.GOOGLE_OAUTH_CLIENT_SECRET}} {{.GOOGLE_OAUTH_URL_CALLBACK}}
+  website:go:cookies_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/cookies_main.go
