@@ -16,13 +16,13 @@ func mainGoregenXRegexpServiceFuncGenerateFromPatternAndHasMatchedFromIdAndPatte
 		return
 	}
 	log.Printf("Success: %s", id)
-	hasMatched, errorCheckVersionFromStrUUID := iGXRS.HasMatchedFromIdAndPattern(
+	hasMatched, errorHasMatchedFromIdAndPattern := iGXRS.HasMatchedFromIdAndPattern(
 		"mainGoregenXRegexpServiceFuncGenerateFromPatternAndHasMatchedFromIdAndPattern",
 		id,
 		pattern,
 	)
-	if errorCheckVersionFromStrUUID != nil {
-		log.Printf("Error: %v", errorCheckVersionFromStrUUID)
+	if errorHasMatchedFromIdAndPattern != nil {
+		log.Printf("Error: %v", errorHasMatchedFromIdAndPattern)
 		return
 	}
 	log.Printf("Success: %t", hasMatched)
