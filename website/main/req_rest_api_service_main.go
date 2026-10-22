@@ -6,6 +6,7 @@ import (
 	gservices "general/services"
 	"log"
 	"os"
+	"strings"
 	"website/services"
 )
 
@@ -40,6 +41,43 @@ func mainReqRESTAPIServiceFuncGet(iReqRESTAPIS gservices.IReqRESTAPIService, url
 		return
 	}
 	log.Printf("Success: %v", mGet)
+}
+
+func mainReqRESTAPIServiceFuncGetImageAndPostFileAppWriteAndDelete(
+	iReqRESTAPIS gservices.IReqRESTAPIService,
+	url string,
+	headers map[string]string,
+	pathParams map[string]string,
+	queryParams map[string]string,
+	secondUrl string,
+	secondHeaders map[string]string,
+	secondPathParams map[string]string,
+	secondFormData map[string]string,
+	thirdUrl string,
+	thirdHeaders map[string]string,
+	thirdPathParams map[string]string,
+	thirdQueryParams map[string]string,
+	thirdBody map[string]any) {
+	mGetImage, errorGetImage := iReqRESTAPIS.GetImage("mainReqRESTAPIServiceFuncGetImageAndPostFileAppWriteAndDelete", url, headers, pathParams, queryParams)
+	if errorGetImage != nil {
+		log.Printf("Error: %v", errorGetImage)
+		return
+	}
+	log.Printf("Success: %v", mGetImage)
+	fileformat := strings.Split(mGetImage["content_type"].(string), "/")[1]
+	filename := fmt.Sprintf("302.%s", fileformat)
+	mPost, errorPost := iReqRESTAPIS.PostFileAppWrite("mainReqRESTAPIServiceFuncGetImageAndPostFileAppWriteAndDelete", secondUrl, secondHeaders, secondPathParams, secondFormData, filename, mGetImage["bytes_file"].([]byte))
+	if errorPost != nil {
+		log.Printf("Error: %v", errorPost)
+		return
+	}
+	log.Printf("Success: %v", mPost)
+	mDelete, errorDelete := iReqRESTAPIS.Delete("mainReqRESTAPIServiceFuncGetImageAndPostFileAppWriteAndDelete", thirdUrl, thirdHeaders, thirdPathParams, thirdQueryParams, thirdBody)
+	if errorDelete != nil {
+		log.Printf("Error: %v", errorDelete)
+		return
+	}
+	log.Printf("Success: %v", mDelete)
 }
 
 func main() {
@@ -128,6 +166,42 @@ func main() {
 		},
 		map[string]string{},
 		map[string]string{},
+	)
+	mainReqRESTAPIServiceFuncGetImageAndPostFileAppWriteAndDelete(
+		instance,
+		"https://picsum.photos/200/300",
+		map[string]string{},
+		map[string]string{},
+		map[string]string{},
+		"https://{appWriteUrl}/v1/storage/buckets/{appWriteBucketID}/files",
+		map[string]string{
+			"Accept":                     "application/json",
+			"X-Appwrite-Project":         appWriteProjectID,
+			"X-Appwrite-Response-Format": "2.3.0",
+			"Authorization":              fmt.Sprintf("Bearer %s", appWriteToken),
+		},
+		map[string]string{
+			"appWriteUrl":      appWriteUrl,
+			"appWriteBucketID": appWriteBucketID,
+		},
+		map[string]string{
+			"fileId": "302",
+		},
+		"https://{appWriteUrl}/v1/storage/buckets/{appWriteBucketID}/files/{filename}",
+		map[string]string{
+			"Content-Type":               "application/json",
+			"Accept":                     "application/json",
+			"X-Appwrite-Project":         appWriteProjectID,
+			"X-Appwrite-Response-Format": "2.3.0",
+			"Authorization":              fmt.Sprintf("Bearer %s", appWriteToken),
+		},
+		map[string]string{
+			"appWriteUrl":      appWriteUrl,
+			"appWriteBucketID": appWriteBucketID,
+			"filename":         "302",
+		},
+		map[string]string{},
+		map[string]any{},
 	)
 	services.DisposeToReqRESTAPIService()
 }

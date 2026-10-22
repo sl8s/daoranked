@@ -1,9 +1,11 @@
 package services
 
 import (
+	"fmt"
 	"general/services"
 	"github.com/imroc/req/v3"
 	"github.com/sl8s/smv/packages/smvgo/v2"
+	"io"
 )
 
 type reqRESTAPIService struct {
@@ -33,6 +35,43 @@ func (rRESTAPIS *reqRESTAPIService) Get(source string, url string, headers map[s
 		return nil, errorUJ
 	}
 	return m, nil
+}
+
+func (rRESTAPIS *reqRESTAPIService) GetImage(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string) (map[string]any, error) {
+	request := rRESTAPIS.client.R()
+	rRESTAPIS.setHeadersInRequestIfExistsFromHeaders(request, headers)
+	rRESTAPIS.setPathParamsInRequestIfExistsFromPathParams(request, pathParams)
+	rRESTAPIS.setQueryParamsInRequestIfExistsFromQueryParams(request, queryParams)
+	response, errorGet := request.Get(url)
+	if errorGet != nil {
+		return nil, errorGet
+	}
+	if !(response.IsSuccessState()) {
+		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
+	}
+	contentType, existsContentType := response.Header["Content-Type"]
+	if !existsContentType {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			fmt.Sprintf("Key 'content-type' not exists in the map 'response.Header': %v", response.Header),
+		)
+	}
+	if len(contentType) <= 0 {
+		return nil, smvgo.NewLocalError(
+			source,
+			smvgo.DeveloperByEnumGuilty(),
+			"'contentType' <= 0",
+		)
+	}
+	bytesFile, errorReadAll := io.ReadAll(response.Body)
+	if errorReadAll != nil {
+		return nil, errorReadAll
+	}
+	return map[string]any{
+		"content_type": contentType[0],
+		"bytes_file":   bytesFile,
+	}, nil
 }
 
 func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[string]string, pathParams map[string]string, queryParams map[string]string, body map[string]any) (map[string]interface{}, error) {
