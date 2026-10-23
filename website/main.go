@@ -105,6 +105,9 @@ func init() {
 		utilities.AppWriteBucketID,
 		utilities.CohereAPIKey,
 		utilities.JWTSecretKey,
+		utilities.GoogleOAuthClientID,
+		utilities.GoogleOAuthClientSecret,
+		utilities.GoogleOAuthURLCallback,
 	}
 	if notHasLeastOneEnvsFromNamesEnvs(namesEnvs) {
 		return
