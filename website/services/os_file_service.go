@@ -2,8 +2,8 @@ package services
 
 import (
 	"encoding/json"
-	"fmt"
 	"general/services"
+	"general/utilities"
 	"github.com/clbanning/mxj/v2"
 	"os"
 	"sync"
@@ -115,14 +115,15 @@ func (oSFS *oSFileService) AppendString(source string, filename string, str stri
 	if errorStatByFile != nil {
 		return errorStatByFile
 	}
-	if fileInfo.Size() <= 0 {
-		return os.WriteFile(filename, []byte(str), 0666)
-	}
-	_, errorWSByFile := file.WriteString(fmt.Sprintf("\n%s", str))
+	_, errorWSByFile := file.WriteString(utilities.GetStringFromSizeAndStr(fileInfo.Size(), str))
 	if errorWSByFile != nil {
 		return errorWSByFile
 	}
-	return file.Sync()
+	errorSyncByFile := file.Sync()
+	if errorSyncByFile != nil {
+		return errorSyncByFile
+	}
+	return nil
 }
 
 func (oSFS *oSFileService) WriteJSON(source string, filename string, m map[string]interface{}) error {
@@ -132,7 +133,11 @@ func (oSFS *oSFileService) WriteJSON(source string, filename string, m map[strin
 	if errorJSON != nil {
 		return errorJSON
 	}
-	return os.WriteFile(filename, []byte(string(bytesM)), 0666)
+	errorWF := os.WriteFile(filename, bytesM, 0666)
+	if errorWF != nil {
+		return errorWF
+	}
+	return nil
 }
 
 func (oSFS *oSFileService) WriteJSONs(source string, filename string, ms []map[string]interface{}) error {
@@ -142,7 +147,11 @@ func (oSFS *oSFileService) WriteJSONs(source string, filename string, ms []map[s
 	if errorJSON != nil {
 		return errorJSON
 	}
-	return os.WriteFile(filename, []byte(string(bytesMs)), 0666)
+	errorWF := os.WriteFile(filename, bytesMs, 0666)
+	if errorWF != nil {
+		return errorWF
+	}
+	return nil
 }
 
 func InstanceOSFileService() services.IOSFileService {
