@@ -23,6 +23,7 @@ func (rRESTAPIS *reqRESTAPIService) Get(source string, url string, headers map[s
 	if errorGet != nil {
 		return nil, errorGet
 	}
+	defer response.Body.Close()
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
@@ -46,6 +47,7 @@ func (rRESTAPIS *reqRESTAPIService) GetImage(source string, url string, headers 
 	if errorGet != nil {
 		return nil, errorGet
 	}
+	defer response.Body.Close()
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
@@ -84,6 +86,7 @@ func (rRESTAPIS *reqRESTAPIService) Post(source string, url string, headers map[
 	if errorPost != nil {
 		return nil, errorPost
 	}
+	defer response.Body.Close()
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
@@ -108,6 +111,7 @@ func (rRESTAPIS *reqRESTAPIService) Delete(source string, url string, headers ma
 	if errorDelete != nil {
 		return nil, errorDelete
 	}
+	defer response.Body.Close()
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
@@ -132,6 +136,7 @@ func (rRESTAPIS *reqRESTAPIService) PostFileAppWrite(source string, url string, 
 	if errorPost != nil {
 		return nil, errorPost
 	}
+	defer response.Body.Close()
 	if !(response.IsSuccessState()) {
 		return nil, smvgo.NewNetworkErrorFromSourceAndStatusCode(source, response.GetStatusCode())
 	}
