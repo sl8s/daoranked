@@ -12,7 +12,7 @@ func TestExampleRepositoryFuncFromMap(t *testing.T) {
 	assert.Equal(t, "id1", e.id)
 }
 
-func TestIModelRepositoryFuncFromMaps(t *testing.T) {
+func TestExampleRepositoryFuncFromMaps(t *testing.T) {
 	// Success
 	eR := &exampleRepository{}
 	es := eR.FromMaps([]map[string]any{
