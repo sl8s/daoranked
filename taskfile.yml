@@ -102,3 +102,11 @@ tasks:
     dir: "{{.website_directory}}"
     cmds:
       - go run ./main/cookies_main.go
+  website:go:parse_q_story_xml_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/parse_q_story_xml_main.go
+  website:go:upload_files_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/upload_files_main.go
