@@ -47,7 +47,11 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	instance := services.InstanceReqRESTAPIService()
+	instance, errorIS := services.InstanceService()
+	if errorIS != nil {
+		log.Printf("Error: %v", errorIS)
+		return
+	}
 	mGoogleOAuth, errorGoogleOAuth := instance.Post(
 		"callbackGoogleOAuth",
 		"https://oauth2.googleapis.com/token",
@@ -63,7 +67,7 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		},
 	)
 	if errorGoogleOAuth != nil {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", errorGoogleOAuth)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
@@ -83,7 +87,7 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		},
 	)
 	if errorRefreshToken != nil {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", errorRefreshToken)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
@@ -99,7 +103,7 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]string{},
 	)
 	if errorGoogleOAuthV1UserInfo != nil {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", errorGoogleOAuthV1UserInfo)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
@@ -118,7 +122,7 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]any{},
 	)
 	if errorRevokeToken != nil {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", errorRevokeToken)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
@@ -135,27 +139,35 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		map[string]string{},
 	)
 	if secondErrorGoogleOAuthV1UserInfo == nil {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", secondMGoogleOAuthV1UserInfo)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	ne, existsNE := secondErrorGoogleOAuthV1UserInfo.(smvgo.NetworkError)
 	if !existsNE {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", secondErrorGoogleOAuthV1UserInfo)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	if ne.StatusCode() != 401 {
-		services.DisposeToReqRESTAPIService()
+		services.DisposeToServiceForGoogleOAuthMain()
 		log.Printf("Error: %v", ne)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	services.DisposeToReqRESTAPIService()
+	services.DisposeToServiceForGoogleOAuthMain()
 	log.Printf("Success: %v", ne)
 	http.Redirect(w, r, "/", http.StatusFound)
+}
+
+func init() {
+	errorITSFGOAM := services.InitToServiceForGoogleOAuthMain()
+	if errorITSFGOAM != nil {
+		log.Printf("Error: %v", errorITSFGOAM)
+		return
+	}
 }
 
 func main() {

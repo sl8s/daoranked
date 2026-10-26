@@ -8,14 +8,14 @@ import (
 	"website/services"
 )
 
-func mainPostgreSQLDatabaseServiceFuncExecsAndExec(iPSQLDS gservices.IPostgreSQLDatabaseService, query string, argss [][]any, secondQuery string, args []any) {
-	errorExecs := iPSQLDS.Execs("mainPostgreSQLDatabaseServiceFuncExecsAndExec", query, argss)
+func mainServiceFuncExecsAndExec(service gservices.IService, query string, argss [][]any, secondQuery string, args []any) {
+	errorExecs := service.Execs("mainServiceFuncExecsAndExec", query, argss)
 	if errorExecs != nil {
 		log.Printf("Error: %v", errorExecs)
 		return
 	}
 	log.Printf("Success: nil")
-	errorExec := iPSQLDS.Exec("mainPostgreSQLDatabaseServiceFuncExecsAndExec", secondQuery, args)
+	errorExec := service.Exec("mainServiceFuncExecsAndExec", secondQuery, args)
 	if errorExec != nil {
 		log.Printf("Error: %v", errorExec)
 		return
@@ -30,13 +30,21 @@ func main() {
 	}
 	dBURL := os.Args[1]
 	dBPool := os.Args[2]
-	services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(dBURL, dBPool)
-	instance, errorInstance := services.InstancePostgreSQLDatabaseService()
+	errorITSFKSM := services.InitToServiceForKeepaliveSupabaseMain(
+		"pgx",
+		dBURL,
+		dBPool,
+	)
+	if errorITSFKSM != nil {
+		log.Printf("Error: %v", errorITSFKSM)
+		return
+	}
+	instance, errorInstance := services.InstanceService()
 	if errorInstance != nil {
 		log.Printf("Error: %v", errorInstance)
 		return
 	}
-	mainPostgreSQLDatabaseServiceFuncExecsAndExec(
+	mainServiceFuncExecsAndExec(
 		instance,
 		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
 		[][]any{
@@ -54,7 +62,7 @@ func main() {
 		"DELETE FROM tests",
 		[]any{},
 	)
-	errorDispose := services.DisposeToPostgreSQLDatabaseService()
+	errorDispose := services.DisposeToServiceForKeepaliveSupabaseMain()
 	if errorDispose != nil {
 		log.Printf("Error: %v", errorDispose)
 		return

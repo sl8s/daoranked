@@ -6,7 +6,16 @@ import (
 )
 
 func main() {
-	instance := services.InstanceOSFileService()
+	errorITSFPQSXMLM := services.InitToServiceForParseQStoryXMLMain()
+	if errorITSFPQSXMLM != nil {
+		log.Printf("Error: %v", errorITSFPQSXMLM)
+		return
+	}
+	instance, errorIS := services.InstanceService()
+	if errorIS != nil {
+		log.Printf("Error: %v", errorIS)
+		return
+	}
 	xml, errorRX := instance.ReadXML("main", "./assets/q_Story.xml")
 	if errorRX != nil {
 		log.Printf("Error: %v", errorRX)

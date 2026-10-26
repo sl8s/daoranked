@@ -15,43 +15,6 @@ import (
 	"website/views"
 )
 
-func initToPostgreSQLDatabaseService() {
-	error := services.InitToPostgreSQLDatabaseServiceFromUrlAndStrPool(
-		os.Getenv(utilities.DBURL),
-		os.Getenv(utilities.DBPool),
-	)
-	if error != nil {
-		log.Println(error)
-		return
-	}
-}
-
-func initToJWTService() {
-	error := services.InitToJWTServiceFromSecretKey(
-		os.Getenv(utilities.JWTSecretKey),
-	)
-	if error != nil {
-		log.Println(error)
-		return
-	}
-}
-
-func disposeToPostgreSQLDatabaseService() {
-	error := services.DisposeToPostgreSQLDatabaseService()
-	if error != nil {
-		log.Println(error)
-		return
-	}
-}
-
-func disposeToJWTService() {
-	error := services.DisposeToJWTService()
-	if error != nil {
-		log.Println(error)
-		return
-	}
-}
-
 // Official code (https://pkg.go.dev/net/http#example-Server.Shutdown)
 func callShutdownIfErrorFromOfficialCode(srv *http.Server) {
 	idleConnsClosed := make(chan struct{})
@@ -75,27 +38,8 @@ func callShutdownIfErrorFromOfficialCode(srv *http.Server) {
 	<-idleConnsClosed
 }
 
-func notHasLeastOneEnvsFromNamesEnvs(namesEnvs []string) bool {
-	notHasLeastOneEnvs := false
-	if len(namesEnvs) <= 0 {
-		return notHasLeastOneEnvs
-	}
-	for _, nameEnv := range namesEnvs {
-		_, existsEnv := os.LookupEnv(nameEnv)
-		if existsEnv {
-			continue
-		}
-		log.Println(smvgo.NewLocalError("notHasLeastOneEnvsFromNamesEnvs", smvgo.DeveloperByEnumGuilty(), fmt.Sprintf("not exists env: %s", nameEnv)))
-		if notHasLeastOneEnvs {
-			continue
-		}
-		notHasLeastOneEnvs = true
-	}
-	return notHasLeastOneEnvs
-}
-
 func init() {
-	namesEnvs := []string{
+	errorsq := services.ErrorsIfNotExistsFromEnvs([]string{
 		utilities.Port,
 		utilities.DBURL,
 		utilities.DBPool,
@@ -108,18 +52,29 @@ func init() {
 		utilities.GoogleOAuthClientID,
 		utilities.GoogleOAuthClientSecret,
 		utilities.GoogleOAuthURLCallback,
-	}
-	if notHasLeastOneEnvsFromNamesEnvs(namesEnvs) {
+	})
+	if len(errorsq) > 0 {
+		log.Println(errorsq)
 		return
 	}
-	initToPostgreSQLDatabaseService()
-	initToJWTService()
+	errorITS := services.InitToService(
+		os.Getenv(utilities.JWTSecretKey),
+		"pgx",
+		os.Getenv(utilities.DBURL),
+		os.Getenv(utilities.DBPool),
+	)
+	if errorITS != nil {
+		log.Println(errorITS)
+		return
+	}
 }
 
 func dispose() {
-	services.DisposeToReqRESTAPIService()
-	disposeToPostgreSQLDatabaseService()
-	disposeToJWTService()
+	errorDTS := services.DisposeToService()
+	if errorDTS != nil {
+		log.Println(errorDTS)
+		return
+	}
 }
 
 func main() {

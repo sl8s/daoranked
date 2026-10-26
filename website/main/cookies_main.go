@@ -24,7 +24,7 @@ func page(w http.ResponseWriter, r *http.Request) {
 	templ.Execute(w, nil)
 }
 
-func clickStatusCookies(w http.ResponseWriter, r *http.Request) {
+func handleStatusCookies(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		log.Printf("Method != http.MethodPost: %s", r.Method)
 		return
@@ -37,7 +37,7 @@ func clickStatusCookies(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-func clickAddCookies(w http.ResponseWriter, r *http.Request) {
+func handleAddCookies(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		log.Printf("Method != http.MethodPost: %s", r.Method)
 		return
@@ -72,7 +72,7 @@ func clickAddCookies(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
-func clickDeleteCookies(w http.ResponseWriter, r *http.Request) {
+func handleDeleteCookies(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		log.Printf("Method != http.MethodPost: %s", r.Method)
 		return
@@ -109,8 +109,8 @@ func clickDeleteCookies(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/", page)
-	http.HandleFunc("/click_status_cookies", clickStatusCookies)
-	http.HandleFunc("/click_add_cookies", clickAddCookies)
-	http.HandleFunc("/click_delete_cookies", clickDeleteCookies)
+	http.HandleFunc("/handle_status_cookies", handleStatusCookies)
+	http.HandleFunc("/handle_add_cookies", handleAddCookies)
+	http.HandleFunc("/handle_delete_cookies", handleDeleteCookies)
 	http.ListenAndServe(":8080", nil)
 }
