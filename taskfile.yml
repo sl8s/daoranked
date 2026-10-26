@@ -56,36 +56,12 @@ tasks:
       - go mod tidy
       - go mod verify
       - go fmt ./...
-  website:go:os_file_service_main:
-    dir: "{{.website_directory}}"
-    cmds:
-      - go run ./main/os_file_service_main.go
-  website:go:postgre_sql_database_service_main:
+  website:go:service_main:
     dir: "{{.website_directory}}"
     requires:
-      vars: [DB_URL, DB_POOL]
+      vars: [JWT_SECRET_KEY, DB_URL, DB_POOL, APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
     cmds:
-      - go run ./main/postgre_sql_database_service_main.go {{.DB_URL}} {{.DB_POOL}}
-  website:go:req_rest_api_service_main:
-    dir: "{{.website_directory}}"
-    requires:
-      vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID, COHERE_API_KEY]
-    cmds:
-      - go run ./main/req_rest_api_service_main.go {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
-  website:go:jwt_service_main:
-    dir: "{{.website_directory}}"
-    requires:
-      vars: [JWT_SECRET_KEY]
-    cmds:
-      - go run ./main/jwt_service_main.go {{.JWT_SECRET_KEY}}
-  website:go:uuid_service_main:
-    dir: "{{.website_directory}}"
-    cmds:
-      - go run ./main/uuid_service_main.go
-  website:go:goregen_x_regexp_service_main:
-    dir: "{{.website_directory}}"
-    cmds:
-      - go run ./main/goregen_x_regexp_service_main.go
+      - go run ./main/service_main.go {{.JWT_SECRET_KEY}} {{.DB_URL}} {{.DB_POOL}} {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}} {{.COHERE_API_KEY}}
   website:go:keepalive_supabase_main:
     dir: "{{.website_directory}}"
     requires:
