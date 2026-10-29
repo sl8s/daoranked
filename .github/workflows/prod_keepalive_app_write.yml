@@ -2,7 +2,7 @@ name: prod_keepalive_app_write
 run-name: ${{ github.actor }}
 on:
   schedule:
-    - cron: "0 0 */2 * *"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
 env:
   prod_app_write_token: ${{ secrets.PROD_APP_WRITE_TOKEN }}
