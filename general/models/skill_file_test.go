@@ -1,0 +1,58 @@
+package models
+
+import (
+	"github.com/stretchr/testify/assert"
+	"testing"
+)
+
+func TestSkillFileFuncId(t *testing.T) {
+	// Success
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	assert.Equal(t, "id1", sF.Id())
+}
+
+func TestSkillFileFuncName(t *testing.T) {
+	// Success
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	assert.Equal(t, "name", sF.Name())
+}
+
+func TestSkillFileFuncImageURL(t *testing.T) {
+	// Success
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	assert.Equal(t, "imageURL", sF.imageURL)
+}
+
+func TestSkillFileFuncURL(t *testing.T) {
+	// Success
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	assert.Equal(t, "uRL", sF.uRL)
+}
+
+func TestSkillFileFuncClone(t *testing.T) {
+	// Success
+	sF := talentFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	clonedSF := sF.Clone()
+	assert.True(t, sF == clonedSF)
+}
+
+func TestSkillFileFuncToMap(t *testing.T) {
+	// Success
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	assert.Equal(t, map[string]any{
+		"id":        "id1",
+		"name":      "name",
+		"image_url": "imageURL",
+		"url":       "uRL",
+	}, sF.ToMap())
+}
+
+func TestSkillFileFuncNewSkillFile(t *testing.T) {
+	// Success
+	nSF := NewSkillFile("id1", "name", "imageURL", "uRL")
+	assert.Equal(
+		t,
+		skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
+		nSF,
+	)
+}
