@@ -14,9 +14,8 @@ func TestExampleFuncId(t *testing.T) {
 func TestExampleFuncClone(t *testing.T) {
 	// Success
 	e := example{id: "id1"}
-	clonedE := e.Clone().(example)
-	assert.Equal(t, "id1", e.id)
-	assert.Equal(t, "id1", clonedE.id)
+	clonedE := e.Clone()
+	assert.True(t, e == clonedE)
 }
 
 func TestExampleFuncToMap(t *testing.T) {
@@ -27,6 +26,10 @@ func TestExampleFuncToMap(t *testing.T) {
 
 func TestExampleFuncNewExample(t *testing.T) {
 	// Success
-	nE := NewExample("id1").(example)
-	assert.Equal(t, "id1", nE.id)
+	nE := NewExample("id1")
+	assert.Equal(
+		t,
+		example{id: "id1"},
+		nE,
+	)
 }

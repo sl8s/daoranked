@@ -8,8 +8,11 @@ import (
 func TestExampleRepositoryFuncFromMap(t *testing.T) {
 	// Success
 	eR := &exampleRepository{}
-	e := eR.FromMap(map[string]any{"id": "id1"}).(example)
-	assert.Equal(t, "id1", e.id)
+	e := eR.FromMap(map[string]any{"id": "id1"})
+	assert.Equal(t,
+		example{id: "id1"},
+		e,
+	)
 }
 
 func TestExampleRepositoryFuncFromMaps(t *testing.T) {
@@ -22,20 +25,21 @@ func TestExampleRepositoryFuncFromMaps(t *testing.T) {
 		{
 			"id": "id1",
 		},
-	}).(*examples)
+	})
 	assert.Equal(
 		t,
-		[]Example{
-			example{id: "id0"},
-			example{id: "id1"},
+		&examples{
+			array: []Example{
+				example{id: "id0"},
+				example{id: "id1"},
+			},
 		},
-		es.array,
+		es,
 	)
 }
 
 func TestExampleRepositoryFuncNewExampleRepository(t *testing.T) {
 	// Success
 	nER := NewExampleRepository()
-	_, existsExampleRepository := nER.(*exampleRepository)
-	assert.True(t, existsExampleRepository)
+	assert.Equal(t, &exampleRepository{}, nER)
 }

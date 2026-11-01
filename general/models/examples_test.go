@@ -58,20 +58,24 @@ func TestExamplesFuncClone(t *testing.T) {
 	clonedEs.array[1] = example{id: "id3"}
 	assert.Equal(
 		t,
-		[]Example{
-			example{id: "id0"},
-			example{id: "id1"},
-			example{id: "id2"},
+		&examples{
+			array: []Example{
+				example{id: "id0"},
+				example{id: "id1"},
+				example{id: "id2"},
+			},
 		},
-		es.array,
+		es,
 	)
 	assert.Equal(
 		t,
-		[]Example{
-			example{id: "id0"},
-			example{id: "id3"},
+		&examples{
+			array: []Example{
+				example{id: "id0"},
+				example{id: "id3"},
+			},
 		},
-		clonedEs.array,
+		clonedEs,
 	)
 }
 
@@ -104,13 +108,15 @@ func TestExamplesFuncNewExamples(t *testing.T) {
 			example{id: "id0"},
 			example{id: "id1"},
 		},
-	).(*examples)
+	)
 	assert.Equal(
 		t,
-		[]Example{
-			example{id: "id0"},
-			example{id: "id1"},
+		&examples{
+			array: []Example{
+				example{id: "id0"},
+				example{id: "id1"},
+			},
 		},
-		es.array,
+		es,
 	)
 }
