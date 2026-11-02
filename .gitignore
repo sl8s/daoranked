@@ -3,3 +3,4 @@
 **/.env
 **/*_templ.go
 **/test_file_*
+**/coverage.out
