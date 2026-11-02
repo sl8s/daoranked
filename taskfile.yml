@@ -40,6 +40,11 @@ tasks:
     dir: "{{.general_directory}}"
     cmds:
       - go test -v -race -cover ./...
+  general:go:check_test_coverage:
+    dir: "{{.general_directory}}"
+    cmds:
+      - go test -coverprofile=coverage.out ./...
+      - go tool cover -html=coverage.out 
   website:go:download:
     dir: "{{.website_directory}}"
     cmds:
