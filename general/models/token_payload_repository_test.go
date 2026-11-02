@@ -11,7 +11,7 @@ func TestTokenPayloadRepositoryFuncFromMap(t *testing.T) {
 	tPR := &tokenPayloadRepository{}
 	tP := tPR.FromMap(map[string]any{
 		"user_id":         "id0",
-		"user_created_at": time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
+		"user_created_at": "2009-11-10T23:00:00.000000000Z",
 		"user_name":       "userName1",
 		"user_type_oauth": "userTypeOAuth",
 		"ip_ip":           "ipIp",
@@ -30,7 +30,7 @@ func TestTokenPayloadRepositoryFuncFromMaps(t *testing.T) {
 	tsPs := tPR.FromMaps([]map[string]any{
 		{
 			"user_id":         "id0",
-			"user_created_at": time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
+			"user_created_at": "2009-11-10T23:00:00.000000000Z",
 			"user_name":       "userName1",
 			"user_type_oauth": "userTypeOAuth",
 			"ip_ip":           "ipIp",
@@ -39,7 +39,7 @@ func TestTokenPayloadRepositoryFuncFromMaps(t *testing.T) {
 		},
 		{
 			"user_id":         "id1",
-			"user_created_at": time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
+			"user_created_at": "2009-11-10T23:00:00.000000000Z",
 			"user_name":       "userName1",
 			"user_type_oauth": "userTypeOAuth",
 			"ip_ip":           "ipIp",

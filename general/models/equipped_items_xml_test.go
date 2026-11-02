@@ -47,7 +47,30 @@ func TestEquippedItemsXMLFuncClone(t *testing.T) {
 		},
 	}
 	clonedEIXML := eIXML.Clone()
-	assert.True(t, eIXML == clonedEIXML)
+	assert.Equal(
+		t,
+		equippedItemsXML{
+			slotsXML: &slotsXML{
+				array: []SlotXML{
+					slotXML{index: 0, resRef: "resRef", stackSize: 1},
+					slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				},
+			},
+		},
+		eIXML,
+	)
+	assert.Equal(
+		t,
+		equippedItemsXML{
+			slotsXML: &slotsXML{
+				array: []SlotXML{
+					slotXML{index: 0, resRef: "resRef", stackSize: 1},
+					slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				},
+			},
+		},
+		clonedEIXML,
+	)
 }
 
 func TestEquippedItemsXMLFuncToMap(t *testing.T) {

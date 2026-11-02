@@ -44,7 +44,7 @@ func TestGoogleOAuthFuncScope(t *testing.T) {
 func TestGoogleOAuthFuncTokenType(t *testing.T) {
 	// Success
 	gOA := googleOAuth{accessToken: "accessToken0", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"}
-	assert.Equal(t, "scope", gOA.TokenType())
+	assert.Equal(t, "tokenType", gOA.TokenType())
 }
 
 func TestGoogleOAuthFuncClone(t *testing.T) {

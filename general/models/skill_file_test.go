@@ -20,13 +20,13 @@ func TestSkillFileFuncName(t *testing.T) {
 func TestSkillFileFuncImageURL(t *testing.T) {
 	// Success
 	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "imageURL", sF.imageURL)
+	assert.Equal(t, "imageURL", sF.ImageURL())
 }
 
 func TestSkillFileFuncURL(t *testing.T) {
 	// Success
 	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "uRL", sF.uRL)
+	assert.Equal(t, "uRL", sF.URL())
 }
 
 func TestSkillFileFuncClone(t *testing.T) {

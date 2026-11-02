@@ -107,7 +107,30 @@ func TestStatListXMLFuncClone(t *testing.T) {
 		constitutionXML: constitutionXML{base: 5, modifier: 6},
 	}
 	clonedSLXML := sLXML.Clone()
-	assert.True(t, sLXML == clonedSLXML)
+	assert.Equal(
+		t,
+		statListXML{
+			strengthXML:     strengthXML{base: 0, modifier: 1},
+			dexterityXML:    dexterityXML{base: 1, modifier: 2},
+			willpowerXML:    willpowerXML{base: 2, modifier: 3},
+			magicXML:        magicXML{base: 3, modifier: 4},
+			cunningXML:      cunningXML{base: 4, modifier: 5},
+			constitutionXML: constitutionXML{base: 5, modifier: 6},
+		},
+		sLXML,
+	)
+	assert.Equal(
+		t,
+		statListXML{
+			strengthXML:     strengthXML{base: 0, modifier: 1},
+			dexterityXML:    dexterityXML{base: 1, modifier: 2},
+			willpowerXML:    willpowerXML{base: 2, modifier: 3},
+			magicXML:        magicXML{base: 3, modifier: 4},
+			cunningXML:      cunningXML{base: 4, modifier: 5},
+			constitutionXML: constitutionXML{base: 5, modifier: 6},
+		},
+		clonedSLXML,
+	)
 }
 
 func TestStatListXMLFuncToMap(t *testing.T) {

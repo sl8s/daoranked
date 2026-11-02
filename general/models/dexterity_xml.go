@@ -30,7 +30,7 @@ func (dXML dexterityXML) Modifier() int {
 }
 
 func (dXML dexterityXML) Clone() smvgo.IModel {
-	return magicXML{
+	return dexterityXML{
 		base:     dXML.base,
 		modifier: dXML.modifier,
 	}

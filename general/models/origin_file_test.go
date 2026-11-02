@@ -32,13 +32,13 @@ func TestOriginFileFuncName(t *testing.T) {
 func TestOriginFileFuncImageURL(t *testing.T) {
 	// Success
 	oF := originFile{id: "id1", raceId: "raceId", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "imageURL", oF.imageURL)
+	assert.Equal(t, "imageURL", oF.ImageURL())
 }
 
 func TestOriginFileFuncURL(t *testing.T) {
 	// Success
 	oF := originFile{id: "id1", raceId: "raceId", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "uRL", oF.uRL)
+	assert.Equal(t, "uRL", oF.URL())
 }
 
 func TestOriginFileFuncClone(t *testing.T) {

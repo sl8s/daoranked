@@ -210,9 +210,8 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 	}
 	return rootStoryXML{
 		storyXML: storyXML{
-			version: utilities.GetDefaultFloatIfNotExistTypeFloatFromStrAndBitSizeAndDefaultFloat(
+			version: utilities.GetDefaultFloatIfNotExistTypeFloatFromStrAndDefaultFloat(
 				smvgo.GetSafeValue[string](mStory, "-Version", "-1.0"),
-				32,
 				-1.0,
 			),
 			name:         smvgo.GetSafeValue[string](mStory, "-Name", ""),

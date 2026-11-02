@@ -51,7 +51,30 @@ func TestTalentListXMLFuncClone(t *testing.T) {
 		},
 	}
 	clonedTLXML := tLXML.Clone()
-	assert.True(t, tLXML == clonedTLXML)
+	assert.Equal(
+		t,
+		talentListXML{
+			talsXML: &talsXML{
+				array: []TalXML{
+					talXML{id: 0},
+					talXML{id: 1},
+				},
+			},
+		},
+		tLXML,
+	)
+	assert.Equal(
+		t,
+		talentListXML{
+			talsXML: &talsXML{
+				array: []TalXML{
+					talXML{id: 0},
+					talXML{id: 1},
+				},
+			},
+		},
+		clonedTLXML,
+	)
 }
 
 func TestTalentListXMLFuncToMap(t *testing.T) {

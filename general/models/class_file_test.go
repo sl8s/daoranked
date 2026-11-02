@@ -26,13 +26,13 @@ func TestClassFileFuncName(t *testing.T) {
 func TestClassFileFuncImageURL(t *testing.T) {
 	// Success
 	cF := classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "imageURL", cF.imageURL)
+	assert.Equal(t, "imageURL", cF.ImageURL())
 }
 
 func TestClassFileFuncURL(t *testing.T) {
 	// Success
 	cF := classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "uRL", cF.uRL)
+	assert.Equal(t, "uRL", cF.URL())
 }
 
 func TestClassFileFuncClone(t *testing.T) {

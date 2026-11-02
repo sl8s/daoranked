@@ -34,8 +34,8 @@ func GetDefaultTimeIfNotExistTypeIntFromStr(str string) time.Time {
 	return time.Unix(number, 0).UTC()
 }
 
-func GetDefaultFloatIfNotExistTypeFloatFromStrAndBitSizeAndDefaultFloat(str string, bitSize int, defaultFloat float64) float64 {
-	number, errorPF := strconv.ParseFloat(str, bitSize)
+func GetDefaultFloatIfNotExistTypeFloatFromStrAndDefaultFloat(str string, defaultFloat float64) float64 {
+	number, errorPF := strconv.ParseFloat(str, 64)
 	if errorPF != nil {
 		return defaultFloat
 	}

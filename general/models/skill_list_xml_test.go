@@ -51,7 +51,30 @@ func TestSkillListXMLFuncClone(t *testing.T) {
 		},
 	}
 	clonedSLXML := sLXML.Clone()
-	assert.True(t, sLXML == clonedSLXML)
+	assert.Equal(
+		t,
+		skillListXML{
+			sksXML: &sksXML{
+				array: []SkXML{
+					skXML{id: 0},
+					skXML{id: 1},
+				},
+			},
+		},
+		sLXML,
+	)
+	assert.Equal(
+		t,
+		skillListXML{
+			sksXML: &sksXML{
+				array: []SkXML{
+					skXML{id: 0},
+					skXML{id: 1},
+				},
+			},
+		},
+		clonedSLXML,
+	)
 }
 
 func TestSkillListXMLFuncToMap(t *testing.T) {

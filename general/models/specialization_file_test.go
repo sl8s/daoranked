@@ -14,7 +14,7 @@ func TestSpecializationFileFuncId(t *testing.T) {
 func TestSpecializationFileFuncClassId(t *testing.T) {
 	// Success
 	sF := specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "raceId", sF.ClassId())
+	assert.Equal(t, "classId", sF.ClassId())
 }
 
 func TestSpecializationFileFuncName(t *testing.T) {
@@ -26,13 +26,13 @@ func TestSpecializationFileFuncName(t *testing.T) {
 func TestSpecializationFileFuncImageURL(t *testing.T) {
 	// Success
 	sF := specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "imageURL", sF.imageURL)
+	assert.Equal(t, "imageURL", sF.ImageURL())
 }
 
 func TestSpecializationFileFuncURL(t *testing.T) {
 	// Success
 	sF := specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "uRL", sF.uRL)
+	assert.Equal(t, "uRL", sF.URL())
 }
 
 func TestSpecializationFileFuncClone(t *testing.T) {

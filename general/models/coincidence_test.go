@@ -14,7 +14,7 @@ func TestCoincidenceFuncId(t *testing.T) {
 func TestCoincidenceFuncHasMatched(t *testing.T) {
 	// Success
 	c := coincidence{hasMatched: false}
-	assert.Equal(t, "false", c.HasMatched())
+	assert.Equal(t, false, c.HasMatched())
 }
 
 func TestCoincidenceFuncClone(t *testing.T) {

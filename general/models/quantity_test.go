@@ -14,7 +14,7 @@ func TestQuantityFuncId(t *testing.T) {
 func TestQuantityFuncNumber(t *testing.T) {
 	// Success
 	q := quantity{number: 1}
-	assert.Equal(t, "1", q.Number())
+	assert.Equal(t, 1, q.Number())
 }
 
 func TestQuantityFuncClone(t *testing.T) {

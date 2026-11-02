@@ -20,13 +20,13 @@ func TestGenderXRaceFileFuncName(t *testing.T) {
 func TestGenderXRaceFileFuncImageURL(t *testing.T) {
 	// Success
 	gXRF := genderXRaceFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "imageURL", gXRF.imageURL)
+	assert.Equal(t, "imageURL", gXRF.ImageURL())
 }
 
 func TestGenderXRaceFileFuncURL(t *testing.T) {
 	// Success
 	gXRF := genderXRaceFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
-	assert.Equal(t, "uRL", gXRF.uRL)
+	assert.Equal(t, "uRL", gXRF.URL())
 }
 
 func TestGenderXRaceFileFuncClone(t *testing.T) {

@@ -1079,7 +1079,7 @@ func TestEsXMLFuncToMaps(t *testing.T) {
 		t,
 		[]map[string]any{
 			{
-				"-ID":  1,
+				"-ID":  0,
 				"-t":   2,
 				"-utc": time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
 				"-L":   7,

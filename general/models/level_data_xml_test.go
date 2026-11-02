@@ -705,7 +705,98 @@ func TestLevelDataXMLFuncClone(t *testing.T) {
 		},
 	}
 	clonedLDXML := lDXML.Clone()
-	assert.True(t, lDXML == clonedLDXML)
+	assert.Equal(
+		t,
+		levelDataXML{
+			area:           "Ostagar1",
+			money:          11000,
+			currentHealth:  110,
+			maxHealth:      120,
+			currentStamina: 110,
+			maxStamina:     120,
+			level:          7,
+			xP:             1200,
+			talentListXML: talentListXML{
+				talsXML: &talsXML{
+					array: []TalXML{
+						talXML{id: 0},
+						talXML{id: 1},
+					},
+				},
+			},
+			skillListXML: skillListXML{
+				sksXML: &sksXML{
+					array: []SkXML{
+						skXML{id: 0},
+						skXML{id: 1},
+					},
+				},
+			},
+			statListXML: statListXML{
+				strengthXML:     strengthXML{base: 0, modifier: 1},
+				dexterityXML:    dexterityXML{base: 1, modifier: 2},
+				willpowerXML:    willpowerXML{base: 2, modifier: 3},
+				magicXML:        magicXML{base: 3, modifier: 4},
+				cunningXML:      cunningXML{base: 4, modifier: 5},
+				constitutionXML: constitutionXML{base: 5, modifier: 6},
+			},
+			equippedItemsXML: equippedItemsXML{
+				slotsXML: &slotsXML{
+					array: []SlotXML{
+						slotXML{index: 0, resRef: "resRef", stackSize: 1},
+						slotXML{index: 1, resRef: "resRef", stackSize: 1},
+					},
+				},
+			},
+		},
+		lDXML,
+	)
+	assert.Equal(
+		t,
+		levelDataXML{
+			area:           "Ostagar1",
+			money:          11000,
+			currentHealth:  110,
+			maxHealth:      120,
+			currentStamina: 110,
+			maxStamina:     120,
+			level:          7,
+			xP:             1200,
+			talentListXML: talentListXML{
+				talsXML: &talsXML{
+					array: []TalXML{
+						talXML{id: 0},
+						talXML{id: 1},
+					},
+				},
+			},
+			skillListXML: skillListXML{
+				sksXML: &sksXML{
+					array: []SkXML{
+						skXML{id: 0},
+						skXML{id: 1},
+					},
+				},
+			},
+			statListXML: statListXML{
+				strengthXML:     strengthXML{base: 0, modifier: 1},
+				dexterityXML:    dexterityXML{base: 1, modifier: 2},
+				willpowerXML:    willpowerXML{base: 2, modifier: 3},
+				magicXML:        magicXML{base: 3, modifier: 4},
+				cunningXML:      cunningXML{base: 4, modifier: 5},
+				constitutionXML: constitutionXML{base: 5, modifier: 6},
+			},
+			equippedItemsXML: equippedItemsXML{
+				slotsXML: &slotsXML{
+					array: []SlotXML{
+						slotXML{index: 0, resRef: "resRef", stackSize: 1},
+						slotXML{index: 1, resRef: "resRef", stackSize: 1},
+					},
+				},
+			},
+		},
+		clonedLDXML,
+	)
 }
 
 func TestLevelDataXMLFuncToMap(t *testing.T) {
