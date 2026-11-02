@@ -45,6 +45,7 @@ tasks:
     cmds:
       - go test -coverprofile=coverage.out ./...
       - go tool cover -html=coverage.out 
+      - rm -f ./coverage.out
   website:go:download:
     dir: "{{.website_directory}}"
     cmds:
