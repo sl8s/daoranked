@@ -9,15 +9,15 @@ func TestClassesFileFuncModels(t *testing.T) {
 	// Success
 	csF := &classesFile{
 		array: []ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 	}
 	assert.Equal(
 		t,
 		[]ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 		csF.Models(),
 	)
@@ -27,19 +27,19 @@ func TestClassesFileFuncSetModels(t *testing.T) {
 	// Success
 	csF := &classesFile{
 		array: []ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 	}
 	csF.SetModels([]ClassFile{
-		classFile{id: "id2", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		classFile{id: "id3", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+		classFile{classId: "classId2", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+		classFile{classId: "classId3", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 	})
 	assert.Equal(
 		t,
 		[]ClassFile{
-			classFile{id: "id2", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id3", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId2", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId3", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 		csF.array,
 	)
@@ -49,20 +49,20 @@ func TestClassesFileFuncClone(t *testing.T) {
 	// Success
 	csF := &classesFile{
 		array: []ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 	}
 	clonedCsF := csF.Clone().(*classesFile)
-	csF.array = append(csF.array, classFile{id: "id2", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"})
-	clonedCsF.array[1] = classFile{id: "id3", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	csF.array = append(csF.array, classFile{classId: "classId2", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"})
+	clonedCsF.array[1] = classFile{classId: "classId3", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"}
 	assert.Equal(
 		t,
 		&classesFile{
 			array: []ClassFile{
-				classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				classFile{id: "id2", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId2", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		csF,
@@ -71,8 +71,8 @@ func TestClassesFileFuncClone(t *testing.T) {
 		t,
 		&classesFile{
 			array: []ClassFile{
-				classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				classFile{id: "id3", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId3", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		clonedCsF,
@@ -83,23 +83,23 @@ func TestClassesFileFuncToMaps(t *testing.T) {
 	// Success
 	csF := &classesFile{
 		array: []ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 	}
 	assert.Equal(
 		t,
 		[]map[string]any{
 			{
-				"id":        "id0",
-				"race_id":   "raceId",
+				"class_id":  "classId0",
+				"race_id":   "raceId2",
 				"name":      "name",
 				"image_url": "imageURL",
 				"url":       "uRL",
 			},
 			{
-				"id":        "id1",
-				"race_id":   "raceId",
+				"class_id":  "classId1",
+				"race_id":   "raceId2",
 				"name":      "name",
 				"image_url": "imageURL",
 				"url":       "uRL",
@@ -113,16 +113,16 @@ func TestClassesFileFuncNewClassesFile(t *testing.T) {
 	// Success
 	nCsF := NewClassesFile(
 		[]ClassFile{
-			classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		},
 	)
 	assert.Equal(
 		t,
 		&classesFile{
 			array: []ClassFile{
-				classFile{id: "id0", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				classFile{id: "id1", raceId: "raceId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		nCsF,

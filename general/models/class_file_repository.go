@@ -18,7 +18,7 @@ func (cFR *classFileRepository) Dispose() {
 
 func (cFR *classFileRepository) FromMap(m map[string]any) ClassFile {
 	return classFile{
-		id:       smvgo.GetSafeValue[string](m, "id", ""),
+		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
 		raceId:   smvgo.GetSafeValue[string](m, "race_id", ""),
 		name:     smvgo.GetSafeValue[string](m, "name", ""),
 		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),

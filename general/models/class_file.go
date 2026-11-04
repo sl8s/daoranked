@@ -1,11 +1,13 @@
 package models
 
 import (
+	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type ClassFile interface {
 	smvgo.IModel
+	ClassId() string
 	RaceId() string
 	Name() string
 	ImageURL() string
@@ -14,7 +16,7 @@ type ClassFile interface {
 }
 
 type classFile struct {
-	id       string
+	classId  string
 	raceId   string
 	name     string
 	imageURL string
@@ -22,7 +24,11 @@ type classFile struct {
 }
 
 func (cF classFile) Id() string {
-	return cF.id
+	return fmt.Sprintf("%s_%s", cF.classId, cF.raceId)
+}
+
+func (cF classFile) ClassId() string {
+	return cF.classId
 }
 
 func (cF classFile) RaceId() string {
@@ -43,7 +49,7 @@ func (cF classFile) URL() string {
 
 func (cF classFile) Clone() smvgo.IModel {
 	return classFile{
-		id:       cF.id,
+		classId:  cF.classId,
 		raceId:   cF.raceId,
 		name:     cF.name,
 		imageURL: cF.imageURL,
@@ -53,7 +59,7 @@ func (cF classFile) Clone() smvgo.IModel {
 
 func (cF classFile) ToMap() map[string]any {
 	return map[string]any{
-		"id":        cF.id,
+		"class_id":  cF.classId,
 		"race_id":   cF.raceId,
 		"name":      cF.name,
 		"image_url": cF.imageURL,
@@ -64,9 +70,9 @@ func (cF classFile) ToMap() map[string]any {
 func (cF classFile) final() {
 }
 
-func NewClassFile(id string, raceId string, name string, imageURL string, uRL string) ClassFile {
+func NewClassFile(classId string, raceId string, name string, imageURL string, uRL string) ClassFile {
 	return classFile{
-		id:       id,
+		classId:  classId,
 		raceId:   raceId,
 		name:     name,
 		imageURL: imageURL,
