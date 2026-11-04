@@ -1,0 +1,58 @@
+[
+  {
+    "class_id": "4022",
+	"race_id": "1",
+    "name": "Warrior",
+	"image_url": "./assets/warrior.png",
+	"url": "https://dragonage.fandom.com/wiki/Warrior_(Origins)"
+  },
+  {
+    "class_id": "4023",
+	"race_id": "1",
+    "name": "Mage",
+	"image_url": "./assets/mage.png",
+	"url": "https://dragonage.fandom.com/wiki/Mage_(Origins)"
+  },
+  {
+    "class_id": "4020",
+	"race_id": "1",
+    "name": "Rogue",
+	"image_url": "./assets/rogue.png",
+	"url": "https://dragonage.fandom.com/wiki/Rogue_(Origins)"
+  },
+  {
+    "class_id": "4022",
+	"race_id": "2",
+    "name": "Warrior",
+	"image_url": "./assets/warrior.png",
+	"url": "https://dragonage.fandom.com/wiki/Warrior_(Origins)"
+  },
+  {
+    "class_id": "4023",
+	"race_id": "2",
+    "name": "Mage",
+	"image_url": "./assets/mage.png",
+	"url": "https://dragonage.fandom.com/wiki/Mage_(Origins)"
+  },
+  {
+    "class_id": "4020",
+	"race_id": "2",
+    "name": "Rogue",
+	"image_url": "./assets/rogue.png",
+	"url": "https://dragonage.fandom.com/wiki/Rogue_(Origins)"
+  },
+  {
+    "class_id": "4022",
+	"race_id": "3",
+    "name": "Warrior",
+	"image_url": "./assets/warrior.png",
+	"url": "https://dragonage.fandom.com/wiki/Warrior_(Origins)"
+  },
+  {
+    "class_id": "4020",
+	"race_id": "3",
+    "name": "Rogue",
+	"image_url": "./assets/rogue.png",
+	"url": "https://dragonage.fandom.com/wiki/Rogue_(Origins)"
+  }
+]

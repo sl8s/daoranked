@@ -1,0 +1,194 @@
+[
+  {
+    "id": "100110",
+    "name": "Combat Tactics",
+	"image_url": "./assets/combat_tactics.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Tactics#Tiers"
+  },
+  {
+    "id": "100111",
+    "name": "Improved Combat Tactics",
+	"image_url": "./assets/combat_tactics_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Tactics#Tiers"
+  },
+  {
+    "id": "100112",
+    "name": "Expert Combat Tactics",
+	"image_url": "./assets/combat_tactics_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Tactics#Tiers"
+  },
+  {
+    "id": "100113",
+    "name": "Master Combat Tactics",
+	"image_url": "./assets/combat_tactics_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Tactics#Tiers"
+  },
+  {
+    "id": "100100",
+    "name": "Combat Training",
+	"image_url": "./assets/combat_training.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Training#Tiers"
+  },
+  {
+    "id": "100101",
+    "name": "Improved Combat Training",
+	"image_url": "./assets/combat_training_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Training#Tiers"
+  },
+  {
+    "id": "100102",
+    "name": "Expert Combat Training",
+	"image_url": "./assets/combat_training_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Training#Tiers"
+  },
+  {
+    "id": "100103",
+    "name": "Master Combat Training",
+	"image_url": "./assets/combat_training_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Combat_Training#Tiers"
+  },
+  {
+    "id": "100071",
+    "name": "Poison-Making",
+	"image_url": "./assets/poison_making.png",
+	"url": "https://dragonage.fandom.com/wiki/Poison-Making#Tiers"
+  },
+  {
+    "id": "100072",
+    "name": "Improved Poison-Making",
+	"image_url": "./assets/poison_making_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Poison-Making#Tiers"
+  },
+  {
+    "id": "100073",
+    "name": "Expert Poison-Making",
+	"image_url": "./assets/poison_making_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Poison-Making#Tiers"
+  },
+  {
+    "id": "100074",
+    "name": "Master Poison-Making",
+	"image_url": "./assets/poison_making_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Poison-Making#Tiers"
+  },
+  {
+    "id": "100061",
+    "name": "Herbalism",
+	"image_url": "./assets/herbalism.png",
+	"url": "https://dragonage.fandom.com/wiki/Herbalism#Tiers"
+  },
+  {
+    "id": "100062",
+    "name": "Improved Herbalism",
+	"image_url": "./assets/herbalism_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Herbalism#Tiers"
+  },
+  {
+    "id": "100063",
+    "name": "Expert Herbalism",
+	"image_url": "./assets/herbalism_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Herbalism#Tiers"
+  },
+  {
+    "id": "100064",
+    "name": "Master Herbalism",
+	"image_url": "./assets/herbalism_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Herbalism#Tiers"
+  },
+  {
+    "id": "100051",
+    "name": "Survival",
+	"image_url": "./assets/survival.png",
+	"url": "https://dragonage.fandom.com/wiki/Survival#Tiers"
+  },
+  {
+    "id": "100052",
+    "name": "Improved Survival",
+	"image_url": "./assets/survival_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Survival#Tiers"
+  },
+  {
+    "id": "100053",
+    "name": "Expert Survival",
+	"image_url": "./assets/survival_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Survival#Tiers"
+  },
+  {
+    "id": "100054",
+    "name": "Master Survival",
+	"image_url": "./assets/survival_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Survival#Tiers"
+  },
+  {
+    "id": "100041",
+    "name": "Trap-Making",
+	"image_url": "./assets/trap_making.png",
+	"url": "https://dragonage.fandom.com/wiki/Trap-Making#Tiers"
+  },
+  {
+    "id": "100042",
+    "name": "Improved Trap-Making",
+	"image_url": "./assets/trap_making_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Trap-Making#Tiers"
+  },
+  {
+    "id": "100043",
+    "name": "Expert Trap-Making",
+	"image_url": "./assets/trap_making_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Trap-Making#Tiers"
+  },
+  {
+    "id": "100044",
+    "name": "Master Trap-Making",
+	"image_url": "./assets/trap_making_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Trap-Making#Tiers"
+  },
+  {
+    "id": "100021",
+    "name": "Stealing",
+	"image_url": "./assets/stealing.png",
+	"url": "https://dragonage.fandom.com/wiki/Stealing#Tiers"
+  },
+  {
+    "id": "100022",
+    "name": "Improved Stealing",
+	"image_url": "./assets/stealing_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Stealing#Tiers"
+  },
+  {
+    "id": "100023",
+    "name": "Expert Stealing",
+	"image_url": "./assets/stealing_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Stealing#Tiers"
+  },
+  {
+    "id": "100024",
+    "name": "Master Stealing",
+	"image_url": "./assets/stealing_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Stealing#Tiers"
+  },
+  {
+    "id": "100011",
+    "name": "Coercion",
+	"image_url": "./assets/persuade.png",
+	"url": "https://dragonage.fandom.com/wiki/Coercion#Tiers"
+  },
+  {
+    "id": "100012",
+    "name": "Improved Coercion",
+	"image_url": "./assets/persuade_2.png",
+	"url": "https://dragonage.fandom.com/wiki/Coercion#Tiers"
+  },
+  {
+    "id": "100013",
+    "name": "Expert Coercion",
+	"image_url": "./assets/persuade_3.png",
+	"url": "https://dragonage.fandom.com/wiki/Coercion#Tiers"
+  },
+  {
+    "id": "100014",
+    "name": "Master Coercion",
+	"image_url": "./assets/persuade_4.png",
+	"url": "https://dragonage.fandom.com/wiki/Coercion#Tiers"
+  }
+]

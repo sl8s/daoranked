@@ -1,0 +1,86 @@
+[
+  {
+    "id": "4021",
+	"class_id": "4022",
+    "name": "Templar",
+	"image_url": "./assets/templar.png",
+	"url": "https://dragonage.fandom.com/wiki/Templar_(Origins)"
+  },
+  {
+    "id": "4019",
+	"class_id": "4022",
+    "name": "Reaver",
+	"image_url": "./assets/reaver.png",
+	"url": "https://dragonage.fandom.com/wiki/Reaver_(Origins)"
+  },
+  {
+    "id": "4016",
+	"class_id": "4022",
+    "name": "Berserker",
+	"image_url": "./assets/berserk.png",
+	"url": "https://dragonage.fandom.com/wiki/Berserker_(Origins)"
+  },
+  {
+    "id": "4013",
+	"class_id": "4022",
+    "name": "Champion",
+	"image_url": "./assets/champion.png",
+	"url": "https://dragonage.fandom.com/wiki/Champion_(Origins)"
+  },
+  {
+    "id": "4014",
+	"class_id": "4020",
+    "name": "Assassin",
+	"image_url": "./assets/assassin.png",
+	"url": "https://dragonage.fandom.com/wiki/Assassin_(Origins)"
+  },
+  {
+    "id": "4015",
+	"class_id": "4020",
+    "name": "Bard",
+	"image_url": "./assets/bard.png",
+	"url": "https://dragonage.fandom.com/wiki/Bard"
+  },
+  {
+    "id": "4029",
+	"class_id": "4020",
+    "name": "Ranger",
+	"image_url": "./assets/ranger.png",
+	"url": "https://dragonage.fandom.com/wiki/Ranger"
+  },
+  {
+    "id": "4030",
+	"class_id": "4020",
+    "name": "Duelist",
+	"image_url": "./assets/duelist.png",
+	"url": "https://dragonage.fandom.com/wiki/Duelist_(Origins)"
+  },
+  {
+    "id": "4012",
+	"class_id": "4023",
+    "name": "Arcane Warrior",
+	"image_url": "./assets/arcane_warrior.png",
+	"url": "https://dragonage.fandom.com/wiki/Arcane_Warrior"
+  },
+  {
+    "id": "4017",
+	"class_id": "4023",
+    "name": "Blood Mage",
+	"image_url": "./assets/blood_mage.png",
+	"url": "https://dragonage.fandom.com/wiki/Blood_Mage_(Origins)"
+  },
+  {
+    "id": "4018",
+	"class_id": "4023",
+    "name": "Shapeshifter",
+	"image_url": "./assets/shapeshifter.png",
+	"url": "https://dragonage.fandom.com/wiki/Shapeshifter"
+  },
+  {
+    "id": "4025",
+	"class_id": "4023",
+    "name": "Spirit Healer",
+	"image_url": "./assets/spirit_healer.png",
+	"url": "https://dragonage.fandom.com/wiki/Spirit_Healer_(Origins)"
+  }
+]

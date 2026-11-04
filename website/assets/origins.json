@@ -1,0 +1,98 @@
+[
+  {
+    "origin_id": "1",
+	"race_id": "2",
+	"class_id": "4022",
+    "name": "Dalish Elf",
+	"image_url": "./assets/dalish_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dalish_Elf"
+  },
+  {
+    "origin_id": "1",
+	"race_id": "2",
+	"class_id": "4020",
+    "name": "Dalish Elf",
+	"image_url": "./assets/dalish_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dalish_Elf"
+  },
+  {
+    "origin_id": "2",
+	"race_id": "3",
+	"class_id": "4022",
+    "name": "Dwarf Commoner",
+	"image_url": "./assets/dwarf_commoner.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dwarf_Commoner"
+  },
+  {
+    "origin_id": "2",
+	"race_id": "3",
+	"class_id": "4020",
+    "name": "Dwarf Commoner",
+	"image_url": "./assets/dwarf_commoner.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dwarf_Commoner"
+  },
+  {
+    "origin_id": "3",
+	"race_id": "2",
+	"class_id": "4022",
+    "name": "City Elf",
+	"image_url": "./assets/city_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#City_Elf"
+  },
+  {
+    "origin_id": "3",
+	"race_id": "2",
+	"class_id": "4020",
+    "name": "City Elf",
+	"image_url": "./assets/city_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#City_Elf"
+  },
+  {
+    "origin_id": "4",
+	"race_id": "1",
+	"class_id": "4023",
+    "name": "Circle Mage",
+	"image_url": "./assets/circle_mage.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Magi"
+  },
+  {
+    "origin_id": "4",
+	"race_id": "2",
+	"class_id": "4023",
+    "name": "Circle Mage",
+	"image_url": "./assets/circle_mage.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Magi"
+  },
+  {
+    "origin_id": "5",
+	"race_id": "1",
+	"class_id": "4022",
+    "name": "Human Noble",
+	"image_url": "./assets/human_noble.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Human_Noble"
+  },
+  {
+    "origin_id": "5",
+	"race_id": "1",
+	"class_id": "4020",
+    "name": "Human Noble",
+	"image_url": "./assets/human_noble.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Human_Noble"
+  },
+  {
+    "origin_id": "6",
+	"race_id": "3",
+	"class_id": "4022",
+    "name": "Dwarf Noble",
+	"image_url": "./assets/dwarf_noble.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dwarf_Noble"
+  },
+  {
+    "origin_id": "6",
+	"race_id": "3",
+	"class_id": "4020",
+    "name": "Dwarf Noble",
+	"image_url": "./assets/dwarf_noble.png",
+	"url": "https://dragonage.fandom.com/wiki/Origins#Dwarf_Noble"
+  }
+]

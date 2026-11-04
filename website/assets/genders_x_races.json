@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1_1",
+    "name": "Male-Human",
+	"image_url": "./assets/male_human.png",
+	"url": "https://dragonage.fandom.com/wiki/Human"
+  },
+  {
+    "id": "1_2",
+    "name": "Male-Elf",
+	"image_url": "./assets/male_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Elf"
+  },
+  {
+    "id": "1_3",
+    "name": "Male-Dwarf",
+	"image_url": "./assets/male_dwarf.png",
+	"url": "https://dragonage.fandom.com/wiki/Dwarf"
+  },
+  {
+    "id": "2_1",
+    "name": "Female-Human",
+	"image_url": "./assets/female_human.png",
+	"url": "https://dragonage.fandom.com/wiki/Human"
+  },
+  {
+    "id": "2_2",
+    "name": "Female-Elf",
+	"image_url": "./assets/female_elf.png",
+	"url": "https://dragonage.fandom.com/wiki/Elf"
+  },
+  {
+    "id": "2_3",
+    "name": "Female-Dwarf",
+	"image_url": "./assets/female_dwarf.png",
+	"url": "https://dragonage.fandom.com/wiki/Dwarf"
+  }
+]
