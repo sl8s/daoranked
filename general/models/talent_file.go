@@ -6,6 +6,7 @@ import (
 
 type TalentFile interface {
 	smvgo.IModel
+	ClassId() string
 	Name() string
 	ImageURL() string
 	URL() string
@@ -14,6 +15,7 @@ type TalentFile interface {
 
 type talentFile struct {
 	id       string
+	classId  string
 	name     string
 	imageURL string
 	uRL      string
@@ -21,6 +23,10 @@ type talentFile struct {
 
 func (tF talentFile) Id() string {
 	return tF.id
+}
+
+func (tF talentFile) ClassId() string {
+	return tF.classId
 }
 
 func (tF talentFile) Name() string {
@@ -38,6 +44,7 @@ func (tF talentFile) URL() string {
 func (tF talentFile) Clone() smvgo.IModel {
 	return talentFile{
 		id:       tF.id,
+		classId:  tF.classId,
 		name:     tF.name,
 		imageURL: tF.imageURL,
 		uRL:      tF.uRL,
@@ -47,6 +54,7 @@ func (tF talentFile) Clone() smvgo.IModel {
 func (tF talentFile) ToMap() map[string]any {
 	return map[string]any{
 		"id":        tF.id,
+		"class_id":  tF.classId,
 		"name":      tF.name,
 		"image_url": tF.imageURL,
 		"url":       tF.uRL,
@@ -56,9 +64,10 @@ func (tF talentFile) ToMap() map[string]any {
 func (tF talentFile) final() {
 }
 
-func NewTalentFile(id string, name string, imageURL string, uRL string) TalentFile {
+func NewTalentFile(id string, classId string, name string, imageURL string, uRL string) TalentFile {
 	return talentFile{
 		id:       id,
+		classId:  classId,
 		name:     name,
 		imageURL: imageURL,
 		uRL:      uRL,
