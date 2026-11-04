@@ -18,7 +18,7 @@ func (oFR *originFileRepository) Dispose() {
 
 func (oFR *originFileRepository) FromMap(m map[string]any) OriginFile {
 	return originFile{
-		id:       smvgo.GetSafeValue[string](m, "id", ""),
+		originId: smvgo.GetSafeValue[string](m, "origin_id", ""),
 		raceId:   smvgo.GetSafeValue[string](m, "race_id", ""),
 		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
 		name:     smvgo.GetSafeValue[string](m, "name", ""),

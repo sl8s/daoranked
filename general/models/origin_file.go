@@ -1,11 +1,13 @@
 package models
 
 import (
+	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type OriginFile interface {
 	smvgo.IModel
+	OriginId() string
 	RaceId() string
 	ClassId() string
 	Name() string
@@ -15,7 +17,7 @@ type OriginFile interface {
 }
 
 type originFile struct {
-	id       string
+	originId string
 	raceId   string
 	classId  string
 	name     string
@@ -24,7 +26,11 @@ type originFile struct {
 }
 
 func (oF originFile) Id() string {
-	return oF.id
+	return fmt.Sprintf("%s_%s_%s", oF.originId, oF.raceId, oF.classId)
+}
+
+func (oF originFile) OriginId() string {
+	return oF.originId
 }
 
 func (oF originFile) RaceId() string {
@@ -49,7 +55,7 @@ func (oF originFile) URL() string {
 
 func (oF originFile) Clone() smvgo.IModel {
 	return originFile{
-		id:       oF.id,
+		originId: oF.originId,
 		raceId:   oF.raceId,
 		classId:  oF.classId,
 		name:     oF.name,
@@ -60,7 +66,7 @@ func (oF originFile) Clone() smvgo.IModel {
 
 func (oF originFile) ToMap() map[string]any {
 	return map[string]any{
-		"id":        oF.id,
+		"origin_id": oF.originId,
 		"race_id":   oF.raceId,
 		"class_id":  oF.classId,
 		"name":      oF.name,
@@ -72,9 +78,9 @@ func (oF originFile) ToMap() map[string]any {
 func (oF originFile) final() {
 }
 
-func NewOriginFile(id string, raceId string, classId string, name string, imageURL string, uRL string) OriginFile {
+func NewOriginFile(originId string, raceId string, classId string, name string, imageURL string, uRL string) OriginFile {
 	return originFile{
-		id:       id,
+		originId: originId,
 		raceId:   raceId,
 		classId:  classId,
 		name:     name,
