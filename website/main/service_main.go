@@ -139,6 +139,15 @@ func mainServiceFuncWriteJSONsAndReadJSONs(service gservices.IService, filename 
 	log.Printf("Success: %v", jsons)
 }
 
+func mainServiceFuncReadJSONs(service gservices.IService, filename string) {
+	jsons, errorRJs := service.ReadJSONs("mainServiceFuncReadJSONs", filename)
+	if errorRJs != nil {
+		log.Printf("Error: %v", errorRJs)
+		return
+	}
+	log.Printf("Success: %v", jsons)
+}
+
 func mainServiceFuncReadXML(service gservices.IService, filename string) {
 	xml, errorRX := service.ReadXML("mainServiceFuncReadXML", filename)
 	if errorRX != nil {
@@ -334,6 +343,7 @@ func main() {
 			{"cat": "meow2", "number": 12122},
 		},
 	)
+	mainServiceFuncReadJSONs(instance, "./assets/qw.json")
 	mainServiceFuncReadXML(instance, "./assets/disk_descriptor.xml")
 	mockReaderSecond := strings.NewReader("<?xml version=\"1.0\" encoding=\"UTF-8\" ?><Config Status=\"ok\"><Version>1.0</Version></Config>")
 	mainServiceFuncReadXMLFromReader(instance, mockReaderSecond)
