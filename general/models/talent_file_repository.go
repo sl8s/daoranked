@@ -20,6 +20,7 @@ func (tFR *talentFileRepository) FromMap(m map[string]any) TalentFile {
 	return talentFile{
 		id:       smvgo.GetSafeValue[string](m, "id", ""),
 		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
+		parent:   smvgo.GetSafeValue[string](m, "parent", ""),
 		name:     smvgo.GetSafeValue[string](m, "name", ""),
 		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),
 		uRL:      smvgo.GetSafeValue[string](m, "url", ""),

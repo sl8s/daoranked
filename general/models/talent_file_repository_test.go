@@ -11,12 +11,13 @@ func TestTalentFileRepositoryFuncFromMap(t *testing.T) {
 	tF := tFR.FromMap(map[string]any{
 		"id":        "id1",
 		"class_id":  "classId",
+		"parent":    "parent",
 		"name":      "name",
 		"image_url": "imageURL",
 		"url":       "uRL",
 	})
 	assert.Equal(t,
-		talentFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+		talentFile{id: "id1", classId: "classId", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		tF,
 	)
 }
@@ -28,6 +29,7 @@ func TestTalentFileRepositoryFuncFromMaps(t *testing.T) {
 		{
 			"id":        "id0",
 			"class_id":  "classId",
+			"parent":    "parent",
 			"name":      "name",
 			"image_url": "imageURL",
 			"url":       "uRL",
@@ -35,6 +37,7 @@ func TestTalentFileRepositoryFuncFromMaps(t *testing.T) {
 		{
 			"id":        "id1",
 			"class_id":  "classId",
+			"parent":    "parent",
 			"name":      "name",
 			"image_url": "imageURL",
 			"url":       "uRL",
@@ -44,8 +47,8 @@ func TestTalentFileRepositoryFuncFromMaps(t *testing.T) {
 		t,
 		&talentsFile{
 			array: []TalentFile{
-				talentFile{id: "id0", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				talentFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				talentFile{id: "id0", classId: "classId", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				talentFile{id: "id1", classId: "classId", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		tsF,
