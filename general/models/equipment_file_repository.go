@@ -18,10 +18,10 @@ func (eFR *equipmentFileRepository) Dispose() {
 
 func (eFR *equipmentFileRepository) FromMap(m map[string]any) EquipmentFile {
 	return equipmentFile{
-		id:       smvgo.GetSafeValue[string](m, "id", ""),
-		name:     smvgo.GetSafeValue[string](m, "name", ""),
-		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),
-		uRL:      smvgo.GetSafeValue[string](m, "url", ""),
+		referenceId: smvgo.GetSafeValue[string](m, "reference_id", ""),
+		name:        smvgo.GetSafeValue[string](m, "name", ""),
+		imageURL:    smvgo.GetSafeValue[string](m, "image_url", ""),
+		uRL:         smvgo.GetSafeValue[string](m, "url", ""),
 	}
 }
 
