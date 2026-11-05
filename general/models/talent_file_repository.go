@@ -18,7 +18,7 @@ func (tFR *talentFileRepository) Dispose() {
 
 func (tFR *talentFileRepository) FromMap(m map[string]any) TalentFile {
 	return talentFile{
-		id:       smvgo.GetSafeValue[string](m, "id", ""),
+		talentId: smvgo.GetSafeValue[string](m, "talent_id", ""),
 		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
 		parent:   smvgo.GetSafeValue[string](m, "parent", ""),
 		name:     smvgo.GetSafeValue[string](m, "name", ""),

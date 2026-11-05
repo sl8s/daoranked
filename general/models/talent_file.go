@@ -1,11 +1,13 @@
 package models
 
 import (
+	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type TalentFile interface {
 	smvgo.IModel
+	TalentId() string
 	ClassId() string
 	Parent() string
 	Name() string
@@ -15,7 +17,7 @@ type TalentFile interface {
 }
 
 type talentFile struct {
-	id       string
+	talentId string
 	classId  string
 	parent   string
 	name     string
@@ -24,7 +26,11 @@ type talentFile struct {
 }
 
 func (tF talentFile) Id() string {
-	return tF.id
+	return fmt.Sprintf("%s_%s", tF.talentId, tF.classId)
+}
+
+func (tF talentFile) TalentId() string {
+	return tF.talentId
 }
 
 func (tF talentFile) ClassId() string {
@@ -49,7 +55,7 @@ func (tF talentFile) URL() string {
 
 func (tF talentFile) Clone() smvgo.IModel {
 	return talentFile{
-		id:       tF.id,
+		talentId: tF.talentId,
 		classId:  tF.classId,
 		parent:   tF.parent,
 		name:     tF.name,
@@ -60,7 +66,7 @@ func (tF talentFile) Clone() smvgo.IModel {
 
 func (tF talentFile) ToMap() map[string]any {
 	return map[string]any{
-		"id":        tF.id,
+		"talent_id": tF.talentId,
 		"class_id":  tF.classId,
 		"parent":    tF.parent,
 		"name":      tF.name,
@@ -72,9 +78,9 @@ func (tF talentFile) ToMap() map[string]any {
 func (tF talentFile) final() {
 }
 
-func NewTalentFile(id string, classId string, parent string, name string, imageURL string, uRL string) TalentFile {
+func NewTalentFile(talentId string, classId string, parent string, name string, imageURL string, uRL string) TalentFile {
 	return talentFile{
-		id:       id,
+		talentId: talentId,
 		classId:  classId,
 		parent:   parent,
 		name:     name,
