@@ -31,7 +31,7 @@ func TestSkillFileFuncURL(t *testing.T) {
 
 func TestSkillFileFuncClone(t *testing.T) {
 	// Success
-	sF := talentFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
+	sF := skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"}
 	clonedSF := sF.Clone()
 	assert.True(t, sF == clonedSF)
 }
