@@ -1,0 +1,25 @@
+name: gmail_keepalive_app_write
+run-name: ${{ github.actor }}
+on:
+  schedule:
+    - cron: "0 0 */3 * *"
+  workflow_dispatch:
+env:
+  gmail_sender: ${{ secrets.GMAIL_SENDER }}
+  gmail_app_password: ${{ secrets.GMAIL_APP_PASSWORD }}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dawidd6/action-send-mail@v24
+        with:
+            server_address: smtp.gmail.com
+            server_port: 465
+            secure: true
+            username: ${{ env.gmail_sender }}
+            password: ${{ env.gmail_app_password }}
+            subject: (${{github.repository}}) Keepalive Appwrite
+            to: ${{ env.gmail_sender }}
+            from: ${{ env.gmail_sender }}
+            body: ${{github.repository}}: Check keepalive Appwrite
