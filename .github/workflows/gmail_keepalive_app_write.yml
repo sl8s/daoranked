@@ -22,4 +22,4 @@ jobs:
             subject: (${{github.repository}}) Keepalive Appwrite
             to: ${{ env.gmail_sender }}
             from: ${{ env.gmail_sender }}
-            body: ${{github.repository}}: Check keepalive Appwrite
+            body: "${{github.repository}}: Check keepalive Appwrite"
