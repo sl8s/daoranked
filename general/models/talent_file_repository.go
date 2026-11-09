@@ -18,12 +18,15 @@ func (tFR *talentFileRepository) Dispose() {
 
 func (tFR *talentFileRepository) FromMap(m map[string]any) TalentFile {
 	return talentFile{
-		talentId: smvgo.GetSafeValue[string](m, "talent_id", ""),
-		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
-		parent:   smvgo.GetSafeValue[string](m, "parent", ""),
-		name:     smvgo.GetSafeValue[string](m, "name", ""),
-		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),
-		uRL:      smvgo.GetSafeValue[string](m, "url", ""),
+		talentId:      smvgo.GetSafeValue[string](m, "talent_id", ""),
+		classId:       smvgo.GetSafeValue[string](m, "class_id", ""),
+		skillId:       smvgo.GetSafeValue[string](m, "skill_id", ""),
+		requiredLevel: smvgo.GetSafeValue[int](m, "required_level", -1),
+		requiredStats: smvgo.GetSafeValue[string](m, "required_stats", ""),
+		parent:        smvgo.GetSafeValue[string](m, "parent", ""),
+		name:          smvgo.GetSafeValue[string](m, "name", ""),
+		imageURL:      smvgo.GetSafeValue[string](m, "image_url", ""),
+		uRL:           smvgo.GetSafeValue[string](m, "url", ""),
 	}
 }
 

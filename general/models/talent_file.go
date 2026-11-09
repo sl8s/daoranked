@@ -9,6 +9,9 @@ type TalentFile interface {
 	smvgo.IModel
 	TalentId() string
 	ClassId() string
+	SkillId() string
+	RequiredLevel() int
+	RequiredStats() string
 	Parent() string
 	Name() string
 	ImageURL() string
@@ -17,12 +20,15 @@ type TalentFile interface {
 }
 
 type talentFile struct {
-	talentId string
-	classId  string
-	parent   string
-	name     string
-	imageURL string
-	uRL      string
+	talentId      string
+	classId       string
+	skillId       string
+	requiredLevel int
+	requiredStats string
+	parent        string
+	name          string
+	imageURL      string
+	uRL           string
 }
 
 func (tF talentFile) Id() string {
@@ -35,6 +41,18 @@ func (tF talentFile) TalentId() string {
 
 func (tF talentFile) ClassId() string {
 	return tF.classId
+}
+
+func (tF talentFile) SkillId() string {
+	return tF.skillId
+}
+
+func (tF talentFile) RequiredLevel() int {
+	return tF.requiredLevel
+}
+
+func (tF talentFile) RequiredStats() string {
+	return tF.requiredStats
 }
 
 func (tF talentFile) Parent() string {
@@ -55,36 +73,45 @@ func (tF talentFile) URL() string {
 
 func (tF talentFile) Clone() smvgo.IModel {
 	return talentFile{
-		talentId: tF.talentId,
-		classId:  tF.classId,
-		parent:   tF.parent,
-		name:     tF.name,
-		imageURL: tF.imageURL,
-		uRL:      tF.uRL,
+		talentId:      tF.talentId,
+		classId:       tF.classId,
+		skillId:       tF.skillId,
+		requiredLevel: tF.requiredLevel,
+		requiredStats: tF.requiredStats,
+		parent:        tF.parent,
+		name:          tF.name,
+		imageURL:      tF.imageURL,
+		uRL:           tF.uRL,
 	}
 }
 
 func (tF talentFile) ToMap() map[string]any {
 	return map[string]any{
-		"talent_id": tF.talentId,
-		"class_id":  tF.classId,
-		"parent":    tF.parent,
-		"name":      tF.name,
-		"image_url": tF.imageURL,
-		"url":       tF.uRL,
+		"talent_id":      tF.talentId,
+		"class_id":       tF.classId,
+		"skill_id":       tF.skillId,
+		"required_level": tF.requiredLevel,
+		"required_stats": tF.requiredStats,
+		"parent":         tF.parent,
+		"name":           tF.name,
+		"image_url":      tF.imageURL,
+		"url":            tF.uRL,
 	}
 }
 
 func (tF talentFile) final() {
 }
 
-func NewTalentFile(talentId string, classId string, parent string, name string, imageURL string, uRL string) TalentFile {
+func NewTalentFile(talentId string, classId string, skillId string, requiredLevel int, requiredStats string, parent string, name string, imageURL string, uRL string) TalentFile {
 	return talentFile{
-		talentId: talentId,
-		classId:  classId,
-		parent:   parent,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
+		talentId:      talentId,
+		classId:       classId,
+		skillId:       skillId,
+		requiredLevel: requiredLevel,
+		requiredStats: requiredStats,
+		parent:        parent,
+		name:          name,
+		imageURL:      imageURL,
+		uRL:           uRL,
 	}
 }
