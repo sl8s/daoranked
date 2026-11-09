@@ -10,12 +10,13 @@ func TestSkillFileRepositoryFuncFromMap(t *testing.T) {
 	sFR := &skillFileRepository{}
 	sF := sFR.FromMap(map[string]any{
 		"id":        "id1",
+		"parent":    "parent",
 		"name":      "name",
 		"image_url": "imageURL",
 		"url":       "uRL",
 	})
 	assert.Equal(t,
-		skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
+		skillFile{id: "id1", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
 		sF,
 	)
 }
@@ -26,12 +27,14 @@ func TestSkillFileRepositoryFuncFromMaps(t *testing.T) {
 	ssF := sFR.FromMaps([]map[string]any{
 		{
 			"id":        "id0",
+			"parent":    "parent",
 			"name":      "name",
 			"image_url": "imageURL",
 			"url":       "uRL",
 		},
 		{
 			"id":        "id1",
+			"parent":    "parent",
 			"name":      "name",
 			"image_url": "imageURL",
 			"url":       "uRL",
@@ -41,8 +44,8 @@ func TestSkillFileRepositoryFuncFromMaps(t *testing.T) {
 		t,
 		&skillsFile{
 			array: []SkillFile{
-				skillFile{id: "id0", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				skillFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				skillFile{id: "id0", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
+				skillFile{id: "id1", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		ssF,

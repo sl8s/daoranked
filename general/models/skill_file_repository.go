@@ -19,6 +19,7 @@ func (sFR *skillFileRepository) Dispose() {
 func (sFR *skillFileRepository) FromMap(m map[string]any) SkillFile {
 	return skillFile{
 		id:       smvgo.GetSafeValue[string](m, "id", ""),
+		parent:   smvgo.GetSafeValue[string](m, "parent", ""),
 		name:     smvgo.GetSafeValue[string](m, "name", ""),
 		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),
 		uRL:      smvgo.GetSafeValue[string](m, "url", ""),
