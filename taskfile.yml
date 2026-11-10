@@ -92,3 +92,40 @@ tasks:
     dir: "{{.website_directory}}"
     cmds:
       - go run ./main/upload_files_main.go
+  website:go:app_write_api_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [APP_WRITE_TOKEN, APP_WRITE_URL, APP_WRITE_PROJECT_ID, APP_WRITE_BUCKET_ID]
+    cmds:
+      - go run ./main/app_write_api_main.go {{.APP_WRITE_TOKEN}} {{.APP_WRITE_URL}} {{.APP_WRITE_PROJECT_ID}} {{.APP_WRITE_BUCKET_ID}}
+  website:go:jwt_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [JWT_SECRET_KEY]
+    cmds:
+      - go run ./main/jwt_main.go {{.JWT_SECRET_KEY}}
+  website:go:cohere_api_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [COHERE_API_KEY]
+    cmds:
+      - go run ./main/cohere_api_main.go {{.COHERE_API_KEY}}
+  website:go:db_main:
+    dir: "{{.website_directory}}"
+    requires:
+      vars: [DB_URL, DB_POOL]
+    cmds:
+      - go run ./main/db_main.go {{.DB_URL}} {{.DB_POOL}}
+  website:go:jsonip_com_api_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/jsonip_com_api_main.go
+  website:go:generate_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/generate_main.go
+  website:go:files_main:
+    dir: "{{.website_directory}}"
+    cmds:
+      - go run ./main/files_main.go
+
