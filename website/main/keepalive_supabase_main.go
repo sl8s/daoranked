@@ -1,28 +1,13 @@
 package main
 
 import (
-	gservices "general/services"
 	"log"
 	"os"
 	"time"
 	"website/services"
 )
 
-func mainServiceFuncExecsAndExec(service gservices.IService, query string, argss [][]any, secondQuery string, args []any) {
-	errorExecs := service.Execs("mainServiceFuncExecsAndExec", query, argss)
-	if errorExecs != nil {
-		log.Printf("Error: %v", errorExecs)
-		return
-	}
-	log.Printf("Success: nil")
-	errorExec := service.Exec("mainServiceFuncExecsAndExec", secondQuery, args)
-	if errorExec != nil {
-		log.Printf("Error: %v", errorExec)
-		return
-	}
-	log.Printf("Success: nil")
-}
-
+// Success: 2
 func main() {
 	if len(os.Args) < 2 {
 		log.Println("Need: DB_URL, DB_POOL")
@@ -44,8 +29,8 @@ func main() {
 		log.Printf("Error: %v", errorInstance)
 		return
 	}
-	mainServiceFuncExecsAndExec(
-		instance,
+	errorExecs := instance.Execs(
+		"main", 
 		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
 		[][]any{
 			[]any{"test_id_1", time.Now().UTC(), "test_name_1"},
@@ -59,9 +44,22 @@ func main() {
 			[]any{"test_id_9", time.Now().UTC(), "test_name_9"},
 			[]any{"test_id_10", time.Now().UTC(), "test_name_10"},
 		},
+	)
+	if errorExecs != nil {
+		log.Printf("Error: %v", errorExecs)
+		return
+	}
+	log.Printf("Success: nil")
+	errorExec := instance.Exec(
+		"main", 
 		"DELETE FROM tests",
 		[]any{},
 	)
+	if errorExec != nil {
+		log.Printf("Error: %v", errorExec)
+		return
+	}
+	log.Printf("Success: nil")
 	errorDispose := services.DisposeToServiceForKeepaliveSupabaseMain()
 	if errorDispose != nil {
 		log.Printf("Error: %v", errorDispose)

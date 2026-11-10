@@ -107,6 +107,7 @@ func handleDeleteCookies(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
+// Success: 0
 func main() {
 	http.HandleFunc("/", page)
 	http.HandleFunc("/handle_status_cookies", handleStatusCookies)

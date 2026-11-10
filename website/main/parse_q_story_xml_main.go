@@ -5,6 +5,7 @@ import (
 	"website/services"
 )
 
+// Success: 0
 func main() {
 	errorITSFPQSXMLM := services.InitToServiceForParseQStoryXMLMain()
 	if errorITSFPQSXMLM != nil {

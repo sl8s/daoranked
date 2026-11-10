@@ -52,6 +52,7 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 	instance, errorIS := services.InstanceService()
 	if errorIS != nil {
 		log.Printf("Error: %v", errorIS)
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	mFileXML, errorRXMLFR := instance.ReadXMLFromReader("handleUpload", fileXML)
@@ -85,6 +86,7 @@ func init() {
 	}
 }
 
+// Success: 1
 func main() {
 	http.HandleFunc("/", page)
 	http.HandleFunc("/handle_upload", handleUpload)

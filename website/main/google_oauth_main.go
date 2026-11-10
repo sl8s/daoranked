@@ -170,6 +170,7 @@ func init() {
 	}
 }
 
+// Success: 5
 func main() {
 	if len(os.Args) < 3 {
 		log.Println("Need: GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK")
