@@ -2,7 +2,7 @@ name: gmail_keepalive_app_write
 run-name: ${{ github.actor }}
 on:
   schedule:
-    - cron: "0 0 */3 * *"
+    - cron: "0 8 */3 * *"
   workflow_dispatch:
 env:
   gmail_sender: ${{ secrets.GMAIL_SENDER }}
