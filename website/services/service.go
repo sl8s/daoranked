@@ -701,7 +701,7 @@ func InitToServiceForKeepaliveSupabaseMain(dBName string, dBURL string, strDBPoo
 	pool, errorAtoi := strconv.Atoi(strDBPool)
 	if errorAtoi != nil {
 		return smvgo.NewLocalError(
-			"InitToService",
+			"InitToServiceForKeepaliveSupabaseMain",
 			smvgo.DeveloperByEnumGuilty(),
 			"Pool is not a number",
 		)
@@ -713,6 +713,130 @@ func InitToServiceForKeepaliveSupabaseMain(dBName string, dBURL string, strDBPoo
 	instanceService = &service{
 		jWTSecretKey: "",
 		dB:           dB,
+		clientByReq:  nil,
+	}
+	return nil
+}
+
+func InitToServiceForAppWriteAPIMain() error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForAppWriteAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForAppWriteAPIMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           nil,
+		clientByReq:  req.C(),
+	}
+	return nil
+}
+
+func InitToServiceForJWTMain(jWTSecretKey string) error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForJWTMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForJWTMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: jWTSecretKey,
+		dB:           nil,
+		clientByReq:  nil,
+	}
+	return nil
+}
+
+func InitToServiceForCohereAPIMain() error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForCohereAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForCohereAPIMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           nil,
+		clientByReq:  req.C(),
+	}
+	return nil
+}
+
+func InitToServiceForDBMain(dBName string, dBURL string, strDBPool string) error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForDBMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForDBMain'",
+		)
+	}
+	pool, errorAtoi := strconv.Atoi(strDBPool)
+	if errorAtoi != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForDBMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"Pool is not a number",
+		)
+	}
+	dB := sqlx.MustOpen(dBName, dBURL)
+	dB.SetMaxOpenConns(pool)
+	dB.SetMaxIdleConns(pool)
+	dB.SetConnMaxLifetime(15 * time.Minute)
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           dB,
+		clientByReq:  nil,
+	}
+	return nil
+}
+
+func InitToServiceForJsonipComAPIMain() error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForJsonipComAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForJsonipComAPIMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           nil,
+		clientByReq:  req.C(),
+	}
+	return nil
+}
+
+func InitToServiceForGenerateMain() error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForGenerateMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForGenerateMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           nil,
+		clientByReq:  nil,
+	}
+	return nil
+}
+
+func InitToServiceForFilesMain() error {
+	if instanceService != nil {
+		return smvgo.NewLocalError(
+			"InitToServiceForFilesMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService != nil. Please not call func 'InitToServiceForFilesMain'",
+		)
+	}
+	instanceService = &service{
+		jWTSecretKey: "",
+		dB:           nil,
 		clientByReq:  nil,
 	}
 	return nil
@@ -752,6 +876,65 @@ func DisposeToServiceForKeepaliveSupabaseMain() error {
 		)
 	}
 	return instanceService.dB.Close()
+}
+
+func DisposeToServiceForAppWriteAPIMain() error {
+	if instanceService == nil {
+		return smvgo.NewLocalError(
+			"DisposeToServiceForAppWriteAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService == nil. Please call func 'InitToServiceForAppWriteAPIMain' before call func 'DisposeToServiceForAppWriteAPIMain'",
+		)
+	}
+	instanceService.clientByReq.CloseIdleConnections()
+	return nil
+}
+
+func DisposeToServiceForJWTMain() error {
+	if instanceService == nil {
+		return smvgo.NewLocalError(
+			"DisposeToServiceForJWTMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService == nil. Please call func 'InitToServiceForJWTMain' before call func 'DisposeToServiceForJWTMain'",
+		)
+	}
+	instanceService.jWTSecretKey = ""
+	return nil
+}
+
+func DisposeToServiceForCohereAPIMain() error {
+	if instanceService == nil {
+		return smvgo.NewLocalError(
+			"DisposeToServiceForCohereAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService == nil. Please call func 'InitToServiceForCohereAPIMain' before call func 'DisposeToServiceForCohereAPIMain'",
+		)
+	}
+	instanceService.clientByReq.CloseIdleConnections()
+	return nil
+}
+
+func DisposeToServiceForDBMain() error {
+	if instanceService == nil {
+		return smvgo.NewLocalError(
+			"DisposeToServiceForDBMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService == nil. Please call func 'InitToServiceForDBMain' before call func 'DisposeToServiceForDBMain'",
+		)
+	}
+	return instanceService.dB.Close()
+}
+
+func DisposeToServiceForJsonipComAPIMain() error {
+	if instanceService == nil {
+		return smvgo.NewLocalError(
+			"DisposeToServiceForJsonipComAPIMain",
+			smvgo.DeveloperByEnumGuilty(),
+			"instanceService == nil. Please call func 'InitToServiceForJsonipComAPIMain' before call func 'DisposeToServiceForJsonipComAPIMain'",
+		)
+	}
+	instanceService.clientByReq.CloseIdleConnections()
+	return nil
 }
 
 func InstanceService() (services.IService, error) {
