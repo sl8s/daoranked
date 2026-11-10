@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type CunningXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type cunningXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (cXML cunningXML) Id() string {
-	return fmt.Sprintf("%d", cXML.base)
-}
-
-func (cXML cunningXML) Base() int {
 	return cXML.base
 }
 
-func (cXML cunningXML) Modifier() int {
+func (cXML cunningXML) Base() string {
+	return cXML.base
+}
+
+func (cXML cunningXML) Modifier() string {
 	return cXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (cXML cunningXML) ToMap() map[string]any {
 func (cXML cunningXML) final() {
 }
 
-func NewCunningXML(base int, modifier int) CunningXML {
+func NewCunningXML(base string, modifier string) CunningXML {
 	return cunningXML{
 		base:     base,
 		modifier: modifier,

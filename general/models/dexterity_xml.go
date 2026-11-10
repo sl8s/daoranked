@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type DexterityXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type dexterityXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (dXML dexterityXML) Id() string {
-	return fmt.Sprintf("%d", dXML.base)
-}
-
-func (dXML dexterityXML) Base() int {
 	return dXML.base
 }
 
-func (dXML dexterityXML) Modifier() int {
+func (dXML dexterityXML) Base() string {
+	return dXML.base
+}
+
+func (dXML dexterityXML) Modifier() string {
 	return dXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (dXML dexterityXML) ToMap() map[string]any {
 func (dXML dexterityXML) final() {
 }
 
-func NewDexterityXML(base int, modifier int) DexterityXML {
+func NewDexterityXML(base string, modifier string) DexterityXML {
 	return dexterityXML{
 		base:     base,
 		modifier: modifier,

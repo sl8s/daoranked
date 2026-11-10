@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type MagicXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type magicXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (mXML magicXML) Id() string {
-	return fmt.Sprintf("%d", mXML.base)
-}
-
-func (mXML magicXML) Base() int {
 	return mXML.base
 }
 
-func (mXML magicXML) Modifier() int {
+func (mXML magicXML) Base() string {
+	return mXML.base
+}
+
+func (mXML magicXML) Modifier() string {
 	return mXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (mXML magicXML) ToMap() map[string]any {
 func (mXML magicXML) final() {
 }
 
-func NewMagicXML(base int, modifier int) MagicXML {
+func NewMagicXML(base string, modifier string) MagicXML {
 	return magicXML{
 		base:     base,
 		modifier: modifier,

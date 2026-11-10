@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type StrengthXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type strengthXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (sXML strengthXML) Id() string {
-	return fmt.Sprintf("%d", sXML.base)
-}
-
-func (sXML strengthXML) Base() int {
 	return sXML.base
 }
 
-func (sXML strengthXML) Modifier() int {
+func (sXML strengthXML) Base() string {
+	return sXML.base
+}
+
+func (sXML strengthXML) Modifier() string {
 	return sXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (sXML strengthXML) ToMap() map[string]any {
 func (sXML strengthXML) final() {
 }
 
-func NewStrengthXML(base int, modifier int) StrengthXML {
+func NewStrengthXML(base string, modifier string) StrengthXML {
 	return strengthXML{
 		base:     base,
 		modifier: modifier,

@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type ConstitutionXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type constitutionXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (cXML constitutionXML) Id() string {
-	return fmt.Sprintf("%d", cXML.base)
-}
-
-func (cXML constitutionXML) Base() int {
 	return cXML.base
 }
 
-func (cXML constitutionXML) Modifier() int {
+func (cXML constitutionXML) Base() string {
+	return cXML.base
+}
+
+func (cXML constitutionXML) Modifier() string {
 	return cXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (cXML constitutionXML) ToMap() map[string]any {
 func (cXML constitutionXML) final() {
 }
 
-func NewConstitutionXML(base int, modifier int) ConstitutionXML {
+func NewConstitutionXML(base string, modifier string) ConstitutionXML {
 	return constitutionXML{
 		base:     base,
 		modifier: modifier,

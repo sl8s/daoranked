@@ -1,29 +1,28 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type SlotXML interface {
 	smvgo.IModel
-	Index() int
+	Index() string
 	ResRef() string
-	StackSize() int
+	StackSize() string
 	final()
 }
 
 type slotXML struct {
-	index     int
+	index     string
 	resRef    string
-	stackSize int
+	stackSize string
 }
 
 func (sXML slotXML) Id() string {
-	return fmt.Sprintf("%d", sXML.index)
+	return sXML.index
 }
 
-func (sXML slotXML) Index() int {
+func (sXML slotXML) Index() string {
 	return sXML.index
 }
 
@@ -31,7 +30,7 @@ func (sXML slotXML) ResRef() string {
 	return sXML.resRef
 }
 
-func (sXML slotXML) StackSize() int {
+func (sXML slotXML) StackSize() string {
 	return sXML.stackSize
 }
 
@@ -54,7 +53,7 @@ func (sXML slotXML) ToMap() map[string]any {
 func (sXML slotXML) final() {
 }
 
-func NewSlotXML(index int, resRef string, stackSize int) SlotXML {
+func NewSlotXML(index string, resRef string, stackSize string) SlotXML {
 	return slotXML{
 		index:     index,
 		resRef:    resRef,

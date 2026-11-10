@@ -1,13 +1,12 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type StoryXML interface {
 	smvgo.IModel
-	Version() float64
+	Version() string
 	Name() string
 	Module() string
 	EventListXML() EventListXML
@@ -15,17 +14,17 @@ type StoryXML interface {
 }
 
 type storyXML struct {
-	version      float64
+	version      string
 	name         string
 	module       string
 	eventListXML EventListXML
 }
 
 func (sXML storyXML) Id() string {
-	return fmt.Sprintf("%f", sXML.version)
+	return sXML.version
 }
 
-func (sXML storyXML) Version() float64 {
+func (sXML storyXML) Version() string {
 	return sXML.version
 }
 
@@ -62,7 +61,7 @@ func (sXML storyXML) ToMap() map[string]any {
 func (sXML storyXML) final() {
 }
 
-func NewStoryXML(version float64, name string, module string, eventListXML EventListXML) StoryXML {
+func NewStoryXML(version string, name string, module string, eventListXML EventListXML) StoryXML {
 	return storyXML{
 		version:      version,
 		name:         name,

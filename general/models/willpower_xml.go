@@ -1,31 +1,30 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type WillpowerXML interface {
 	smvgo.IModel
-	Base() int
-	Modifier() int
+	Base() string
+	Modifier() string
 	final()
 }
 
 type willpowerXML struct {
-	base     int
-	modifier int
+	base     string
+	modifier string
 }
 
 func (wXML willpowerXML) Id() string {
-	return fmt.Sprintf("%d", wXML.base)
-}
-
-func (wXML willpowerXML) Base() int {
 	return wXML.base
 }
 
-func (wXML willpowerXML) Modifier() int {
+func (wXML willpowerXML) Base() string {
+	return wXML.base
+}
+
+func (wXML willpowerXML) Modifier() string {
 	return wXML.modifier
 }
 
@@ -46,7 +45,7 @@ func (wXML willpowerXML) ToMap() map[string]any {
 func (wXML willpowerXML) final() {
 }
 
-func NewWillpowerXML(base int, modifier int) WillpowerXML {
+func NewWillpowerXML(base string, modifier string) WillpowerXML {
 	return willpowerXML{
 		base:     base,
 		modifier: modifier,

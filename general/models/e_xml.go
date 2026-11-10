@@ -1,38 +1,32 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 	"time"
 )
 
 type EXML interface {
 	smvgo.IModel
-	IntId() int
-	T() int
+	T() string
 	UTC() time.Time
-	L() int
+	L() string
 	LevelDataXML() LevelDataXML
 	final()
 }
 
 type eXML struct {
-	id           int
-	t            int
+	id           string
+	t            string
 	uTC          time.Time
-	l            int
+	l            string
 	levelDataXML LevelDataXML
 }
 
 func (eqXML eXML) Id() string {
-	return fmt.Sprintf("%d", eqXML.id)
-}
-
-func (eqXML eXML) IntId() int {
 	return eqXML.id
 }
 
-func (eqXML eXML) T() int {
+func (eqXML eXML) T() string {
 	return eqXML.t
 }
 
@@ -40,7 +34,7 @@ func (eqXML eXML) UTC() time.Time {
 	return eqXML.uTC
 }
 
-func (eqXML eXML) L() int {
+func (eqXML eXML) L() string {
 	return eqXML.l
 }
 
@@ -72,10 +66,10 @@ func (eqXML eXML) final() {
 }
 
 func NewEXML(
-	id int,
-	t int,
+	id string,
+	t string,
 	uTC time.Time,
-	l int,
+	l string,
 	levelDataXML LevelDataXML) EXML {
 	return eXML{
 		id:           id,

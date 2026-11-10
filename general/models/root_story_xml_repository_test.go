@@ -174,103 +174,103 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
 				esXML: &esXML{
 					array: []EXML{
 						eXML{
-							id:  0,
-							t:   2,
+							id:  "0",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
 								skillListXML: skillListXML{
 									sksXML: &sksXML{
 										array: []SkXML{
-											skXML{id: 0},
-											skXML{id: 1},
+											skXML{id: "0"},
+											skXML{id: "1"},
 										},
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: 0, modifier: 1},
-									dexterityXML:    dexterityXML{base: 1, modifier: 2},
-									willpowerXML:    willpowerXML{base: 2, modifier: 3},
-									magicXML:        magicXML{base: 3, modifier: 4},
-									cunningXML:      cunningXML{base: 4, modifier: 5},
-									constitutionXML: constitutionXML{base: 5, modifier: 6},
+									strengthXML:     strengthXML{base: "0", modifier: "1"},
+									dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+									willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+									magicXML:        magicXML{base: "3", modifier: "4"},
+									cunningXML:      cunningXML{base: "4", modifier: "5"},
+									constitutionXML: constitutionXML{base: "5", modifier: "6"},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
 										array: []SlotXML{
-											slotXML{index: 0, resRef: "resRef", stackSize: 1},
-											slotXML{index: 1, resRef: "resRef", stackSize: 1},
+											slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+											slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 										},
 									},
 								},
 							},
 						},
 						eXML{
-							id:  1,
-							t:   2,
+							id:  "1",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
 								skillListXML: skillListXML{
 									sksXML: &sksXML{
 										array: []SkXML{
-											skXML{id: 0},
-											skXML{id: 1},
+											skXML{id: "0"},
+											skXML{id: "1"},
 										},
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: 0, modifier: 1},
-									dexterityXML:    dexterityXML{base: 1, modifier: 2},
-									willpowerXML:    willpowerXML{base: 2, modifier: 3},
-									magicXML:        magicXML{base: 3, modifier: 4},
-									cunningXML:      cunningXML{base: 4, modifier: 5},
-									constitutionXML: constitutionXML{base: 5, modifier: 6},
+									strengthXML:     strengthXML{base: "0", modifier: "1"},
+									dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+									willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+									magicXML:        magicXML{base: "3", modifier: "4"},
+									cunningXML:      cunningXML{base: "4", modifier: "5"},
+									constitutionXML: constitutionXML{base: "5", modifier: "6"},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
 										array: []SlotXML{
-											slotXML{index: 0, resRef: "resRef", stackSize: 1},
-											slotXML{index: 1, resRef: "resRef", stackSize: 1},
+											slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+											slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 										},
 									},
 								},
@@ -309,7 +309,7 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
@@ -346,7 +346,7 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
@@ -385,7 +385,7 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
@@ -463,26 +463,26 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
 				esXML: &esXML{
 					array: []EXML{
 						eXML{
-							id:  0,
-							t:   2,
+							id:  "0",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: make([]TalXML, 0),
@@ -494,12 +494,12 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -509,19 +509,19 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 							},
 						},
 						eXML{
-							id:  1,
-							t:   2,
+							id:  "1",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: make([]TalXML, 0),
@@ -533,12 +533,12 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -640,31 +640,31 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
 				esXML: &esXML{
 					array: []EXML{
 						eXML{
-							id:  0,
-							t:   2,
+							id:  "0",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
@@ -674,12 +674,12 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -689,24 +689,24 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 							},
 						},
 						eXML{
-							id:  1,
-							t:   2,
+							id:  "1",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
@@ -716,12 +716,12 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -851,49 +851,49 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 	})
 	assert.Equal(t,
 		rootStoryXML{storyXML: storyXML{
-			version: 1.1,
+			version: "1.1",
 			name:    "Name",
 			module:  "single player",
 			eventListXML: eventListXML{
 				esXML: &esXML{
 					array: []EXML{
 						eXML{
-							id:  0,
-							t:   2,
+							id:  "0",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
 								skillListXML: skillListXML{
 									sksXML: &sksXML{
 										array: []SkXML{
-											skXML{id: 0},
-											skXML{id: 1},
+											skXML{id: "0"},
+											skXML{id: "1"},
 										},
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -903,42 +903,42 @@ func TestRootStoryXMLRepositoryFuncFromMap(t *testing.T) {
 							},
 						},
 						eXML{
-							id:  1,
-							t:   2,
+							id:  "1",
+							t:   "2",
 							uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-							l:   7,
+							l:   "7",
 							levelDataXML: levelDataXML{
 								area:           "Ostagar1",
-								money:          11000,
-								currentHealth:  110,
-								maxHealth:      120,
-								currentStamina: 110,
-								maxStamina:     120,
-								level:          7,
-								xP:             1200,
+								money:          "11000",
+								currentHealth:  "110",
+								maxHealth:      "120",
+								currentStamina: "110",
+								maxStamina:     "120",
+								level:          "7",
+								xP:             "1200",
 								talentListXML: talentListXML{
 									talsXML: &talsXML{
 										array: []TalXML{
-											talXML{id: 0},
-											talXML{id: 1},
+											talXML{id: "0"},
+											talXML{id: "1"},
 										},
 									},
 								},
 								skillListXML: skillListXML{
 									sksXML: &sksXML{
 										array: []SkXML{
-											skXML{id: 0},
-											skXML{id: 1},
+											skXML{id: "0"},
+											skXML{id: "1"},
 										},
 									},
 								},
 								statListXML: statListXML{
-									strengthXML:     strengthXML{base: -1, modifier: -1},
-									dexterityXML:    dexterityXML{base: -1, modifier: -1},
-									willpowerXML:    willpowerXML{base: -1, modifier: -1},
-									magicXML:        magicXML{base: -1, modifier: -1},
-									cunningXML:      cunningXML{base: -1, modifier: -1},
-									constitutionXML: constitutionXML{base: -1, modifier: -1},
+									strengthXML:     strengthXML{base: "", modifier: ""},
+									dexterityXML:    dexterityXML{base: "", modifier: ""},
+									willpowerXML:    willpowerXML{base: "", modifier: ""},
+									magicXML:        magicXML{base: "", modifier: ""},
+									cunningXML:      cunningXML{base: "", modifier: ""},
+									constitutionXML: constitutionXML{base: "", modifier: ""},
 								},
 								equippedItemsXML: equippedItemsXML{
 									slotsXML: &slotsXML{
@@ -1291,103 +1291,103 @@ func TestRootStoryXMLRepositoryFuncFromMaps(t *testing.T) {
 		&rootStoriesXML{
 			array: []RootStoryXML{
 				rootStoryXML{storyXML: storyXML{
-					version: 1.1,
+					version: "1.1",
 					name:    "Name",
 					module:  "single player",
 					eventListXML: eventListXML{
 						esXML: &esXML{
 							array: []EXML{
 								eXML{
-									id:  0,
-									t:   2,
+									id:  "0",
+									t:   "2",
 									uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-									l:   7,
+									l:   "7",
 									levelDataXML: levelDataXML{
 										area:           "Ostagar1",
-										money:          11000,
-										currentHealth:  110,
-										maxHealth:      120,
-										currentStamina: 110,
-										maxStamina:     120,
-										level:          7,
-										xP:             1200,
+										money:          "11000",
+										currentHealth:  "110",
+										maxHealth:      "120",
+										currentStamina: "110",
+										maxStamina:     "120",
+										level:          "7",
+										xP:             "1200",
 										talentListXML: talentListXML{
 											talsXML: &talsXML{
 												array: []TalXML{
-													talXML{id: 0},
-													talXML{id: 1},
+													talXML{id: "0"},
+													talXML{id: "1"},
 												},
 											},
 										},
 										skillListXML: skillListXML{
 											sksXML: &sksXML{
 												array: []SkXML{
-													skXML{id: 0},
-													skXML{id: 1},
+													skXML{id: "0"},
+													skXML{id: "1"},
 												},
 											},
 										},
 										statListXML: statListXML{
-											strengthXML:     strengthXML{base: 0, modifier: 1},
-											dexterityXML:    dexterityXML{base: 1, modifier: 2},
-											willpowerXML:    willpowerXML{base: 2, modifier: 3},
-											magicXML:        magicXML{base: 3, modifier: 4},
-											cunningXML:      cunningXML{base: 4, modifier: 5},
-											constitutionXML: constitutionXML{base: 5, modifier: 6},
+											strengthXML:     strengthXML{base: "0", modifier: "1"},
+											dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+											willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+											magicXML:        magicXML{base: "3", modifier: "4"},
+											cunningXML:      cunningXML{base: "4", modifier: "5"},
+											constitutionXML: constitutionXML{base: "5", modifier: "6"},
 										},
 										equippedItemsXML: equippedItemsXML{
 											slotsXML: &slotsXML{
 												array: []SlotXML{
-													slotXML{index: 0, resRef: "resRef", stackSize: 1},
-													slotXML{index: 1, resRef: "resRef", stackSize: 1},
+													slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+													slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 												},
 											},
 										},
 									},
 								},
 								eXML{
-									id:  1,
-									t:   2,
+									id:  "1",
+									t:   "2",
 									uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-									l:   7,
+									l:   "7",
 									levelDataXML: levelDataXML{
 										area:           "Ostagar1",
-										money:          11000,
-										currentHealth:  110,
-										maxHealth:      120,
-										currentStamina: 110,
-										maxStamina:     120,
-										level:          7,
-										xP:             1200,
+										money:          "11000",
+										currentHealth:  "110",
+										maxHealth:      "120",
+										currentStamina: "110",
+										maxStamina:     "120",
+										level:          "7",
+										xP:             "1200",
 										talentListXML: talentListXML{
 											talsXML: &talsXML{
 												array: []TalXML{
-													talXML{id: 0},
-													talXML{id: 1},
+													talXML{id: "0"},
+													talXML{id: "1"},
 												},
 											},
 										},
 										skillListXML: skillListXML{
 											sksXML: &sksXML{
 												array: []SkXML{
-													skXML{id: 0},
-													skXML{id: 1},
+													skXML{id: "0"},
+													skXML{id: "1"},
 												},
 											},
 										},
 										statListXML: statListXML{
-											strengthXML:     strengthXML{base: 0, modifier: 1},
-											dexterityXML:    dexterityXML{base: 1, modifier: 2},
-											willpowerXML:    willpowerXML{base: 2, modifier: 3},
-											magicXML:        magicXML{base: 3, modifier: 4},
-											cunningXML:      cunningXML{base: 4, modifier: 5},
-											constitutionXML: constitutionXML{base: 5, modifier: 6},
+											strengthXML:     strengthXML{base: "0", modifier: "1"},
+											dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+											willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+											magicXML:        magicXML{base: "3", modifier: "4"},
+											cunningXML:      cunningXML{base: "4", modifier: "5"},
+											constitutionXML: constitutionXML{base: "5", modifier: "6"},
 										},
 										equippedItemsXML: equippedItemsXML{
 											slotsXML: &slotsXML{
 												array: []SlotXML{
-													slotXML{index: 0, resRef: "resRef", stackSize: 1},
-													slotXML{index: 1, resRef: "resRef", stackSize: 1},
+													slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+													slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 												},
 											},
 										},
@@ -1398,103 +1398,103 @@ func TestRootStoryXMLRepositoryFuncFromMaps(t *testing.T) {
 					},
 				}},
 				rootStoryXML{storyXML: storyXML{
-					version: 1.2,
+					version: "1.2",
 					name:    "Name",
 					module:  "single player",
 					eventListXML: eventListXML{
 						esXML: &esXML{
 							array: []EXML{
 								eXML{
-									id:  0,
-									t:   2,
+									id:  "0",
+									t:   "2",
 									uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-									l:   7,
+									l:   "7",
 									levelDataXML: levelDataXML{
 										area:           "Ostagar1",
-										money:          11000,
-										currentHealth:  110,
-										maxHealth:      120,
-										currentStamina: 110,
-										maxStamina:     120,
-										level:          7,
-										xP:             1200,
+										money:          "11000",
+										currentHealth:  "110",
+										maxHealth:      "120",
+										currentStamina: "110",
+										maxStamina:     "120",
+										level:          "7",
+										xP:             "1200",
 										talentListXML: talentListXML{
 											talsXML: &talsXML{
 												array: []TalXML{
-													talXML{id: 0},
-													talXML{id: 1},
+													talXML{id: "0"},
+													talXML{id: "1"},
 												},
 											},
 										},
 										skillListXML: skillListXML{
 											sksXML: &sksXML{
 												array: []SkXML{
-													skXML{id: 0},
-													skXML{id: 1},
+													skXML{id: "0"},
+													skXML{id: "1"},
 												},
 											},
 										},
 										statListXML: statListXML{
-											strengthXML:     strengthXML{base: 0, modifier: 1},
-											dexterityXML:    dexterityXML{base: 1, modifier: 2},
-											willpowerXML:    willpowerXML{base: 2, modifier: 3},
-											magicXML:        magicXML{base: 3, modifier: 4},
-											cunningXML:      cunningXML{base: 4, modifier: 5},
-											constitutionXML: constitutionXML{base: 5, modifier: 6},
+											strengthXML:     strengthXML{base: "0", modifier: "1"},
+											dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+											willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+											magicXML:        magicXML{base: "3", modifier: "4"},
+											cunningXML:      cunningXML{base: "4", modifier: "5"},
+											constitutionXML: constitutionXML{base: "5", modifier: "6"},
 										},
 										equippedItemsXML: equippedItemsXML{
 											slotsXML: &slotsXML{
 												array: []SlotXML{
-													slotXML{index: 0, resRef: "resRef", stackSize: 1},
-													slotXML{index: 1, resRef: "resRef", stackSize: 1},
+													slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+													slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 												},
 											},
 										},
 									},
 								},
 								eXML{
-									id:  1,
-									t:   2,
+									id:  "1",
+									t:   "2",
 									uTC: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC),
-									l:   7,
+									l:   "7",
 									levelDataXML: levelDataXML{
 										area:           "Ostagar1",
-										money:          11000,
-										currentHealth:  110,
-										maxHealth:      120,
-										currentStamina: 110,
-										maxStamina:     120,
-										level:          7,
-										xP:             1200,
+										money:          "11000",
+										currentHealth:  "110",
+										maxHealth:      "120",
+										currentStamina: "110",
+										maxStamina:     "120",
+										level:          "7",
+										xP:             "1200",
 										talentListXML: talentListXML{
 											talsXML: &talsXML{
 												array: []TalXML{
-													talXML{id: 0},
-													talXML{id: 1},
+													talXML{id: "0"},
+													talXML{id: "1"},
 												},
 											},
 										},
 										skillListXML: skillListXML{
 											sksXML: &sksXML{
 												array: []SkXML{
-													skXML{id: 0},
-													skXML{id: 1},
+													skXML{id: "0"},
+													skXML{id: "1"},
 												},
 											},
 										},
 										statListXML: statListXML{
-											strengthXML:     strengthXML{base: 0, modifier: 1},
-											dexterityXML:    dexterityXML{base: 1, modifier: 2},
-											willpowerXML:    willpowerXML{base: 2, modifier: 3},
-											magicXML:        magicXML{base: 3, modifier: 4},
-											cunningXML:      cunningXML{base: 4, modifier: 5},
-											constitutionXML: constitutionXML{base: 5, modifier: 6},
+											strengthXML:     strengthXML{base: "0", modifier: "1"},
+											dexterityXML:    dexterityXML{base: "1", modifier: "2"},
+											willpowerXML:    willpowerXML{base: "2", modifier: "3"},
+											magicXML:        magicXML{base: "3", modifier: "4"},
+											cunningXML:      cunningXML{base: "4", modifier: "5"},
+											constitutionXML: constitutionXML{base: "5", modifier: "6"},
 										},
 										equippedItemsXML: equippedItemsXML{
 											slotsXML: &slotsXML{
 												array: []SlotXML{
-													slotXML{index: 0, resRef: "resRef", stackSize: 1},
-													slotXML{index: 1, resRef: "resRef", stackSize: 1},
+													slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+													slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 												},
 											},
 										},

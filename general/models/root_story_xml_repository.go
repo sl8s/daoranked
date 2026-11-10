@@ -27,8 +27,8 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 		if !existsME {
 			continue
 		}
-		l := utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(smvgo.GetSafeValue[string](mE, "-L", "-1"), -1)
-		if l == -1 {
+		l := smvgo.GetSafeValue[string](mE, "-L", "")
+		if l == "" {
 			continue
 		}
 		mLevelData := smvgo.GetSafeValue[map[string]any](mE, "LevelData", make(map[string]any, 0))
@@ -44,10 +44,7 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 				continue
 			}
 			tXML := talXML{
-				id: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-					smvgo.GetSafeValue[string](mTal, "-ID", "-1"),
-					-1,
-				),
+				id: smvgo.GetSafeValue[string](mTal, "-ID", ""),
 			}
 			smvgo.AddFromIModelsAndNewModel[TalXML](tsXML, tXML)
 		}
@@ -60,10 +57,7 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 				continue
 			}
 			sXML := skXML{
-				id: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-					smvgo.GetSafeValue[string](mSk, "-ID", "-1"),
-					-1,
-				),
+				id: smvgo.GetSafeValue[string](mSk, "-ID", "-1"),
 			}
 			smvgo.AddFromIModelsAndNewModel[SkXML](ssXML, sXML)
 		}
@@ -83,125 +77,56 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 				continue
 			}
 			slXML := slotXML{
-				index: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-					smvgo.GetSafeValue[string](mSlot, "-Index", "-1"),
-					-1,
-				),
-				resRef: smvgo.GetSafeValue[string](mSlot, "-ResRef", ""),
-				stackSize: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-					smvgo.GetSafeValue[string](mSlot, "-StackSize", "-1"),
-					-1,
-				),
+				index:     smvgo.GetSafeValue[string](mSlot, "-Index", ""),
+				resRef:    smvgo.GetSafeValue[string](mSlot, "-ResRef", ""),
+				stackSize: smvgo.GetSafeValue[string](mSlot, "-StackSize", ""),
 			}
 			smvgo.AddFromIModelsAndNewModel[SlotXML](slsXML, slXML)
 		}
 		lDXML := levelDataXML{
-			area: smvgo.GetSafeValue[string](mLevelData, "-Area", ""),
-			money: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-Money", "-1"),
-				-1,
-			),
-			currentHealth: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-CurrentHealth", "-1"),
-				-1,
-			),
-			maxHealth: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-MaxHealth", "-1"),
-				-1,
-			),
-			currentStamina: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-CurrentStamina", "-1"),
-				-1,
-			),
-			maxStamina: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-MaxStamina", "-1"),
-				-1,
-			),
-			level: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-Level", "-1"),
-				-1,
-			),
-			xP: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mLevelData, "-XP", "-1"),
-				-1,
-			),
-			talentListXML: talentListXML{talsXML: tsXML},
-			skillListXML:  skillListXML{sksXML: ssXML},
+			area:           smvgo.GetSafeValue[string](mLevelData, "-Area", ""),
+			money:          smvgo.GetSafeValue[string](mLevelData, "-Money", ""),
+			currentHealth:  smvgo.GetSafeValue[string](mLevelData, "-CurrentHealth", ""),
+			maxHealth:      smvgo.GetSafeValue[string](mLevelData, "-MaxHealth", ""),
+			currentStamina: smvgo.GetSafeValue[string](mLevelData, "-CurrentStamina", ""),
+			maxStamina:     smvgo.GetSafeValue[string](mLevelData, "-MaxStamina", ""),
+			level:          smvgo.GetSafeValue[string](mLevelData, "-Level", ""),
+			xP:             smvgo.GetSafeValue[string](mLevelData, "-XP", ""),
+			talentListXML:  talentListXML{talsXML: tsXML},
+			skillListXML:   skillListXML{sksXML: ssXML},
 			statListXML: statListXML{
 				strengthXML: strengthXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mStrength, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mStrength, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mStrength, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mStrength, "-Modifier", ""),
 				},
 				dexterityXML: dexterityXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mDexterity, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mDexterity, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mDexterity, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mDexterity, "-Modifier", ""),
 				},
 				willpowerXML: willpowerXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mWillpower, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mWillpower, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mWillpower, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mWillpower, "-Modifier", ""),
 				},
 				magicXML: magicXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mMagic, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mMagic, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mMagic, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mMagic, "-Modifier", ""),
 				},
 				cunningXML: cunningXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mCunning, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mCunning, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mCunning, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mCunning, "-Modifier", ""),
 				},
 				constitutionXML: constitutionXML{
-					base: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mConstitution, "-Base", "-1"),
-						-1,
-					),
-					modifier: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-						smvgo.GetSafeValue[string](mConstitution, "-Modifier", "-1"),
-						-1,
-					),
+					base:     smvgo.GetSafeValue[string](mConstitution, "-Base", ""),
+					modifier: smvgo.GetSafeValue[string](mConstitution, "-Modifier", ""),
 				},
 			},
 			equippedItemsXML: equippedItemsXML{slotsXML: slsXML},
 		}
 		eXML := eXML{
-			id: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mE, "-ID", "-1"),
-				-1,
-			),
-			t: utilities.GetDefaultIntIfNotExistTypeIntFromStrAndDefaultInt(
-				smvgo.GetSafeValue[string](mE, "-t", "-1"),
-				-1,
-			),
+			id: smvgo.GetSafeValue[string](mE, "-ID", ""),
+			t:  smvgo.GetSafeValue[string](mE, "-t", ""),
 			uTC: utilities.GetDefaultTimeIfNotExistTypeIntFromStr(
-				smvgo.GetSafeValue[string](mE, "-utc", "-1"),
+				smvgo.GetSafeValue[string](mE, "-utc", ""),
 			),
 			l:            l,
 			levelDataXML: lDXML,
@@ -210,10 +135,7 @@ func (rSXMLR *rootStoryXMLRepository) FromMap(m map[string]any) RootStoryXML {
 	}
 	return rootStoryXML{
 		storyXML: storyXML{
-			version: utilities.GetDefaultFloatIfNotExistTypeFloatFromStrAndDefaultFloat(
-				smvgo.GetSafeValue[string](mStory, "-Version", "-1.0"),
-				-1.0,
-			),
+			version:      smvgo.GetSafeValue[string](mStory, "-Version", ""),
 			name:         smvgo.GetSafeValue[string](mStory, "-Name", ""),
 			module:       smvgo.GetSafeValue[string](mStory, "-Module", ""),
 			eventListXML: eventListXML{esXML: esXML},

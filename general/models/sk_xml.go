@@ -1,25 +1,19 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type SkXML interface {
 	smvgo.IModel
-	IntId() int
 	final()
 }
 
 type skXML struct {
-	id int
+	id string
 }
 
 func (sXML skXML) Id() string {
-	return fmt.Sprintf("%d", sXML.id)
-}
-
-func (sXML skXML) IntId() int {
 	return sXML.id
 }
 
@@ -36,7 +30,7 @@ func (sXML skXML) ToMap() map[string]any {
 func (sXML skXML) final() {
 }
 
-func NewSkXML(id int) SkXML {
+func NewSkXML(id string) SkXML {
 	return skXML{
 		id: id,
 	}

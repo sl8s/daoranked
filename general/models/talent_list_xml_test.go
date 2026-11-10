@@ -10,8 +10,8 @@ func TestTalentListXMLFuncId(t *testing.T) {
 	tLXML := talentListXML{
 		talsXML: &talsXML{
 			array: []TalXML{
-				talXML{id: 0},
-				talXML{id: 1},
+				talXML{id: "0"},
+				talXML{id: "1"},
 			},
 		},
 	}
@@ -23,8 +23,8 @@ func TestTalentListXMLFuncTalsXML(t *testing.T) {
 	tLXML := talentListXML{
 		talsXML: &talsXML{
 			array: []TalXML{
-				talXML{id: 0},
-				talXML{id: 1},
+				talXML{id: "0"},
+				talXML{id: "1"},
 			},
 		},
 	}
@@ -32,8 +32,8 @@ func TestTalentListXMLFuncTalsXML(t *testing.T) {
 		t,
 		&talsXML{
 			array: []TalXML{
-				talXML{id: 0},
-				talXML{id: 1},
+				talXML{id: "0"},
+				talXML{id: "1"},
 			},
 		},
 		tLXML.TalsXML(),
@@ -45,8 +45,8 @@ func TestTalentListXMLFuncClone(t *testing.T) {
 	tLXML := talentListXML{
 		talsXML: &talsXML{
 			array: []TalXML{
-				talXML{id: 0},
-				talXML{id: 1},
+				talXML{id: "0"},
+				talXML{id: "1"},
 			},
 		},
 	}
@@ -56,8 +56,8 @@ func TestTalentListXMLFuncClone(t *testing.T) {
 		talentListXML{
 			talsXML: &talsXML{
 				array: []TalXML{
-					talXML{id: 0},
-					talXML{id: 1},
+					talXML{id: "0"},
+					talXML{id: "1"},
 				},
 			},
 		},
@@ -68,8 +68,8 @@ func TestTalentListXMLFuncClone(t *testing.T) {
 		talentListXML{
 			talsXML: &talsXML{
 				array: []TalXML{
-					talXML{id: 0},
-					talXML{id: 1},
+					talXML{id: "0"},
+					talXML{id: "1"},
 				},
 			},
 		},
@@ -82,18 +82,18 @@ func TestTalentListXMLFuncToMap(t *testing.T) {
 	tLXML := talentListXML{
 		talsXML: &talsXML{
 			array: []TalXML{
-				talXML{id: 0},
-				talXML{id: 1},
+				talXML{id: "0"},
+				talXML{id: "1"},
 			},
 		},
 	}
 	assert.Equal(t, map[string]any{
 		"Tal": []map[string]any{
 			{
-				"-ID": 0,
+				"-ID": "0",
 			},
 			{
-				"-ID": 1,
+				"-ID": "1",
 			},
 		},
 	}, tLXML.ToMap())
@@ -103,8 +103,8 @@ func TestTalentListXMLFuncNewTalentListXML(t *testing.T) {
 	// Success
 	nTLXML := NewTalentListXML(&talsXML{
 		array: []TalXML{
-			talXML{id: 0},
-			talXML{id: 1},
+			talXML{id: "0"},
+			talXML{id: "1"},
 		},
 	},
 	)
@@ -113,8 +113,8 @@ func TestTalentListXMLFuncNewTalentListXML(t *testing.T) {
 		talentListXML{
 			talsXML: &talsXML{
 				array: []TalXML{
-					talXML{id: 0},
-					talXML{id: 1},
+					talXML{id: "0"},
+					talXML{id: "1"},
 				},
 			},
 		},

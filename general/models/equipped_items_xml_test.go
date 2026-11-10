@@ -10,8 +10,8 @@ func TestEquippedItemsXMLFuncId(t *testing.T) {
 	eIXML := equippedItemsXML{
 		slotsXML: &slotsXML{
 			array: []SlotXML{
-				slotXML{index: 0, resRef: "resRef", stackSize: 1},
-				slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+				slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 			},
 		},
 	}
@@ -23,15 +23,15 @@ func TestEquippedItemsXMLFuncSlotsXML(t *testing.T) {
 	eIXML := equippedItemsXML{
 		slotsXML: &slotsXML{
 			array: []SlotXML{
-				slotXML{index: 0, resRef: "resRef", stackSize: 1},
-				slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+				slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 			},
 		},
 	}
 	assert.Equal(t, &slotsXML{
 		array: []SlotXML{
-			slotXML{index: 0, resRef: "resRef", stackSize: 1},
-			slotXML{index: 1, resRef: "resRef", stackSize: 1},
+			slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+			slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 		},
 	}, eIXML.SlotsXML())
 }
@@ -41,8 +41,8 @@ func TestEquippedItemsXMLFuncClone(t *testing.T) {
 	eIXML := equippedItemsXML{
 		slotsXML: &slotsXML{
 			array: []SlotXML{
-				slotXML{index: 0, resRef: "resRef", stackSize: 1},
-				slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+				slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 			},
 		},
 	}
@@ -52,8 +52,8 @@ func TestEquippedItemsXMLFuncClone(t *testing.T) {
 		equippedItemsXML{
 			slotsXML: &slotsXML{
 				array: []SlotXML{
-					slotXML{index: 0, resRef: "resRef", stackSize: 1},
-					slotXML{index: 1, resRef: "resRef", stackSize: 1},
+					slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+					slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 				},
 			},
 		},
@@ -64,8 +64,8 @@ func TestEquippedItemsXMLFuncClone(t *testing.T) {
 		equippedItemsXML{
 			slotsXML: &slotsXML{
 				array: []SlotXML{
-					slotXML{index: 0, resRef: "resRef", stackSize: 1},
-					slotXML{index: 1, resRef: "resRef", stackSize: 1},
+					slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+					slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 				},
 			},
 		},
@@ -78,22 +78,22 @@ func TestEquippedItemsXMLFuncToMap(t *testing.T) {
 	eIXML := equippedItemsXML{
 		slotsXML: &slotsXML{
 			array: []SlotXML{
-				slotXML{index: 0, resRef: "resRef", stackSize: 1},
-				slotXML{index: 1, resRef: "resRef", stackSize: 1},
+				slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+				slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 			},
 		},
 	}
 	assert.Equal(t, map[string]any{
 		"Slot": []map[string]any{
 			{
-				"-Index":     0,
+				"-Index":     "0",
 				"-ResRef":    "resRef",
-				"-StackSize": 1,
+				"-StackSize": "1",
 			},
 			{
-				"-Index":     1,
+				"-Index":     "1",
 				"-ResRef":    "resRef",
-				"-StackSize": 1,
+				"-StackSize": "1",
 			},
 		},
 	}, eIXML.ToMap())
@@ -103,8 +103,8 @@ func TestEquippedItemsXMLFuncNewEquippedItemsXML(t *testing.T) {
 	// Success
 	nEIXML := NewEquippedItemsXML(&slotsXML{
 		array: []SlotXML{
-			slotXML{index: 0, resRef: "resRef", stackSize: 1},
-			slotXML{index: 1, resRef: "resRef", stackSize: 1},
+			slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+			slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 		},
 	},
 	)
@@ -113,8 +113,8 @@ func TestEquippedItemsXMLFuncNewEquippedItemsXML(t *testing.T) {
 		equippedItemsXML{
 			slotsXML: &slotsXML{
 				array: []SlotXML{
-					slotXML{index: 0, resRef: "resRef", stackSize: 1},
-					slotXML{index: 1, resRef: "resRef", stackSize: 1},
+					slotXML{index: "0", resRef: "resRef", stackSize: "1"},
+					slotXML{index: "1", resRef: "resRef", stackSize: "1"},
 				},
 			},
 		},

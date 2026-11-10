@@ -1,25 +1,19 @@
 package models
 
 import (
-	"fmt"
 	"github.com/sl8s/smv/packages/smvgo/v2"
 )
 
 type TalXML interface {
 	smvgo.IModel
-	IntId() int
 	final()
 }
 
 type talXML struct {
-	id int
+	id string
 }
 
 func (tXML talXML) Id() string {
-	return fmt.Sprintf("%d", tXML.id)
-}
-
-func (tXML talXML) IntId() int {
 	return tXML.id
 }
 
@@ -36,7 +30,7 @@ func (tXML talXML) ToMap() map[string]any {
 func (tXML talXML) final() {
 }
 
-func NewTalXML(id int) TalXML {
+func NewTalXML(id string) TalXML {
 	return talXML{
 		id: id,
 	}

@@ -10,8 +10,8 @@ func TestSkillListXMLFuncId(t *testing.T) {
 	sLXML := skillListXML{
 		sksXML: &sksXML{
 			array: []SkXML{
-				skXML{id: 0},
-				skXML{id: 1},
+				skXML{id: "0"},
+				skXML{id: "1"},
 			},
 		},
 	}
@@ -23,8 +23,8 @@ func TestSkillListXMLFuncSksXML(t *testing.T) {
 	sLXML := skillListXML{
 		sksXML: &sksXML{
 			array: []SkXML{
-				skXML{id: 0},
-				skXML{id: 1},
+				skXML{id: "0"},
+				skXML{id: "1"},
 			},
 		},
 	}
@@ -32,8 +32,8 @@ func TestSkillListXMLFuncSksXML(t *testing.T) {
 		t,
 		&sksXML{
 			array: []SkXML{
-				skXML{id: 0},
-				skXML{id: 1},
+				skXML{id: "0"},
+				skXML{id: "1"},
 			},
 		},
 		sLXML.SksXML(),
@@ -45,8 +45,8 @@ func TestSkillListXMLFuncClone(t *testing.T) {
 	sLXML := skillListXML{
 		sksXML: &sksXML{
 			array: []SkXML{
-				skXML{id: 0},
-				skXML{id: 1},
+				skXML{id: "0"},
+				skXML{id: "1"},
 			},
 		},
 	}
@@ -56,8 +56,8 @@ func TestSkillListXMLFuncClone(t *testing.T) {
 		skillListXML{
 			sksXML: &sksXML{
 				array: []SkXML{
-					skXML{id: 0},
-					skXML{id: 1},
+					skXML{id: "0"},
+					skXML{id: "1"},
 				},
 			},
 		},
@@ -68,8 +68,8 @@ func TestSkillListXMLFuncClone(t *testing.T) {
 		skillListXML{
 			sksXML: &sksXML{
 				array: []SkXML{
-					skXML{id: 0},
-					skXML{id: 1},
+					skXML{id: "0"},
+					skXML{id: "1"},
 				},
 			},
 		},
@@ -82,18 +82,18 @@ func TestSkillListXMLFuncToMap(t *testing.T) {
 	sLXML := skillListXML{
 		sksXML: &sksXML{
 			array: []SkXML{
-				skXML{id: 0},
-				skXML{id: 1},
+				skXML{id: "0"},
+				skXML{id: "1"},
 			},
 		},
 	}
 	assert.Equal(t, map[string]any{
 		"Sk": []map[string]any{
 			{
-				"-ID": 0,
+				"-ID": "0",
 			},
 			{
-				"-ID": 1,
+				"-ID": "1",
 			},
 		},
 	}, sLXML.ToMap())
@@ -103,8 +103,8 @@ func TestSkillListXMLFuncNewSkillListXML(t *testing.T) {
 	// Success
 	nSLXML := NewSkillListXML(&sksXML{
 		array: []SkXML{
-			skXML{id: 0},
-			skXML{id: 1},
+			skXML{id: "0"},
+			skXML{id: "1"},
 		},
 	},
 	)
@@ -113,8 +113,8 @@ func TestSkillListXMLFuncNewSkillListXML(t *testing.T) {
 		skillListXML{
 			sksXML: &sksXML{
 				array: []SkXML{
-					skXML{id: 0},
-					skXML{id: 1},
+					skXML{id: "0"},
+					skXML{id: "1"},
 				},
 			},
 		},

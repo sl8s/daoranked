@@ -7,13 +7,13 @@ import (
 type LevelDataXML interface {
 	smvgo.IModel
 	Area() string
-	Money() int
-	CurrentHealth() int
-	MaxHealth() int
-	CurrentStamina() int
-	MaxStamina() int
-	Level() int
-	XP() int
+	Money() string
+	CurrentHealth() string
+	MaxHealth() string
+	CurrentStamina() string
+	MaxStamina() string
+	Level() string
+	XP() string
 	TalentListXML() TalentListXML
 	SkillListXML() SkillListXML
 	StatListXML() StatListXML
@@ -23,13 +23,13 @@ type LevelDataXML interface {
 
 type levelDataXML struct {
 	area             string
-	money            int
-	currentHealth    int
-	maxHealth        int
-	currentStamina   int
-	maxStamina       int
-	level            int
-	xP               int
+	money            string
+	currentHealth    string
+	maxHealth        string
+	currentStamina   string
+	maxStamina       string
+	level            string
+	xP               string
 	talentListXML    TalentListXML
 	skillListXML     SkillListXML
 	statListXML      StatListXML
@@ -44,31 +44,31 @@ func (lDXML levelDataXML) Area() string {
 	return lDXML.area
 }
 
-func (lDXML levelDataXML) Money() int {
+func (lDXML levelDataXML) Money() string {
 	return lDXML.money
 }
 
-func (lDXML levelDataXML) CurrentHealth() int {
+func (lDXML levelDataXML) CurrentHealth() string {
 	return lDXML.currentHealth
 }
 
-func (lDXML levelDataXML) MaxHealth() int {
+func (lDXML levelDataXML) MaxHealth() string {
 	return lDXML.maxHealth
 }
 
-func (lDXML levelDataXML) CurrentStamina() int {
+func (lDXML levelDataXML) CurrentStamina() string {
 	return lDXML.currentStamina
 }
 
-func (lDXML levelDataXML) MaxStamina() int {
+func (lDXML levelDataXML) MaxStamina() string {
 	return lDXML.maxStamina
 }
 
-func (lDXML levelDataXML) Level() int {
+func (lDXML levelDataXML) Level() string {
 	return lDXML.level
 }
 
-func (lDXML levelDataXML) XP() int {
+func (lDXML levelDataXML) XP() string {
 	return lDXML.xP
 }
 
@@ -127,13 +127,13 @@ func (lDXML levelDataXML) final() {
 
 func NewLevelDataXML(
 	area string,
-	money int,
-	currentHealth int,
-	maxHealth int,
-	currentStamina int,
-	maxStamina int,
-	level int,
-	xP int,
+	money string,
+	currentHealth string,
+	maxHealth string,
+	currentStamina string,
+	maxStamina string,
+	level string,
+	xP string,
 	talentListXML TalentListXML,
 	skillListXML SkillListXML,
 	statListXML StatListXML,
