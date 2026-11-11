@@ -30,7 +30,7 @@ func main() {
 		return
 	}
 	errorExecs := instance.Execs(
-		"main", 
+		"main",
 		"INSERT INTO tests (id, created_at, name) VALUES ($1, $2, $3)",
 		[][]any{
 			[]any{"test_id_1", time.Now().UTC(), "test_name_1"},
@@ -51,7 +51,7 @@ func main() {
 	}
 	log.Printf("Success: nil")
 	errorExec := instance.Exec(
-		"main", 
+		"main",
 		"DELETE FROM tests",
 		[]any{},
 	)
