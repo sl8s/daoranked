@@ -15,9 +15,7 @@ var googleOAuthClientId string
 var googleOAuthClientSecret string
 var googleOAuthURLCallback string
 
-type PageData struct {
-	Link string
-}
+type PageData struct{}
 
 func page(w http.ResponseWriter, r *http.Request) {
 	templ, errorParseFiles := template.ParseFiles("./main/google_oauth_main.html")
@@ -25,19 +23,48 @@ func page(w http.ResponseWriter, r *http.Request) {
 		log.Printf("Error template: %v", errorParseFiles)
 		return
 	}
-	data := PageData{
-		Link: fmt.Sprintf(
-			"https://accounts.google.com/o/oauth2/v2/auth?"+
-				"client_id=%s&"+
-				"redirect_uri=%s&"+
-				"response_type=code&"+
-				"scope=openid profile email&"+
-				"access_type=offline&"+
-				"prompt=consent",
-			googleOAuthClientId,
-			googleOAuthURLCallback),
+	templ.Execute(w, PageData{})
+}
+
+func googleOAuth(w http.ResponseWriter, r *http.Request) {
+	instance, errorIS := services.InstanceService()
+	if errorIS != nil {
+		log.Printf("Error: %v", errorIS)
+		return
 	}
-	templ.Execute(w, data)
+	uuid, errorGenerateFromVersion := instance.GenerateFromVersion(
+		"main",
+		"4",
+	)
+	if errorGenerateFromVersion != nil {
+		log.Printf("Error: %v", errorGenerateFromVersion)
+		return
+	}
+	log.Printf("Success: %s", uuid)
+	http.SetCookie(w, &http.Cookie{
+		Name:     "google_oauth_state",
+		Value:    uuid,
+		Path:     "/",
+		MaxAge:   300,
+		HttpOnly: true,
+	})
+	http.Redirect(
+		w,
+		r,
+		fmt.Sprintf("https://accounts.google.com/o/oauth2/v2/auth?"+
+			"client_id=%s&"+
+			"redirect_uri=%s&"+
+			"response_type=code&"+
+			"scope=openid profile email&"+
+			"access_type=offline&"+
+			"state=%s&"+
+			"prompt=consent",
+			googleOAuthClientId,
+			googleOAuthURLCallback,
+			uuid,
+		),
+		http.StatusTemporaryRedirect,
+	)
 }
 
 func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
@@ -47,6 +74,21 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
+	state := r.URL.Query().Get("state")
+	cVGOS := getCookieValueFromName("google_oauth_state", r)
+	if cVGOS != state {
+		log.Printf("google_oauth_state != state: %s - %s", cVGOS, state)
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	}
+	http.SetCookie(w, &http.Cookie{
+		Name:     "google_oauth_state",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		Expires:  time.Unix(0, 0),
+		HttpOnly: true,
+	})
 	instance, errorIS := services.InstanceService()
 	if errorIS != nil {
 		log.Printf("Error: %v", errorIS)
@@ -162,6 +204,14 @@ func callbackGoogleOAuth(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
+func getCookieValueFromName(name string, r *http.Request) string {
+	cookie, errorCookie := r.Cookie(name)
+	if errorCookie != nil {
+		return errorCookie.Error()
+	}
+	return cookie.Value
+}
+
 func init() {
 	errorITSFGOAM := services.InitToServiceForGoogleOAuthMain()
 	if errorITSFGOAM != nil {
@@ -170,7 +220,7 @@ func init() {
 	}
 }
 
-// Success: 5
+// Success: 6
 func main() {
 	if len(os.Args) < 3 {
 		log.Println("Need: GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_URL_CALLBACK")
@@ -180,6 +230,7 @@ func main() {
 	googleOAuthClientSecret = os.Args[2]
 	googleOAuthURLCallback = os.Args[3]
 	http.HandleFunc("/", page)
+	http.HandleFunc("/google_oauth", googleOAuth)
 	http.HandleFunc("/callback_google_oauth", callbackGoogleOAuth)
 	http.ListenAndServe(":8080", nil)
 }
