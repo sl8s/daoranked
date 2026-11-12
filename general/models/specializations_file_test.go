@@ -108,23 +108,3 @@ func TestSpecializationsFileFuncToMaps(t *testing.T) {
 		ssF.ToMaps(),
 	)
 }
-
-func TestSpecializationsFileFuncNewSpecializationsFile(t *testing.T) {
-	// Success
-	nSsF := NewSpecializationsFile(
-		[]SpecializationFile{
-			specializationFile{id: "id0", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&specializationsFile{
-			array: []SpecializationFile{
-				specializationFile{id: "id0", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nSsF,
-	)
-}

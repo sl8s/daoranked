@@ -110,23 +110,3 @@ func TestOriginsFileFuncToMaps(t *testing.T) {
 		osF.ToMaps(),
 	)
 }
-
-func TestOriginsFileFuncNewOriginsFile(t *testing.T) {
-	// Success
-	nOsF := NewOriginsFile(
-		[]OriginFile{
-			originFile{originId: "originId0", raceId: "raceId2", classId: "classId3", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			originFile{originId: "originId1", raceId: "raceId2", classId: "classId3", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&originsFile{
-			array: []OriginFile{
-				originFile{originId: "originId0", raceId: "raceId2", classId: "classId3", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				originFile{originId: "originId1", raceId: "raceId2", classId: "classId3", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nOsF,
-	)
-}

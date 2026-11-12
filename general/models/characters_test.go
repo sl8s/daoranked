@@ -117,23 +117,3 @@ func TestCharactersFuncToMaps(t *testing.T) {
 		cs.ToMaps(),
 	)
 }
-
-func TestCharactersFuncNewCharacters(t *testing.T) {
-	// Success
-	nCs := NewCharacters(
-		[]Character{
-			character{id: "id0", userId: "userId", iteration: 1, createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), deadAt: time.Date(2010, time.November, 10, 23, 0, 0, 0, time.UTC), genderId: "genderId", raceId: "raceId", classId: "classId", originId: "originId"},
-			character{id: "id1", userId: "userId", iteration: 1, createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), deadAt: time.Date(2010, time.November, 10, 23, 0, 0, 0, time.UTC), genderId: "genderId", raceId: "raceId", classId: "classId", originId: "originId"},
-		},
-	).(*characters)
-	assert.Equal(
-		t,
-		&characters{
-			array: []Character{
-				character{id: "id0", userId: "userId", iteration: 1, createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), deadAt: time.Date(2010, time.November, 10, 23, 0, 0, 0, time.UTC), genderId: "genderId", raceId: "raceId", classId: "classId", originId: "originId"},
-				character{id: "id1", userId: "userId", iteration: 1, createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), deadAt: time.Date(2010, time.November, 10, 23, 0, 0, 0, time.UTC), genderId: "genderId", raceId: "raceId", classId: "classId", originId: "originId"},
-			},
-		},
-		nCs,
-	)
-}

@@ -107,23 +107,3 @@ func TestGoogleUsersFuncToMaps(t *testing.T) {
 		gUs.ToMaps(),
 	)
 }
-
-func TestGoogleUsersFuncNewGoogleUsers(t *testing.T) {
-	// Success
-	nGUs := NewGoogleUsers(
-		[]GoogleUser{
-			googleUser{id: "id0", userId: "userId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), email: "google@gmail.com"},
-			googleUser{id: "id1", userId: "userId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), email: "google@gmail.com"},
-		},
-	)
-	assert.Equal(
-		t,
-		&googleUsers{
-			array: []GoogleUser{
-				googleUser{id: "id0", userId: "userId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), email: "google@gmail.com"},
-				googleUser{id: "id1", userId: "userId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), email: "google@gmail.com"},
-			},
-		},
-		nGUs,
-	)
-}

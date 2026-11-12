@@ -36,9 +36,3 @@ func (rSXML rootStoryXML) ToMap() map[string]any {
 
 func (rSXML rootStoryXML) final() {
 }
-
-func NewRootStoryXML(storyXML StoryXML) RootStoryXML {
-	return rootStoryXML{
-		storyXML: storyXML,
-	}
-}

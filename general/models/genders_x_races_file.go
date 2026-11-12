@@ -41,9 +41,3 @@ func (gsXRsF *gendersXRacesFile) ToMaps() []map[string]any {
 
 func (gsXRsF *gendersXRacesFile) final() {
 }
-
-func NewGendersXRacesFile(array []GenderXRaceFile) GendersXRacesFile[GenderXRaceFile] {
-	return &gendersXRacesFile{
-		array: array,
-	}
-}

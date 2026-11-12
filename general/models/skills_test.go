@@ -104,23 +104,3 @@ func TestSkillsFuncToMaps(t *testing.T) {
 		ss.ToMaps(),
 	)
 }
-
-func TestSkillsFuncNewSkills(t *testing.T) {
-	// Success
-	nSs := NewSkills(
-		[]Skill{
-			skill{id: "id0", levelId: "levelId", referenceId: "referenceId"},
-			skill{id: "id1", levelId: "levelId", referenceId: "referenceId"},
-		},
-	)
-	assert.Equal(
-		t,
-		&skills{
-			array: []Skill{
-				skill{id: "id0", levelId: "levelId", referenceId: "referenceId"},
-				skill{id: "id1", levelId: "levelId", referenceId: "referenceId"},
-			},
-		},
-		nSs,
-	)
-}

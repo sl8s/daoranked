@@ -60,12 +60,3 @@ func (sXML storyXML) ToMap() map[string]any {
 
 func (sXML storyXML) final() {
 }
-
-func NewStoryXML(version string, name string, module string, eventListXML EventListXML) StoryXML {
-	return storyXML{
-		version:      version,
-		name:         name,
-		module:       module,
-		eventListXML: eventListXML,
-	}
-}

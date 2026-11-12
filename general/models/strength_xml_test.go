@@ -38,13 +38,3 @@ func TestStrengthXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, sXML.ToMap())
 }
-
-func TestStrengthXMLFuncNewStrengthXML(t *testing.T) {
-	// Success
-	nSXML := NewStrengthXML("0", "2")
-	assert.Equal(
-		t,
-		strengthXML{base: "0", modifier: "2"},
-		nSXML,
-	)
-}

@@ -100,23 +100,3 @@ func TestVersionsFuncToMaps(t *testing.T) {
 		vs.ToMaps(),
 	)
 }
-
-func TestVersionsFuncNewVersions(t *testing.T) {
-	// Success
-	nVs := NewVersions(
-		[]Version{
-			version{str: "id0"},
-			version{str: "id1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&versions{
-			array: []Version{
-				version{str: "id0"},
-				version{str: "id1"},
-			},
-		},
-		nVs,
-	)
-}

@@ -44,10 +44,3 @@ func (cXML constitutionXML) ToMap() map[string]any {
 
 func (cXML constitutionXML) final() {
 }
-
-func NewConstitutionXML(base string, modifier string) ConstitutionXML {
-	return constitutionXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

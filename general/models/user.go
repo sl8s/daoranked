@@ -56,12 +56,3 @@ func (u user) ToMap() map[string]any {
 
 func (u user) final() {
 }
-
-func NewUser(id string, createdAt time.Time, name string, typeOAuth string) User {
-	return user{
-		id:        id,
-		createdAt: createdAt,
-		name:      name,
-		typeOAuth: typeOAuth,
-	}
-}

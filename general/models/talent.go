@@ -47,11 +47,3 @@ func (t talent) ToMap() map[string]any {
 
 func (t talent) final() {
 }
-
-func NewTalent(id string, levelId string, referenceId string) Talent {
-	return talent{
-		id:          id,
-		levelId:     levelId,
-		referenceId: referenceId,
-	}
-}

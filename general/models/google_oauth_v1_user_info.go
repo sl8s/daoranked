@@ -79,15 +79,3 @@ func (gOAVUI googleOAuthV1UserInfo) ToMap() map[string]any {
 
 func (gOAVUI googleOAuthV1UserInfo) final() {
 }
-
-func NewGoogleOAuthV1UserInfo(id string, email string, verifiedEmail bool, name string, givenName string, familyName string, picture string) GoogleOAuthV1UserInfo {
-	return googleOAuthV1UserInfo{
-		id:            id,
-		email:         email,
-		verifiedEmail: verifiedEmail,
-		name:          name,
-		givenName:     givenName,
-		familyName:    familyName,
-		picture:       picture,
-	}
-}

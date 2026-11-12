@@ -41,9 +41,3 @@ func (ssXML *sksXML) ToMaps() []map[string]any {
 
 func (ssXML *sksXML) final() {
 }
-
-func NewSksXML(array []SkXML) SksXML[SkXML] {
-	return &sksXML{
-		array: array,
-	}
-}

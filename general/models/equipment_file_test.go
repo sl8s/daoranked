@@ -59,13 +59,3 @@ func TestEquipmentFileFuncToMap(t *testing.T) {
 		"url":            "uRL",
 	}, eF.ToMap())
 }
-
-func TestEquipmentFileFuncNewEquipmentFile(t *testing.T) {
-	// Success
-	nEF := NewEquipmentFile("referenceId1", "requiredStats", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		equipmentFile{referenceId: "referenceId1", requiredStats: "requiredStats", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nEF,
-	)
-}

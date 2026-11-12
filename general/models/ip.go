@@ -53,11 +53,3 @@ func (i iP) ToMap() map[string]any {
 
 func (i iP) final() {
 }
-
-func NewIP(userId string, updatedAt time.Time, ip string) IP {
-	return iP{
-		userId:    userId,
-		updatedAt: updatedAt,
-		ip:        ip,
-	}
-}

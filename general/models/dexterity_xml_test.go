@@ -38,13 +38,3 @@ func TestDexterityXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, dXML.ToMap())
 }
-
-func TestDexterityXMLFuncNewDexterityXML(t *testing.T) {
-	// Success
-	nDXML := NewDexterityXML("0", "2")
-	assert.Equal(
-		t,
-		dexterityXML{base: "0", modifier: "2"},
-		nDXML,
-	)
-}

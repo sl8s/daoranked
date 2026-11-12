@@ -34,9 +34,3 @@ func (t token) ToMap() map[string]any {
 
 func (t token) final() {
 }
-
-func NewToken(str string) Token {
-	return token{
-		str: str,
-	}
-}

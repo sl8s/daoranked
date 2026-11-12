@@ -63,13 +63,3 @@ func (sF skillFile) ToMap() map[string]any {
 
 func (sF skillFile) final() {
 }
-
-func NewSkillFile(id string, parent string, name string, imageURL string, uRL string) SkillFile {
-	return skillFile{
-		id:       id,
-		parent:   parent,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

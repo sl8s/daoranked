@@ -41,9 +41,3 @@ func (osF *originsFile) ToMaps() []map[string]any {
 
 func (osF *originsFile) final() {
 }
-
-func NewOriginsFile(array []OriginFile) OriginsFile[OriginFile] {
-	return &originsFile{
-		array: array,
-	}
-}

@@ -104,23 +104,3 @@ func TestLifecycleRulesFileFuncToMaps(t *testing.T) {
 		lRsF.ToMaps(),
 	)
 }
-
-func TestLifecycleRulesFileFuncNewLifecycleRulesFile(t *testing.T) {
-	// Success
-	nLRsF := NewLifecycleRulesFile(
-		[]LifecycleRuleFile{
-			lifecycleRuleFile{firstCreationDay: 0, latestCreationDay: 9, deathDay: 10},
-			lifecycleRuleFile{firstCreationDay: 1, latestCreationDay: 9, deathDay: 10},
-		},
-	)
-	assert.Equal(
-		t,
-		&lifecycleRulesFile{
-			array: []LifecycleRuleFile{
-				lifecycleRuleFile{firstCreationDay: 0, latestCreationDay: 9, deathDay: 10},
-				lifecycleRuleFile{firstCreationDay: 1, latestCreationDay: 9, deathDay: 10},
-			},
-		},
-		nLRsF,
-	)
-}

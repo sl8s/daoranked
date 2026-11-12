@@ -159,13 +159,3 @@ func TestLevelFuncToMap(t *testing.T) {
 		"physique_modifier":  0,
 	}, l.ToMap())
 }
-
-func TestLevelFuncNewLevel(t *testing.T) {
-	// Success
-	nL := NewLevel("id1", "characterId", time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), 1, 0, 10, 200, 150, 20, 0, 18, 0, 12, 0, 12, 0, 20, 0, 15, 0).(level)
-	assert.Equal(
-		t,
-		level{id: "id1", characterId: "characterId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), level: 1, experience: 0, money: 10, hP: 200, stamina: 150, strength: 20, strengthModifier: 0, dexterity: 18, dexterityModifier: 0, willpower: 12, willpowerModifier: 0, magic: 12, magicModifier: 0, cunning: 20, cunningModifier: 0, physique: 15, physiqueModifier: 0},
-		nL,
-	)
-}

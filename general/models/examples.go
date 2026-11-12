@@ -41,9 +41,3 @@ func (es *examples) ToMaps() []map[string]any {
 
 func (es *examples) final() {
 }
-
-func NewExamples(array []Example) Examples[Example] {
-	return &examples{
-		array: array,
-	}
-}

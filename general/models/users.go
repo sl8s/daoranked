@@ -41,9 +41,3 @@ func (us *users) ToMaps() []map[string]any {
 
 func (us *users) final() {
 }
-
-func NewUsers(array []User) Users[User] {
-	return &users{
-		array: array,
-	}
-}

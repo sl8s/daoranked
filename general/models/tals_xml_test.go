@@ -100,23 +100,3 @@ func TestTalsXMLFuncToMaps(t *testing.T) {
 		tsXML.ToMaps(),
 	)
 }
-
-func TestTalsXMLFuncNewTalsXML(t *testing.T) {
-	// Success
-	nTsXML := NewTalsXML(
-		[]TalXML{
-			talXML{id: "0"},
-			talXML{id: "1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&talsXML{
-			array: []TalXML{
-				talXML{id: "0"},
-				talXML{id: "1"},
-			},
-		},
-		nTsXML,
-	)
-}

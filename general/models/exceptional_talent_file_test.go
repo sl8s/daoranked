@@ -46,13 +46,3 @@ func TestExceptionalTalentFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, eTF.ToMap())
 }
-
-func TestExceptionalTalentFileFuncNewExceptionalTalentFile(t *testing.T) {
-	// Success
-	nETF := NewExceptionalTalentFile("id1", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		exceptionalTalentFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nETF,
-	)
-}

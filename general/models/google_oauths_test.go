@@ -110,23 +110,3 @@ func TestGoogleOAuthsFuncToMaps(t *testing.T) {
 		gOAs.ToMaps(),
 	)
 }
-
-func TestGoogleOAuthsFuncNewGoogleOAuths(t *testing.T) {
-	// Success
-	nGOAs := NewGoogleOAuths(
-		[]GoogleOAuth{
-			googleOAuth{accessToken: "accessToken0", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"},
-			googleOAuth{accessToken: "accessToken1", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"},
-		},
-	)
-	assert.Equal(
-		t,
-		&googleOAuths{
-			array: []GoogleOAuth{
-				googleOAuth{accessToken: "accessToken0", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"},
-				googleOAuth{accessToken: "accessToken1", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"},
-			},
-		},
-		nGOAs,
-	)
-}

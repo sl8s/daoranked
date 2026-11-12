@@ -41,9 +41,3 @@ func (csF *classesFile) ToMaps() []map[string]any {
 
 func (csF *classesFile) final() {
 }
-
-func NewClassesFile(array []ClassFile) ClassesFile[ClassFile] {
-	return &classesFile{
-		array: array,
-	}
-}

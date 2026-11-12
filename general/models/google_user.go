@@ -56,12 +56,3 @@ func (gU googleUser) ToMap() map[string]any {
 
 func (gU googleUser) final() {
 }
-
-func NewGoogleUser(id string, userId string, createdAt time.Time, email string) GoogleUser {
-	return googleUser{
-		id:        id,
-		userId:    userId,
-		createdAt: createdAt,
-		email:     email,
-	}
-}

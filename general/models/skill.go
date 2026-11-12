@@ -47,11 +47,3 @@ func (s skill) ToMap() map[string]any {
 
 func (s skill) final() {
 }
-
-func NewSkill(id string, levelId string, referenceId string) Skill {
-	return skill{
-		id:          id,
-		levelId:     levelId,
-		referenceId: referenceId,
-	}
-}

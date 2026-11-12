@@ -36,9 +36,3 @@ func (eIXML equippedItemsXML) ToMap() map[string]any {
 
 func (eIXML equippedItemsXML) final() {
 }
-
-func NewEquippedItemsXML(slotsXML SlotsXML[SlotXML]) EquippedItemsXML {
-	return equippedItemsXML{
-		slotsXML: slotsXML,
-	}
-}

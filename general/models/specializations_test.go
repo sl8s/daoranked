@@ -104,23 +104,3 @@ func TestSpecializationsFuncToMaps(t *testing.T) {
 		ss.ToMaps(),
 	)
 }
-
-func TestSpecializationsFuncNewSpecializations(t *testing.T) {
-	// Success
-	nSs := NewSpecializations(
-		[]Specialization{
-			specialization{id: "id0", characterId: "characterId", referenceId: "referenceId"},
-			specialization{id: "id1", characterId: "characterId", referenceId: "referenceId"},
-		},
-	)
-	assert.Equal(
-		t,
-		&specializations{
-			array: []Specialization{
-				specialization{id: "id0", characterId: "characterId", referenceId: "referenceId"},
-				specialization{id: "id1", characterId: "characterId", referenceId: "referenceId"},
-			},
-		},
-		nSs,
-	)
-}

@@ -36,9 +36,3 @@ func (tLXML talentListXML) ToMap() map[string]any {
 
 func (tLXML talentListXML) final() {
 }
-
-func NewTalentListXML(talsXML TalsXML[TalXML]) TalentListXML {
-	return talentListXML{
-		talsXML: talsXML,
-	}
-}

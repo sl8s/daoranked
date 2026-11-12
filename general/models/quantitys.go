@@ -41,9 +41,3 @@ func (qs *quantitys) ToMaps() []map[string]any {
 
 func (qs *quantitys) final() {
 }
-
-func NewQuantitys(array []Quantity) Quantitys[Quantity] {
-	return &quantitys{
-		array: array,
-	}
-}

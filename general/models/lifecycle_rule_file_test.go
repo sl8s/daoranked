@@ -45,13 +45,3 @@ func TestLifecycleRuleFileFuncToMap(t *testing.T) {
 		"death_day":           10,
 	}, lRF.ToMap())
 }
-
-func TestLifecycleRuleFileFuncNewLifecycleRuleFile(t *testing.T) {
-	// Success
-	nLRF := NewLifecycleRuleFile(1, 9, 10)
-	assert.Equal(
-		t,
-		lifecycleRuleFile{firstCreationDay: 1, latestCreationDay: 9, deathDay: 10},
-		nLRF,
-	)
-}

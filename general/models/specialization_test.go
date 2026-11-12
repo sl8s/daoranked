@@ -39,13 +39,3 @@ func TestSpecializationFuncToMap(t *testing.T) {
 		"reference_id": "referenceId",
 	}, s.ToMap())
 }
-
-func TestSpecializationFuncNewSpecialization(t *testing.T) {
-	// Success
-	nS := NewSpecialization("id1", "characterId", "referenceId")
-	assert.Equal(
-		t,
-		specialization{id: "id1", characterId: "characterId", referenceId: "referenceId"},
-		nS,
-	)
-}

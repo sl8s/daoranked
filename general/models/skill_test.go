@@ -39,13 +39,3 @@ func TestSkillFuncToMap(t *testing.T) {
 		"reference_id": "referenceId",
 	}, s.ToMap())
 }
-
-func TestSkillFuncNewSkill(t *testing.T) {
-	// Success
-	nS := NewSkill("id1", "levelId", "referenceId")
-	assert.Equal(
-		t,
-		skill{id: "id1", levelId: "levelId", referenceId: "referenceId"},
-		nS,
-	)
-}

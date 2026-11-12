@@ -41,9 +41,3 @@ func (eTsF *exceptionalTalentsFile) ToMaps() []map[string]any {
 
 func (eTsF *exceptionalTalentsFile) final() {
 }
-
-func NewExceptionalTalentsFile(array []ExceptionalTalentFile) ExceptionalTalentsFile[ExceptionalTalentFile] {
-	return &exceptionalTalentsFile{
-		array: array,
-	}
-}

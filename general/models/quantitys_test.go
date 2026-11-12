@@ -100,23 +100,3 @@ func TestQuantitysFuncToMaps(t *testing.T) {
 		qs.ToMaps(),
 	)
 }
-
-func TestQuantitysFuncNewQuantitys(t *testing.T) {
-	// Success
-	nQs := NewQuantitys(
-		[]Quantity{
-			quantity{number: 0},
-			quantity{number: 1},
-		},
-	)
-	assert.Equal(
-		t,
-		&quantitys{
-			array: []Quantity{
-				quantity{number: 0},
-				quantity{number: 1},
-			},
-		},
-		nQs,
-	)
-}

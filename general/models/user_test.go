@@ -47,13 +47,3 @@ func TestUserFuncToMap(t *testing.T) {
 		"type_oauth": "google",
 	}, u.ToMap())
 }
-
-func TestUserFuncNewUser(t *testing.T) {
-	// Success
-	nU := NewUser("id1", time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), "user", "google")
-	assert.Equal(
-		t,
-		user{id: "id1", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), name: "user", typeOAuth: "google"},
-		nU,
-	)
-}

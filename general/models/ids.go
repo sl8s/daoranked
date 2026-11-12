@@ -41,9 +41,3 @@ func (is *ids) ToMaps() []map[string]any {
 
 func (is *ids) final() {
 }
-
-func NewIds(array []Id) Ids[Id] {
-	return &ids{
-		array: array,
-	}
-}

@@ -29,13 +29,3 @@ func TestQuantityFuncToMap(t *testing.T) {
 	q := quantity{number: 1}
 	assert.Equal(t, map[string]any{"number": 1}, q.ToMap())
 }
-
-func TestQuantityFuncNewQuantity(t *testing.T) {
-	// Success
-	nQ := NewQuantity(1)
-	assert.Equal(
-		t,
-		quantity{number: 1},
-		nQ,
-	)
-}

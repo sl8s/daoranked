@@ -41,9 +41,3 @@ func (cs *coincidences) ToMaps() []map[string]any {
 
 func (cs *coincidences) final() {
 }
-
-func NewCoincidences(array []Coincidence) Coincidences[Coincidence] {
-	return &coincidences{
-		array: array,
-	}
-}

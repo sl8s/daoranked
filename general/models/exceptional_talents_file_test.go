@@ -106,23 +106,3 @@ func TestExceptionalTalentsFileFuncToMaps(t *testing.T) {
 		eTsF.ToMaps(),
 	)
 }
-
-func TestExceptionalTalentsFileFuncNewExceptionalTalentsFile(t *testing.T) {
-	// Success
-	nETsF := NewExceptionalTalentsFile(
-		[]ExceptionalTalentFile{
-			exceptionalTalentFile{id: "id0", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			exceptionalTalentFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&exceptionalTalentsFile{
-			array: []ExceptionalTalentFile{
-				exceptionalTalentFile{id: "id0", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				exceptionalTalentFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nETsF,
-	)
-}

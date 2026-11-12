@@ -44,10 +44,3 @@ func (mXML magicXML) ToMap() map[string]any {
 
 func (mXML magicXML) final() {
 }
-
-func NewMagicXML(base string, modifier string) MagicXML {
-	return magicXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

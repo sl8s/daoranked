@@ -139,23 +139,3 @@ func TestLevelsFuncToMaps(t *testing.T) {
 		ls.ToMaps(),
 	)
 }
-
-func TestLevelsFuncNewLevels(t *testing.T) {
-	// Success
-	nLs := NewLevels(
-		[]Level{
-			level{id: "id0", characterId: "characterId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), level: 1, experience: 0, money: 10, hP: 200, stamina: 150, strength: 20, strengthModifier: 0, dexterity: 18, dexterityModifier: 0, willpower: 12, willpowerModifier: 0, magic: 12, magicModifier: 0, cunning: 20, cunningModifier: 0, physique: 15, physiqueModifier: 0},
-			level{id: "id1", characterId: "characterId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), level: 1, experience: 0, money: 10, hP: 200, stamina: 150, strength: 20, strengthModifier: 0, dexterity: 18, dexterityModifier: 0, willpower: 12, willpowerModifier: 0, magic: 12, magicModifier: 0, cunning: 20, cunningModifier: 0, physique: 15, physiqueModifier: 0},
-		},
-	)
-	assert.Equal(
-		t,
-		&levels{
-			array: []Level{
-				level{id: "id0", characterId: "characterId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), level: 1, experience: 0, money: 10, hP: 200, stamina: 150, strength: 20, strengthModifier: 0, dexterity: 18, dexterityModifier: 0, willpower: 12, willpowerModifier: 0, magic: 12, magicModifier: 0, cunning: 20, cunningModifier: 0, physique: 15, physiqueModifier: 0},
-				level{id: "id1", characterId: "characterId", createdAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), level: 1, experience: 0, money: 10, hP: 200, stamina: 150, strength: 20, strengthModifier: 0, dexterity: 18, dexterityModifier: 0, willpower: 12, willpowerModifier: 0, magic: 12, magicModifier: 0, cunning: 20, cunningModifier: 0, physique: 15, physiqueModifier: 0},
-			},
-		},
-		nLs,
-	)
-}

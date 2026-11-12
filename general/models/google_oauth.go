@@ -76,14 +76,3 @@ func (gOA googleOAuth) ToMap() map[string]any {
 
 func (gOA googleOAuth) final() {
 }
-
-func NewGoogleOAuth(accessToken string, expiresIn int, idToken string, refreshToken string, scope string, tokenType string) GoogleOAuth {
-	return googleOAuth{
-		accessToken:  accessToken,
-		expiresIn:    expiresIn,
-		idToken:      idToken,
-		refreshToken: refreshToken,
-		scope:        scope,
-		tokenType:    tokenType,
-	}
-}

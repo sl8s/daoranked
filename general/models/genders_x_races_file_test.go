@@ -106,23 +106,3 @@ func TestGendersXRacesFileFuncToMaps(t *testing.T) {
 		gsXRsF.ToMaps(),
 	)
 }
-
-func TestGendersXRacesFileFuncNewGendersXRacesFile(t *testing.T) {
-	// Success
-	nGsXRsF := NewGendersXRacesFile(
-		[]GenderXRaceFile{
-			genderXRaceFile{id: "id0", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			genderXRaceFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&gendersXRacesFile{
-			array: []GenderXRaceFile{
-				genderXRaceFile{id: "id0", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				genderXRaceFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nGsXRsF,
-	)
-}

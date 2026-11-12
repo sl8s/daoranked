@@ -29,9 +29,3 @@ func (tXML talXML) ToMap() map[string]any {
 
 func (tXML talXML) final() {
 }
-
-func NewTalXML(id string) TalXML {
-	return talXML{
-		id: id,
-	}
-}

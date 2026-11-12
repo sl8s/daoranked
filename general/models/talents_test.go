@@ -104,23 +104,3 @@ func TestTalentsFuncToMaps(t *testing.T) {
 		ts.ToMaps(),
 	)
 }
-
-func TestTalentsFuncNewTalents(t *testing.T) {
-	// Success
-	nTs := NewTalents(
-		[]Talent{
-			talent{id: "id0", levelId: "levelId", referenceId: "referenceId"},
-			talent{id: "id1", levelId: "levelId", referenceId: "referenceId"},
-		},
-	)
-	assert.Equal(
-		t,
-		&talents{
-			array: []Talent{
-				talent{id: "id0", levelId: "levelId", referenceId: "referenceId"},
-				talent{id: "id1", levelId: "levelId", referenceId: "referenceId"},
-			},
-		},
-		nTs,
-	)
-}

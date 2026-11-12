@@ -46,13 +46,3 @@ func TestGenderXRaceFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, gXRF.ToMap())
 }
-
-func TestGenderXRaceFileFuncNewGenderXRaceFile(t *testing.T) {
-	// Success
-	nGXRF := NewGenderXRaceFile("id1", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		genderXRaceFile{id: "id1", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nGXRF,
-	)
-}

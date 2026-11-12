@@ -41,9 +41,3 @@ func (ss *skills) ToMaps() []map[string]any {
 
 func (ss *skills) final() {
 }
-
-func NewSkills(array []Skill) Skills[Skill] {
-	return &skills{
-		array: array,
-	}
-}

@@ -38,13 +38,3 @@ func TestCunningXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, cXML.ToMap())
 }
-
-func TestCunningXMLFuncNewCunningXML(t *testing.T) {
-	// Success
-	nCXML := NewCunningXML("0", "2")
-	assert.Equal(
-		t,
-		cunningXML{base: "0", modifier: "2"},
-		nCXML,
-	)
-}

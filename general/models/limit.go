@@ -53,11 +53,3 @@ func (l limit) ToMap() map[string]any {
 
 func (l limit) final() {
 }
-
-func NewLimit(userId string, updatedAt time.Time, numberAttemptsUploadedFiles int) Limit {
-	return limit{
-		userId:                      userId,
-		updatedAt:                   updatedAt,
-		numberAttemptsUploadedFiles: numberAttemptsUploadedFiles,
-	}
-}

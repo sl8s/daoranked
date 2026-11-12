@@ -77,14 +77,3 @@ func (oF originFile) ToMap() map[string]any {
 
 func (oF originFile) final() {
 }
-
-func NewOriginFile(originId string, raceId string, classId string, name string, imageURL string, uRL string) OriginFile {
-	return originFile{
-		originId: originId,
-		raceId:   raceId,
-		classId:  classId,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

@@ -55,12 +55,3 @@ func (e equipment) ToMap() map[string]any {
 
 func (e equipment) final() {
 }
-
-func NewEquipment(id string, levelId string, referenceId string, index int) Equipment {
-	return equipment{
-		id:          id,
-		levelId:     levelId,
-		referenceId: referenceId,
-		index:       index,
-	}
-}

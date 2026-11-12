@@ -55,12 +55,3 @@ func (gXRF genderXRaceFile) ToMap() map[string]any {
 
 func (gXRF genderXRaceFile) final() {
 }
-
-func NewGenderXRaceFile(id string, name string, imageURL string, uRL string) GenderXRaceFile {
-	return genderXRaceFile{
-		id:       id,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

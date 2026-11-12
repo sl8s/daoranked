@@ -53,13 +53,3 @@ func TestSkillFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, sF.ToMap())
 }
-
-func TestSkillFileFuncNewSkillFile(t *testing.T) {
-	// Success
-	nSF := NewSkillFile("id1", "parent", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		skillFile{id: "id1", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nSF,
-	)
-}

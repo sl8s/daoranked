@@ -87,13 +87,3 @@ func TestTalentFileFuncToMap(t *testing.T) {
 		"url":            "uRL",
 	}, tF.ToMap())
 }
-
-func TestTalentFileFuncNewTalentFile(t *testing.T) {
-	// Success
-	nTF := NewTalentFile("talentId1", "classId", "skillId", 1, "requiredStats", "parent", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		talentFile{talentId: "talentId1", classId: "classId", skillId: "skillId", requiredLevel: 1, requiredStats: "requiredStats", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nTF,
-	)
-}

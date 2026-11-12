@@ -59,13 +59,3 @@ func TestClassFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, cF.ToMap())
 }
-
-func TestClassFileFuncNewClassFile(t *testing.T) {
-	// Success
-	nCF := NewClassFile("classId1", "raceId2", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nCF,
-	)
-}

@@ -41,9 +41,3 @@ func (ssXML *slotsXML) ToMaps() []map[string]any {
 
 func (ssXML *slotsXML) final() {
 }
-
-func NewSlotsXML(array []SlotXML) SlotsXML[SlotXML] {
-	return &slotsXML{
-		array: array,
-	}
-}

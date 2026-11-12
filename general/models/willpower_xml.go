@@ -44,10 +44,3 @@ func (wXML willpowerXML) ToMap() map[string]any {
 
 func (wXML willpowerXML) final() {
 }
-
-func NewWillpowerXML(base string, modifier string) WillpowerXML {
-	return willpowerXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

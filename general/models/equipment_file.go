@@ -68,13 +68,3 @@ func (eF equipmentFile) ToMap() map[string]any {
 
 func (eF equipmentFile) final() {
 }
-
-func NewEquipmentFile(referenceId string, requiredStats string, name string, imageURL string, uRL string) EquipmentFile {
-	return equipmentFile{
-		referenceId:   referenceId,
-		requiredStats: requiredStats,
-		name:          name,
-		imageURL:      imageURL,
-		uRL:           uRL,
-	}
-}

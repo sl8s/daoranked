@@ -29,13 +29,3 @@ func TestIdFuncToMap(t *testing.T) {
 	i := id{str: "id1"}
 	assert.Equal(t, map[string]any{"id": "id1"}, i.ToMap())
 }
-
-func TestIdFuncNewId(t *testing.T) {
-	// Success
-	nI := NewId("id1")
-	assert.Equal(
-		t,
-		id{str: "id1"},
-		nI,
-	)
-}

@@ -41,9 +41,3 @@ func (ssF *skillsFile) ToMaps() []map[string]any {
 
 func (ssF *skillsFile) final() {
 }
-
-func NewSkillsFile(array []SkillFile) SkillsFile[SkillFile] {
-	return &skillsFile{
-		array: array,
-	}
-}

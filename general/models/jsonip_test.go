@@ -29,13 +29,3 @@ func TestJsonipFuncToMap(t *testing.T) {
 	j := jsonip{ip: "id1"}
 	assert.Equal(t, map[string]any{"ip": "id1"}, j.ToMap())
 }
-
-func TestJsonipFuncNewJsonip(t *testing.T) {
-	// Success
-	nJ := NewJsonip("id1")
-	assert.Equal(
-		t,
-		jsonip{ip: "id1"},
-		nJ,
-	)
-}

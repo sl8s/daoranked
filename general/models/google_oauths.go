@@ -41,9 +41,3 @@ func (gOAs *googleOAuths) ToMaps() []map[string]any {
 
 func (gOAs *googleOAuths) final() {
 }
-
-func NewGoogleOAuths(array []GoogleOAuth) GoogleOAuths[GoogleOAuth] {
-	return &googleOAuths{
-		array: array,
-	}
-}

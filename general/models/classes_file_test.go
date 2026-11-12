@@ -108,23 +108,3 @@ func TestClassesFileFuncToMaps(t *testing.T) {
 		csF.ToMaps(),
 	)
 }
-
-func TestClassesFileFuncNewClassesFile(t *testing.T) {
-	// Success
-	nCsF := NewClassesFile(
-		[]ClassFile{
-			classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&classesFile{
-			array: []ClassFile{
-				classFile{classId: "classId0", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				classFile{classId: "classId1", raceId: "raceId2", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nCsF,
-	)
-}

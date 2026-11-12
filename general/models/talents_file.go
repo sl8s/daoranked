@@ -41,9 +41,3 @@ func (tsF *talentsFile) ToMaps() []map[string]any {
 
 func (tsF *talentsFile) final() {
 }
-
-func NewTalentsFile(array []TalentFile) TalentsFile[TalentFile] {
-	return &talentsFile{
-		array: array,
-	}
-}

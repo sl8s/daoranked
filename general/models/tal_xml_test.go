@@ -23,13 +23,3 @@ func TestTalXMLFuncToMap(t *testing.T) {
 	tXML := talXML{id: "1"}
 	assert.Equal(t, map[string]any{"-ID": "1"}, tXML.ToMap())
 }
-
-func TestTalXMLFuncNewTalXML(t *testing.T) {
-	// Success
-	nTXML := NewTalXML("1")
-	assert.Equal(
-		t,
-		talXML{id: "1"},
-		nTXML,
-	)
-}

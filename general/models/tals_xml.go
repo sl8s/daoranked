@@ -41,9 +41,3 @@ func (tsXML *talsXML) ToMaps() []map[string]any {
 
 func (tsXML *talsXML) final() {
 }
-
-func NewTalsXML(array []TalXML) TalsXML[TalXML] {
-	return &talsXML{
-		array: array,
-	}
-}

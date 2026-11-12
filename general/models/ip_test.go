@@ -46,13 +46,3 @@ func TestIPFuncToMap(t *testing.T) {
 		"ip":         "192.152.32.21",
 	}, i.ToMap())
 }
-
-func TestIPFuncNewIP(t *testing.T) {
-	// Success
-	nI := NewIP("userId1", time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), "192.152.32.21")
-	assert.Equal(
-		t,
-		iP{userId: "userId1", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), ip: "192.152.32.21"},
-		nI,
-	)
-}

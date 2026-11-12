@@ -74,13 +74,3 @@ func TestTokenPayloadFuncToMap(t *testing.T) {
 		"exp":             5,
 	}, tP.ToMap())
 }
-
-func TestTokenPayloadFuncNewTokenPayload(t *testing.T) {
-	// Success
-	tP := NewTokenPayload("id1", time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), "userName1", "userTypeOAuth", "ipIp", 1, 5).(tokenPayload)
-	assert.Equal(
-		t,
-		tokenPayload{userId: "id1", userCreatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), userName: "userName1", userTypeOAuth: "userTypeOAuth", ipIp: "ipIp", iat: 1, exp: 5},
-		tP,
-	)
-}

@@ -69,13 +69,3 @@ func (cF classFile) ToMap() map[string]any {
 
 func (cF classFile) final() {
 }
-
-func NewClassFile(classId string, raceId string, name string, imageURL string, uRL string) ClassFile {
-	return classFile{
-		classId:  classId,
-		raceId:   raceId,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

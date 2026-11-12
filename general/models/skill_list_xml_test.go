@@ -98,26 +98,3 @@ func TestSkillListXMLFuncToMap(t *testing.T) {
 		},
 	}, sLXML.ToMap())
 }
-
-func TestSkillListXMLFuncNewSkillListXML(t *testing.T) {
-	// Success
-	nSLXML := NewSkillListXML(&sksXML{
-		array: []SkXML{
-			skXML{id: "0"},
-			skXML{id: "1"},
-		},
-	},
-	)
-	assert.Equal(
-		t,
-		skillListXML{
-			sksXML: &sksXML{
-				array: []SkXML{
-					skXML{id: "0"},
-					skXML{id: "1"},
-				},
-			},
-		},
-		nSLXML,
-	)
-}

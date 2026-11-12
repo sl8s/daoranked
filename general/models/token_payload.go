@@ -85,22 +85,3 @@ func (tP tokenPayload) ToMap() map[string]any {
 
 func (tP tokenPayload) final() {
 }
-
-func NewTokenPayload(
-	userId string,
-	userCreatedAt time.Time,
-	userName string,
-	userTypeOAuth string,
-	ipIp string,
-	iat int,
-	exp int) TokenPayload {
-	return tokenPayload{
-		userId:        userId,
-		userCreatedAt: userCreatedAt,
-		userName:      userName,
-		userTypeOAuth: userTypeOAuth,
-		ipIp:          ipIp,
-		iat:           iat,
-		exp:           exp,
-	}
-}

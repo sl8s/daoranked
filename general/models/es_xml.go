@@ -41,9 +41,3 @@ func (esqXML *esXML) ToMaps() []map[string]any {
 
 func (esqXML *esXML) final() {
 }
-
-func NewEsXML(array []EXML) EsXML[EXML] {
-	return &esXML{
-		array: array,
-	}
-}

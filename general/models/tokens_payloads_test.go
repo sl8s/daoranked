@@ -113,23 +113,3 @@ func TestTokensPayloadsFuncToMaps(t *testing.T) {
 		tsPs.ToMaps(),
 	)
 }
-
-func TestTokensPayloadsFuncNewTokensPayloads(t *testing.T) {
-	// Success
-	tsPs := NewTokensPayloads(
-		[]TokenPayload{
-			tokenPayload{userId: "id0", userCreatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), userName: "userName1", userTypeOAuth: "userTypeOAuth", ipIp: "ipIp", iat: 1, exp: 5},
-			tokenPayload{userId: "id1", userCreatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), userName: "userName1", userTypeOAuth: "userTypeOAuth", ipIp: "ipIp", iat: 1, exp: 5},
-		},
-	)
-	assert.Equal(
-		t,
-		&tokensPayloads{
-			array: []TokenPayload{
-				tokenPayload{userId: "id0", userCreatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), userName: "userName1", userTypeOAuth: "userTypeOAuth", ipIp: "ipIp", iat: 1, exp: 5},
-				tokenPayload{userId: "id1", userCreatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), userName: "userName1", userTypeOAuth: "userTypeOAuth", ipIp: "ipIp", iat: 1, exp: 5},
-			},
-		},
-		tsPs,
-	)
-}

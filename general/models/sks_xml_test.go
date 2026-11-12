@@ -100,23 +100,3 @@ func TestSksXMLFuncToMaps(t *testing.T) {
 		ssXML.ToMaps(),
 	)
 }
-
-func TestSksXMLFuncNewSksXML(t *testing.T) {
-	// Success
-	nSsXML := NewSksXML(
-		[]SkXML{
-			skXML{id: "0"},
-			skXML{id: "1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&sksXML{
-			array: []SkXML{
-				skXML{id: "0"},
-				skXML{id: "1"},
-			},
-		},
-		nSsXML,
-	)
-}

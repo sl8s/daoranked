@@ -23,13 +23,3 @@ func TestExampleFuncToMap(t *testing.T) {
 	e := example{id: "id1"}
 	assert.Equal(t, map[string]any{"id": "id1"}, e.ToMap())
 }
-
-func TestExampleFuncNewExample(t *testing.T) {
-	// Success
-	nE := NewExample("id1")
-	assert.Equal(
-		t,
-		example{id: "id1"},
-		nE,
-	)
-}

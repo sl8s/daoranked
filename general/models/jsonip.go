@@ -34,9 +34,3 @@ func (j jsonip) ToMap() map[string]any {
 
 func (j jsonip) final() {
 }
-
-func NewJsonip(ip string) Jsonip {
-	return jsonip{
-		ip: ip,
-	}
-}

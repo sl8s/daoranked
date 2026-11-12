@@ -64,18 +64,3 @@ func (eqXML eXML) ToMap() map[string]any {
 
 func (eqXML eXML) final() {
 }
-
-func NewEXML(
-	id string,
-	t string,
-	uTC time.Time,
-	l string,
-	levelDataXML LevelDataXML) EXML {
-	return eXML{
-		id:           id,
-		t:            t,
-		uTC:          uTC,
-		l:            l,
-		levelDataXML: levelDataXML,
-	}
-}

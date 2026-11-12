@@ -41,9 +41,3 @@ func (ts *tokens) ToMaps() []map[string]any {
 
 func (ts *tokens) final() {
 }
-
-func NewTokens(array []Token) Tokens[Token] {
-	return &tokens{
-		array: array,
-	}
-}

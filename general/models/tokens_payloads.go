@@ -41,9 +41,3 @@ func (tsps *tokensPayloads) ToMaps() []map[string]any {
 
 func (tsps *tokensPayloads) final() {
 }
-
-func NewTokensPayloads(array []TokenPayload) TokensPayloads[TokenPayload] {
-	return &tokensPayloads{
-		array: array,
-	}
-}

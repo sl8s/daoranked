@@ -67,13 +67,3 @@ func TestGoogleOAuthV1UserInfoFuncToMap(t *testing.T) {
 		"picture":        "picture",
 	}, gOAVUI.ToMap())
 }
-
-func TestGoogleOAuthV1UserInfoFuncNewGoogleOAuthV1UserInfo(t *testing.T) {
-	// Success
-	nGOAVUI := NewGoogleOAuthV1UserInfo("id0", "google@gmail.com", true, "name", "givenName", "familyName", "picture")
-	assert.Equal(
-		t,
-		googleOAuthV1UserInfo{id: "id0", email: "google@gmail.com", verifiedEmail: true, name: "name", givenName: "givenName", familyName: "familyName", picture: "picture"},
-		nGOAVUI,
-	)
-}

@@ -106,23 +106,3 @@ func TestEquipmentsFuncToMaps(t *testing.T) {
 		es.ToMaps(),
 	)
 }
-
-func TestEquipmentsFuncNewEquipments(t *testing.T) {
-	// Success
-	nEs := NewEquipments(
-		[]Equipment{
-			equipment{id: "id0", levelId: "levelId", referenceId: "referenceId", index: 0},
-			equipment{id: "id1", levelId: "levelId", referenceId: "referenceId", index: 0},
-		},
-	)
-	assert.Equal(
-		t,
-		&equipments{
-			array: []Equipment{
-				equipment{id: "id0", levelId: "levelId", referenceId: "referenceId", index: 0},
-				equipment{id: "id1", levelId: "levelId", referenceId: "referenceId", index: 0},
-			},
-		},
-		nEs,
-	)
-}

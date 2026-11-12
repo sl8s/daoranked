@@ -100,23 +100,3 @@ func TestCoincidencesFuncToMaps(t *testing.T) {
 		cs.ToMaps(),
 	)
 }
-
-func TestCoincidencesFuncNewCoincidences(t *testing.T) {
-	// Success
-	nCs := NewCoincidences(
-		[]Coincidence{
-			coincidence{hasMatched: false},
-			coincidence{hasMatched: true},
-		},
-	)
-	assert.Equal(
-		t,
-		&coincidences{
-			array: []Coincidence{
-				coincidence{hasMatched: false},
-				coincidence{hasMatched: true},
-			},
-		},
-		nCs,
-	)
-}

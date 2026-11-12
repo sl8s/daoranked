@@ -41,9 +41,3 @@ func (es *equipments) ToMaps() []map[string]any {
 
 func (es *equipments) final() {
 }
-
-func NewEquipments(array []Equipment) Equipments[Equipment] {
-	return &equipments{
-		array: array,
-	}
-}

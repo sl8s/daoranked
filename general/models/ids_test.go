@@ -100,23 +100,3 @@ func TestIdsFuncToMaps(t *testing.T) {
 		is.ToMaps(),
 	)
 }
-
-func TestIdsFuncNewIds(t *testing.T) {
-	// Success
-	nIs := NewIds(
-		[]Id{
-			id{str: "id0"},
-			id{str: "id1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&ids{
-			array: []Id{
-				id{str: "id0"},
-				id{str: "id1"},
-			},
-		},
-		nIs,
-	)
-}

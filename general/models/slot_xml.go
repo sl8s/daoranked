@@ -52,11 +52,3 @@ func (sXML slotXML) ToMap() map[string]any {
 
 func (sXML slotXML) final() {
 }
-
-func NewSlotXML(index string, resRef string, stackSize string) SlotXML {
-	return slotXML{
-		index:     index,
-		resRef:    resRef,
-		stackSize: stackSize,
-	}
-}

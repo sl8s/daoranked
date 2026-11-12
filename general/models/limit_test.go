@@ -46,13 +46,3 @@ func TestLimitFuncToMap(t *testing.T) {
 		"number_attempts_uploaded_files": 3,
 	}, l.ToMap())
 }
-
-func TestLimitFuncNewLimit(t *testing.T) {
-	// Success
-	nL := NewLimit("userId", time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), 3)
-	assert.Equal(
-		t,
-		limit{userId: "userId", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), numberAttemptsUploadedFiles: 3},
-		nL,
-	)
-}

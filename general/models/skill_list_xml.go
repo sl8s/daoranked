@@ -36,9 +36,3 @@ func (sLXML skillListXML) ToMap() map[string]any {
 
 func (sLXML skillListXML) final() {
 }
-
-func NewSkillListXML(sksXML SksXML[SkXML]) SkillListXML {
-	return skillListXML{
-		sksXML: sksXML,
-	}
-}

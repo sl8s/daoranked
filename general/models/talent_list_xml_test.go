@@ -98,26 +98,3 @@ func TestTalentListXMLFuncToMap(t *testing.T) {
 		},
 	}, tLXML.ToMap())
 }
-
-func TestTalentListXMLFuncNewTalentListXML(t *testing.T) {
-	// Success
-	nTLXML := NewTalentListXML(&talsXML{
-		array: []TalXML{
-			talXML{id: "0"},
-			talXML{id: "1"},
-		},
-	},
-	)
-	assert.Equal(
-		t,
-		talentListXML{
-			talsXML: &talsXML{
-				array: []TalXML{
-					talXML{id: "0"},
-					talXML{id: "1"},
-				},
-			},
-		},
-		nTLXML,
-	)
-}

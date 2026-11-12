@@ -105,23 +105,3 @@ func TestIPsFuncToMaps(t *testing.T) {
 		iPs.ToMaps(),
 	)
 }
-
-func TestIPsFuncNewIPs(t *testing.T) {
-	// Success
-	nIPs := NewIPs(
-		[]IP{
-			iP{userId: "userId0", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), ip: "192.152.32.21"},
-			iP{userId: "userId1", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), ip: "192.152.32.21"},
-		},
-	)
-	assert.Equal(
-		t,
-		&iPs{
-			array: []IP{
-				iP{userId: "userId0", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), ip: "192.152.32.21"},
-				iP{userId: "userId1", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), ip: "192.152.32.21"},
-			},
-		},
-		nIPs,
-	)
-}

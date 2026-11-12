@@ -44,10 +44,3 @@ func (dXML dexterityXML) ToMap() map[string]any {
 
 func (dXML dexterityXML) final() {
 }
-
-func NewDexterityXML(base string, modifier string) DexterityXML {
-	return dexterityXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

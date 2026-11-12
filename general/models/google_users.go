@@ -41,9 +41,3 @@ func (gUs *googleUsers) ToMaps() []map[string]any {
 
 func (gUs *googleUsers) final() {
 }
-
-func NewGoogleUsers(array []GoogleUser) GoogleUsers[GoogleUser] {
-	return &googleUsers{
-		array: array,
-	}
-}

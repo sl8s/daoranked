@@ -41,9 +41,3 @@ func (ss *specializations) ToMaps() []map[string]any {
 
 func (ss *specializations) final() {
 }
-
-func NewSpecializations(array []Specialization) Specializations[Specialization] {
-	return &specializations{
-		array: array,
-	}
-}

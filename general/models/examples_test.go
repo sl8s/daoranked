@@ -100,23 +100,3 @@ func TestExamplesFuncToMaps(t *testing.T) {
 		es.ToMaps(),
 	)
 }
-
-func TestExamplesFuncNewExamples(t *testing.T) {
-	// Success
-	es := NewExamples(
-		[]Example{
-			example{id: "id0"},
-			example{id: "id1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&examples{
-			array: []Example{
-				example{id: "id0"},
-				example{id: "id1"},
-			},
-		},
-		es,
-	)
-}

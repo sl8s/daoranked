@@ -96,17 +96,3 @@ func (c character) ToMap() map[string]any {
 
 func (c character) final() {
 }
-
-func NewCharacter(id string, userId string, iteration int, createdAt time.Time, deadAt time.Time, genderId string, raceId string, classId string, originId string) Character {
-	return character{
-		id:        id,
-		userId:    userId,
-		iteration: iteration,
-		createdAt: createdAt,
-		deadAt:    deadAt,
-		genderId:  genderId,
-		raceId:    raceId,
-		classId:   classId,
-		originId:  originId,
-	}
-}

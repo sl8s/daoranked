@@ -63,13 +63,3 @@ func (sF specializationFile) ToMap() map[string]any {
 
 func (sF specializationFile) final() {
 }
-
-func NewSpecializationFile(id string, classId string, name string, imageURL string, uRL string) SpecializationFile {
-	return specializationFile{
-		id:       id,
-		classId:  classId,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

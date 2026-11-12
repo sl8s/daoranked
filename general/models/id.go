@@ -34,9 +34,3 @@ func (i id) ToMap() map[string]any {
 
 func (i id) final() {
 }
-
-func NewId(str string) Id {
-	return id{
-		str: str,
-	}
-}

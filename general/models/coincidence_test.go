@@ -29,13 +29,3 @@ func TestCoincidenceFuncToMap(t *testing.T) {
 	c := coincidence{hasMatched: false}
 	assert.Equal(t, map[string]any{"has_matched": false}, c.ToMap())
 }
-
-func TestCoincidenceFuncNewCoincidence(t *testing.T) {
-	// Success
-	nC := NewCoincidence(false)
-	assert.Equal(
-		t,
-		coincidence{hasMatched: false},
-		nC,
-	)
-}

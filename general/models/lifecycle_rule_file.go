@@ -53,11 +53,3 @@ func (lRF lifecycleRuleFile) ToMap() map[string]any {
 
 func (lRF lifecycleRuleFile) final() {
 }
-
-func NewLifecycleRuleFile(firstCreationDay int, latestCreationDay int, deathDay int) LifecycleRuleFile {
-	return lifecycleRuleFile{
-		firstCreationDay:  firstCreationDay,
-		latestCreationDay: latestCreationDay,
-		deathDay:          deathDay,
-	}
-}

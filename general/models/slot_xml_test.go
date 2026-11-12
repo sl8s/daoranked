@@ -45,13 +45,3 @@ func TestSlotXMLFuncToMap(t *testing.T) {
 		"-StackSize": "1",
 	}, sXML.ToMap())
 }
-
-func TestSlotXMLFuncNewSlotXML(t *testing.T) {
-	// Success
-	nSXML := NewSlotXML("1", "resRef", "1")
-	assert.Equal(
-		t,
-		slotXML{index: "1", resRef: "resRef", stackSize: "1"},
-		nSXML,
-	)
-}

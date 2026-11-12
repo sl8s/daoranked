@@ -29,9 +29,3 @@ func (sXML skXML) ToMap() map[string]any {
 
 func (sXML skXML) final() {
 }
-
-func NewSkXML(id string) SkXML {
-	return skXML{
-		id: id,
-	}
-}

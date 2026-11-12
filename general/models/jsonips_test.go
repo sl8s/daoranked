@@ -100,23 +100,3 @@ func TestJsonipsFuncToMaps(t *testing.T) {
 		js.ToMaps(),
 	)
 }
-
-func TestJsonipsFuncNewJsonips(t *testing.T) {
-	// Success
-	js := NewJsonips(
-		[]Jsonip{
-			jsonip{ip: "id0"},
-			jsonip{ip: "id1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&jsonips{
-			array: []Jsonip{
-				jsonip{ip: "id0"},
-				jsonip{ip: "id1"},
-			},
-		},
-		js,
-	)
-}

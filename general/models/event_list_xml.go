@@ -36,9 +36,3 @@ func (eLXML eventListXML) ToMap() map[string]any {
 
 func (eLXML eventListXML) final() {
 }
-
-func NewEventListXML(esXML EsXML[EXML]) EventListXML {
-	return eventListXML{
-		esXML: esXML,
-	}
-}

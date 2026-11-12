@@ -104,23 +104,3 @@ func TestSlotsXMLFuncToMaps(t *testing.T) {
 		ssXML.ToMaps(),
 	)
 }
-
-func TestSlotsXMLFuncNewSlotsXML(t *testing.T) {
-	// Success
-	nSsXML := NewSlotsXML(
-		[]SlotXML{
-			slotXML{index: "0", resRef: "resRef", stackSize: "1"},
-			slotXML{index: "1", resRef: "resRef", stackSize: "1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&slotsXML{
-			array: []SlotXML{
-				slotXML{index: "0", resRef: "resRef", stackSize: "1"},
-				slotXML{index: "1", resRef: "resRef", stackSize: "1"},
-			},
-		},
-		nSsXML,
-	)
-}

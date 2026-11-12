@@ -46,13 +46,3 @@ func TestEquipmentFuncToMap(t *testing.T) {
 		"index":        0,
 	}, e.ToMap())
 }
-
-func TestEquipmentFuncNewEquipment(t *testing.T) {
-	// Success
-	nE := NewEquipment("id1", "levelId", "referenceId", 0)
-	assert.Equal(
-		t,
-		equipment{id: "id1", levelId: "levelId", referenceId: "referenceId", index: 0},
-		nE,
-	)
-}

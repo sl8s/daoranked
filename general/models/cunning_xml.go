@@ -44,10 +44,3 @@ func (cXML cunningXML) ToMap() map[string]any {
 
 func (cXML cunningXML) final() {
 }
-
-func NewCunningXML(base string, modifier string) CunningXML {
-	return cunningXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

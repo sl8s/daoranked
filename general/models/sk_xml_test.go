@@ -23,13 +23,3 @@ func TestSkXMLFuncToMap(t *testing.T) {
 	sXML := skXML{id: "1"}
 	assert.Equal(t, map[string]any{"-ID": "1"}, sXML.ToMap())
 }
-
-func TestSkXMLFuncNewSkXML(t *testing.T) {
-	// Success
-	nSXML := NewSkXML("1")
-	assert.Equal(
-		t,
-		skXML{id: "1"},
-		nSXML,
-	)
-}

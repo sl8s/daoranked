@@ -38,13 +38,3 @@ func TestConstitutionXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, cXML.ToMap())
 }
-
-func TestConstitutionXMLFuncNewConstitutionXML(t *testing.T) {
-	// Success
-	nCXML := NewConstitutionXML("0", "2")
-	assert.Equal(
-		t,
-		constitutionXML{base: "0", modifier: "2"},
-		nCXML,
-	)
-}

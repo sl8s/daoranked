@@ -53,13 +53,3 @@ func TestSpecializationFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, sF.ToMap())
 }
-
-func TestSpecializationFileFuncNewSpecializationFile(t *testing.T) {
-	// Success
-	nSF := NewSpecializationFile("id1", "classId", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		specializationFile{id: "id1", classId: "classId", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nSF,
-	)
-}

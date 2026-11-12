@@ -38,13 +38,3 @@ func TestWillpowerXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, wXML.ToMap())
 }
-
-func TestWillpowerXMLFuncNewWillpowerXML(t *testing.T) {
-	// Success
-	nWXML := NewWillpowerXML("0", "2")
-	assert.Equal(
-		t,
-		willpowerXML{base: "0", modifier: "2"},
-		nWXML,
-	)
-}

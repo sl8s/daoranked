@@ -35,9 +35,3 @@ func (q quantity) ToMap() map[string]any {
 
 func (q quantity) final() {
 }
-
-func NewQuantity(number int) Quantity {
-	return quantity{
-		number: number,
-	}
-}

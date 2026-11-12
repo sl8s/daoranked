@@ -44,10 +44,3 @@ func (sXML strengthXML) ToMap() map[string]any {
 
 func (sXML strengthXML) final() {
 }
-
-func NewStrengthXML(base string, modifier string) StrengthXML {
-	return strengthXML{
-		base:     base,
-		modifier: modifier,
-	}
-}

@@ -41,9 +41,3 @@ func (cs *characters) ToMaps() []map[string]any {
 
 func (cs *characters) final() {
 }
-
-func NewCharacters(array []Character) Characters[Character] {
-	return &characters{
-		array: array,
-	}
-}

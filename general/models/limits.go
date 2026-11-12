@@ -41,9 +41,3 @@ func (ls *limits) ToMaps() []map[string]any {
 
 func (ls *limits) final() {
 }
-
-func NewLimits(array []Limit) Limits[Limit] {
-	return &limits{
-		array: array,
-	}
-}

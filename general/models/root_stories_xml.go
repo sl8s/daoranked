@@ -41,9 +41,3 @@ func (rSsXML *rootStoriesXML) ToMaps() []map[string]any {
 
 func (rSsXML *rootStoriesXML) final() {
 }
-
-func NewRootStoriesXML(array []RootStoryXML) RootStoriesXML[RootStoryXML] {
-	return &rootStoriesXML{
-		array: array,
-	}
-}

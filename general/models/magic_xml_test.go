@@ -38,13 +38,3 @@ func TestMagicXMLFuncToMap(t *testing.T) {
 		"-Modifier": "2",
 	}, mXML.ToMap())
 }
-
-func TestMagicXMLFuncNewMagicXML(t *testing.T) {
-	// Success
-	nMXML := NewMagicXML("0", "2")
-	assert.Equal(
-		t,
-		magicXML{base: "0", modifier: "2"},
-		nMXML,
-	)
-}

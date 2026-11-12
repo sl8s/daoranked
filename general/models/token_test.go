@@ -29,13 +29,3 @@ func TestTokenFuncToMap(t *testing.T) {
 	tq := token{str: "id1"}
 	assert.Equal(t, map[string]any{"token": "id1"}, tq.ToMap())
 }
-
-func TestTokenFuncNewToken(t *testing.T) {
-	// Success
-	nT := NewToken("id1")
-	assert.Equal(
-		t,
-		token{str: "id1"},
-		nT,
-	)
-}

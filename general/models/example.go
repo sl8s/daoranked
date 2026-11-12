@@ -29,9 +29,3 @@ func (e example) ToMap() map[string]any {
 
 func (e example) final() {
 }
-
-func NewExample(id string) Example {
-	return example{
-		id: id,
-	}
-}

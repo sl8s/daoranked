@@ -101,17 +101,3 @@ func (tF talentFile) ToMap() map[string]any {
 
 func (tF talentFile) final() {
 }
-
-func NewTalentFile(talentId string, classId string, skillId string, requiredLevel int, requiredStats string, parent string, name string, imageURL string, uRL string) TalentFile {
-	return talentFile{
-		talentId:      talentId,
-		classId:       classId,
-		skillId:       skillId,
-		requiredLevel: requiredLevel,
-		requiredStats: requiredStats,
-		parent:        parent,
-		name:          name,
-		imageURL:      imageURL,
-		uRL:           uRL,
-	}
-}

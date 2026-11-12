@@ -29,13 +29,3 @@ func TestVersionFuncToMap(t *testing.T) {
 	v := version{str: "id1"}
 	assert.Equal(t, map[string]any{"version": "id1"}, v.ToMap())
 }
-
-func TestVersionFuncNewVersion(t *testing.T) {
-	// Success
-	nV := NewVersion("id1")
-	assert.Equal(
-		t,
-		version{str: "id1"},
-		nV,
-	)
-}

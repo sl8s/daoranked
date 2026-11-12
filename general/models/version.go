@@ -34,9 +34,3 @@ func (v version) ToMap() map[string]any {
 
 func (v version) final() {
 }
-
-func NewVersion(str string) Version {
-	return version{
-		str: str,
-	}
-}

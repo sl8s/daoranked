@@ -108,23 +108,3 @@ func TestEquipmentsFileFuncToMaps(t *testing.T) {
 		esF.ToMaps(),
 	)
 }
-
-func TestEquipmentsFileFuncNewEquipmentsFile(t *testing.T) {
-	// Success
-	nEsF := NewEquipmentsFile(
-		[]EquipmentFile{
-			equipmentFile{referenceId: "referenceId0", requiredStats: "requiredStats", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			equipmentFile{referenceId: "referenceId1", requiredStats: "requiredStats", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&equipmentsFile{
-			array: []EquipmentFile{
-				equipmentFile{referenceId: "referenceId0", requiredStats: "requiredStats", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				equipmentFile{referenceId: "referenceId1", requiredStats: "requiredStats", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nEsF,
-	)
-}

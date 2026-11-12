@@ -47,11 +47,3 @@ func (s specialization) ToMap() map[string]any {
 
 func (s specialization) final() {
 }
-
-func NewSpecialization(id string, characterId string, referenceId string) Specialization {
-	return specialization{
-		id:          id,
-		characterId: characterId,
-		referenceId: referenceId,
-	}
-}

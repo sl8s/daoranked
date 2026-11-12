@@ -124,32 +124,3 @@ func (lDXML levelDataXML) ToMap() map[string]any {
 
 func (lDXML levelDataXML) final() {
 }
-
-func NewLevelDataXML(
-	area string,
-	money string,
-	currentHealth string,
-	maxHealth string,
-	currentStamina string,
-	maxStamina string,
-	level string,
-	xP string,
-	talentListXML TalentListXML,
-	skillListXML SkillListXML,
-	statListXML StatListXML,
-	equippedItemsXML EquippedItemsXML) LevelDataXML {
-	return levelDataXML{
-		area:             area,
-		money:            money,
-		currentHealth:    currentHealth,
-		maxHealth:        maxHealth,
-		currentStamina:   currentStamina,
-		maxStamina:       maxStamina,
-		level:            level,
-		xP:               xP,
-		talentListXML:    talentListXML,
-		skillListXML:     skillListXML,
-		statListXML:      statListXML,
-		equippedItemsXML: equippedItemsXML,
-	}
-}

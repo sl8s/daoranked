@@ -41,9 +41,3 @@ func (ts *talents) ToMaps() []map[string]any {
 
 func (ts *talents) final() {
 }
-
-func NewTalents(array []Talent) Talents[Talent] {
-	return &talents{
-		array: array,
-	}
-}

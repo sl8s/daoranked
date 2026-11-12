@@ -41,9 +41,3 @@ func (ssF *specializationsFile) ToMaps() []map[string]any {
 
 func (ssF *specializationsFile) final() {
 }
-
-func NewSpecializationsFile(array []SpecializationFile) SpecializationsFile[SpecializationFile] {
-	return &specializationsFile{
-		array: array,
-	}
-}

@@ -41,9 +41,3 @@ func (ls *levels) ToMaps() []map[string]any {
 
 func (ls *levels) final() {
 }
-
-func NewLevels(array []Level) Levels[Level] {
-	return &levels{
-		array: array,
-	}
-}

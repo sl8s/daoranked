@@ -41,9 +41,3 @@ func (lRsF *lifecycleRulesFile) ToMaps() []map[string]any {
 
 func (lRsF *lifecycleRulesFile) final() {
 }
-
-func NewLifecycleRulesFile(array []LifecycleRuleFile) LifecycleRulesFile[LifecycleRuleFile] {
-	return &lifecycleRulesFile{
-		array: array,
-	}
-}

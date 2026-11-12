@@ -76,20 +76,3 @@ func (sLXML statListXML) ToMap() map[string]any {
 
 func (sLXML statListXML) final() {
 }
-
-func NewStatListXML(
-	strengthXML StrengthXML,
-	dexterityXML DexterityXML,
-	willpowerXML WillpowerXML,
-	magicXML MagicXML,
-	cunningXML CunningXML,
-	constitutionXML ConstitutionXML) StatListXML {
-	return statListXML{
-		strengthXML:     strengthXML,
-		dexterityXML:    dexterityXML,
-		willpowerXML:    willpowerXML,
-		magicXML:        magicXML,
-		cunningXML:      cunningXML,
-		constitutionXML: constitutionXML,
-	}
-}

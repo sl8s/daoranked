@@ -41,9 +41,3 @@ func (is *iPs) ToMaps() []map[string]any {
 
 func (is *iPs) final() {
 }
-
-func NewIPs(array []IP) IPs[IP] {
-	return &iPs{
-		array: array,
-	}
-}

@@ -170,27 +170,3 @@ func TestStatListXMLFuncToMap(t *testing.T) {
 		},
 	}, sLXML.ToMap())
 }
-
-func TestStatListXMLFuncNewStatListXML(t *testing.T) {
-	// Success
-	nSLXML := NewStatListXML(
-		strengthXML{base: "0", modifier: "1"},
-		dexterityXML{base: "1", modifier: "2"},
-		willpowerXML{base: "2", modifier: "3"},
-		magicXML{base: "3", modifier: "4"},
-		cunningXML{base: "4", modifier: "5"},
-		constitutionXML{base: "5", modifier: "6"},
-	)
-	assert.Equal(
-		t,
-		statListXML{
-			strengthXML:     strengthXML{base: "0", modifier: "1"},
-			dexterityXML:    dexterityXML{base: "1", modifier: "2"},
-			willpowerXML:    willpowerXML{base: "2", modifier: "3"},
-			magicXML:        magicXML{base: "3", modifier: "4"},
-			cunningXML:      cunningXML{base: "4", modifier: "5"},
-			constitutionXML: constitutionXML{base: "5", modifier: "6"},
-		},
-		nSLXML,
-	)
-}

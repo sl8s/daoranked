@@ -41,9 +41,3 @@ func (vs *versions) ToMaps() []map[string]any {
 
 func (vs *versions) final() {
 }
-
-func NewVersions(array []Version) Versions[Version] {
-	return &versions{
-		array: array,
-	}
-}

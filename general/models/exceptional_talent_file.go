@@ -55,12 +55,3 @@ func (eTF exceptionalTalentFile) ToMap() map[string]any {
 
 func (eTF exceptionalTalentFile) final() {
 }
-
-func NewExceptionalTalentFile(id string, name string, imageURL string, uRL string) ExceptionalTalentFile {
-	return exceptionalTalentFile{
-		id:       id,
-		name:     name,
-		imageURL: imageURL,
-		uRL:      uRL,
-	}
-}

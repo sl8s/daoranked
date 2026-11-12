@@ -66,13 +66,3 @@ func TestGoogleOAuthFuncToMap(t *testing.T) {
 		"token_type":    "tokenType",
 	}, gOA.ToMap())
 }
-
-func TestGoogleOAuthFuncNewGoogleOAuth(t *testing.T) {
-	// Success
-	nGOA := NewGoogleOAuth("accessToken0", 3600, "idToken", "refreshToken", "scope", "tokenType")
-	assert.Equal(
-		t,
-		googleOAuth{accessToken: "accessToken0", expiresIn: 3600, idToken: "idToken", refreshToken: "refreshToken", scope: "scope", tokenType: "tokenType"},
-		nGOA,
-	)
-}

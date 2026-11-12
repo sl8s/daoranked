@@ -41,9 +41,3 @@ func (esF *equipmentsFile) ToMaps() []map[string]any {
 
 func (esF *equipmentsFile) final() {
 }
-
-func NewEquipmentsFile(array []EquipmentFile) EquipmentsFile[EquipmentFile] {
-	return &equipmentsFile{
-		array: array,
-	}
-}

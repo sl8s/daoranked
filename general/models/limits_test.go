@@ -105,23 +105,3 @@ func TestLimitsFuncToMaps(t *testing.T) {
 		ls.ToMaps(),
 	)
 }
-
-func TestLimitsFuncNewLimits(t *testing.T) {
-	// Success
-	nLs := NewLimits(
-		[]Limit{
-			limit{userId: "userId0", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), numberAttemptsUploadedFiles: 3},
-			limit{userId: "userId1", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), numberAttemptsUploadedFiles: 3},
-		},
-	)
-	assert.Equal(
-		t,
-		&limits{
-			array: []Limit{
-				limit{userId: "userId0", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), numberAttemptsUploadedFiles: 3},
-				limit{userId: "userId1", updatedAt: time.Date(2009, time.November, 10, 23, 0, 0, 0, time.UTC), numberAttemptsUploadedFiles: 3},
-			},
-		},
-		nLs,
-	)
-}

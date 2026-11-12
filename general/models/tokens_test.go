@@ -100,23 +100,3 @@ func TestTokensFuncToMaps(t *testing.T) {
 		ts.ToMaps(),
 	)
 }
-
-func TestTokensFuncNewTokens(t *testing.T) {
-	// Success
-	nTs := NewTokens(
-		[]Token{
-			token{str: "id0"},
-			token{str: "id1"},
-		},
-	)
-	assert.Equal(
-		t,
-		&tokens{
-			array: []Token{
-				token{str: "id0"},
-				token{str: "id1"},
-			},
-		},
-		nTs,
-	)
-}

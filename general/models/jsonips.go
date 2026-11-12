@@ -41,9 +41,3 @@ func (js *jsonips) ToMaps() []map[string]any {
 
 func (js *jsonips) final() {
 }
-
-func NewJsonips(array []Jsonip) Jsonips[Jsonip] {
-	return &jsonips{
-		array: array,
-	}
-}

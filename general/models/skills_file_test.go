@@ -108,23 +108,3 @@ func TestSkillsFileFuncToMaps(t *testing.T) {
 		ssF.ToMaps(),
 	)
 }
-
-func TestSkillsFileFuncNewSkillsFile(t *testing.T) {
-	// Success
-	nSsF := NewSkillsFile(
-		[]SkillFile{
-			skillFile{id: "id0", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			skillFile{id: "id1", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		},
-	)
-	assert.Equal(
-		t,
-		&skillsFile{
-			array: []SkillFile{
-				skillFile{id: "id0", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-				skillFile{id: "id1", parent: "parent", name: "name", imageURL: "imageURL", uRL: "uRL"},
-			},
-		},
-		nSsF,
-	)
-}

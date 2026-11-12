@@ -35,9 +35,3 @@ func (c coincidence) ToMap() map[string]any {
 
 func (c coincidence) final() {
 }
-
-func NewCoincidence(hasMatched bool) Coincidence {
-	return coincidence{
-		hasMatched: hasMatched,
-	}
-}

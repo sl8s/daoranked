@@ -41,9 +41,3 @@ func (gOAsVUI *googleOAuthsV1UserInfo) ToMaps() []map[string]any {
 
 func (gOAsVUI *googleOAuthsV1UserInfo) final() {
 }
-
-func NewGoogleOAuthsV1UserInfo(array []GoogleOAuthV1UserInfo) GoogleOAuthsV1UserInfo[GoogleOAuthV1UserInfo] {
-	return &googleOAuthsV1UserInfo{
-		array: array,
-	}
-}

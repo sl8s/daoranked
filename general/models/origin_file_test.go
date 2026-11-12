@@ -66,13 +66,3 @@ func TestOriginFileFuncToMap(t *testing.T) {
 		"url":       "uRL",
 	}, oF.ToMap())
 }
-
-func TestOriginFileFuncNewOriginFile(t *testing.T) {
-	// Success
-	nOF := NewOriginFile("originId1", "raceId2", "classId3", "name", "imageURL", "uRL")
-	assert.Equal(
-		t,
-		originFile{originId: "originId1", raceId: "raceId2", classId: "classId3", name: "name", imageURL: "imageURL", uRL: "uRL"},
-		nOF,
-	)
-}
