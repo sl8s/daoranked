@@ -22,6 +22,8 @@ func (cCFR *companionCharacterFileRepository) FromMap(m map[string]any) Companio
 		genderId: smvgo.GetSafeValue[string](m, "gender_id", ""),
 		raceId:   smvgo.GetSafeValue[string](m, "race_id", ""),
 		classId:  smvgo.GetSafeValue[string](m, "class_id", ""),
+		imageURL: smvgo.GetSafeValue[string](m, "image_url", ""),
+		uRL:      smvgo.GetSafeValue[string](m, "url", ""),
 	}
 }
 

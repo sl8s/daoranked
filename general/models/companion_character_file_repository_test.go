@@ -14,9 +14,11 @@ func TestCompanionCharacterFileRepositoryFuncFromMap(t *testing.T) {
 		"gender_id": "genderId",
 		"race_id":   "raceId",
 		"class_id":  "classId",
+		"image_url": "imageURL",
+		"url":       "uRL",
 	})
 	assert.Equal(t,
-		companionCharacterFile{id: "id0", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId"},
+		companionCharacterFile{id: "id0", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId", imageURL: "imageURL", uRL: "uRL"},
 		cCF,
 	)
 }
@@ -31,6 +33,8 @@ func TestCompanionCharacterFileRepositoryFuncFromMaps(t *testing.T) {
 			"gender_id": "genderId",
 			"race_id":   "raceId",
 			"class_id":  "classId",
+			"image_url": "imageURL",
+			"url":       "uRL",
 		},
 		{
 			"id":        "id1",
@@ -38,14 +42,16 @@ func TestCompanionCharacterFileRepositoryFuncFromMaps(t *testing.T) {
 			"gender_id": "genderId",
 			"race_id":   "raceId",
 			"class_id":  "classId",
+			"image_url": "imageURL",
+			"url":       "uRL",
 		},
 	})
 	assert.Equal(
 		t,
 		&companionCharactersFile{
 			array: []CompanionCharacterFile{
-				companionCharacterFile{id: "id0", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId"},
-				companionCharacterFile{id: "id1", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId"},
+				companionCharacterFile{id: "id0", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId", imageURL: "imageURL", uRL: "uRL"},
+				companionCharacterFile{id: "id1", name: "name", genderId: "genderId", raceId: "raceId", classId: "classId", imageURL: "imageURL", uRL: "uRL"},
 			},
 		},
 		cCsF,

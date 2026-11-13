@@ -10,6 +10,8 @@ type CompanionCharacterFile interface {
 	GenderId() string
 	RaceId() string
 	ClassId() string
+	ImageURL() string
+	URL() string
 	final()
 }
 
@@ -19,6 +21,8 @@ type companionCharacterFile struct {
 	genderId string
 	raceId   string
 	classId  string
+	imageURL string
+	uRL      string
 }
 
 func (cCF companionCharacterFile) Id() string {
@@ -41,6 +45,14 @@ func (cCF companionCharacterFile) ClassId() string {
 	return cCF.classId
 }
 
+func (cCF companionCharacterFile) ImageURL() string {
+	return cCF.imageURL
+}
+
+func (cCF companionCharacterFile) URL() string {
+	return cCF.uRL
+}
+
 func (cCF companionCharacterFile) Clone() smvgo.IModel {
 	return companionCharacterFile{
 		id:       cCF.id,
@@ -48,6 +60,8 @@ func (cCF companionCharacterFile) Clone() smvgo.IModel {
 		genderId: cCF.genderId,
 		raceId:   cCF.raceId,
 		classId:  cCF.classId,
+		imageURL: cCF.imageURL,
+		uRL:      cCF.uRL,
 	}
 }
 
@@ -58,6 +72,8 @@ func (cCF companionCharacterFile) ToMap() map[string]any {
 		"gender_id": cCF.genderId,
 		"race_id":   cCF.raceId,
 		"class_id":  cCF.classId,
+		"image_url": cCF.imageURL,
+		"url":       cCF.uRL,
 	}
 }
 
