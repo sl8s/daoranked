@@ -1,0 +1,83 @@
+[
+  {
+    "id": "3b5df7c2-bb55-4368-92ef-08ee3411cd99",
+	"name": "Alistair",
+	"gender_id": "1",
+	"race_id": "1",
+	"class_id": "4022",
+	"image_url": "./assets/alistair.png",
+	"url": "https://dragonage.fandom.com/wiki/Alistair"
+  },
+  {
+    "id": "8d6d6ed5-1a2a-4d75-aa68-70e11b85666e",
+	"name": "Dog",
+	"gender_id": "1",
+	"race_id": "",
+	"class_id": "4022",
+	"image_url": "./assets/dog.png",
+	"url": "https://dragonage.fandom.com/wiki/Dog"
+  },
+  {
+    "id": "8a5f47e9-891b-409f-94ca-d5411212d193",
+	"name": "Loghain Mac Tir",
+	"gender_id": "1",
+	"race_id": "1",
+	"class_id": "4022",
+	"image_url": "./assets/loghain_mac_tir.png",
+	"url": "https://dragonage.fandom.com/wiki/Loghain_Mac_Tir"
+  },
+  {
+    "id": "3f8a6334-688c-4d5c-99a5-3512812afb91",
+	"name": "Morrigan",
+	"gender_id": "2",
+	"race_id": "1",
+	"class_id": "4023",
+	"image_url": "./assets/morrigan.png",
+	"url": "https://dragonage.fandom.com/wiki/Morrigan"
+  },
+  {
+    "id": "5122bc0b-7a0c-4d34-85e7-c7198479d96d",
+	"name": "Oghren",
+	"gender_id": "1",
+	"race_id": "3",
+	"class_id": "4022",
+	"image_url": "./assets/oghren.png",
+	"url": "https://dragonage.fandom.com/wiki/Oghren"
+  },
+  {
+    "id": "3d9f8fe5-683e-49a3-9280-4139a90479f6",
+	"name": "Sten",
+	"gender_id": "1",
+	"race_id": "",
+	"class_id": "4022",
+	"image_url": "./assets/sten.png",
+	"url": "https://dragonage.fandom.com/wiki/Sten"
+  },
+  {
+    "id": "97e31ab3-c8a9-4337-8d61-7189c25fcce8",
+	"name": "Wynne",
+	"gender_id": "2",
+	"race_id": "1",
+	"class_id": "4023",
+	"image_url": "./assets/wynne.png",
+	"url": "https://dragonage.fandom.com/wiki/Wynne"
+  },
+  {
+    "id": "fd5c8332-21f6-4300-8862-28613c074e4a",
+	"name": "Zevran Arainai",
+	"gender_id": "1",
+	"race_id": "2",
+	"class_id": "4020",
+	"image_url": "./assets/zevran.png",
+	"url": "https://dragonage.fandom.com/wiki/Zevran_Arainai"
+  },
+  {
+    "id": "ccf26bdf-fabd-4798-9a23-a3b72239e023",
+	"name": "Leliana",
+	"gender_id": "2",
+	"race_id": "1",
+	"class_id": "4020",
+	"image_url": "./assets/leliana.png",
+	"url": "https://dragonage.fandom.com/wiki/Leliana"
+  }
+]
