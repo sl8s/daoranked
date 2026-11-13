@@ -3,6 +3,7 @@
 **/bin/
 **/.DS_Store
 **/.env
+**/.env.prod
 **/*_templ.go
 **/test_file_*
 **/coverage.out
