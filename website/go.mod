@@ -9,7 +9,7 @@ require (
 	github.com/imroc/req/v3 v3.61.0
 	github.com/jackc/pgx/v5 v5.11.0
 	github.com/jmoiron/sqlx v1.4.0
-	github.com/sl8s/smv/packages/smvgo/v2 v2.1.2
+	github.com/sl8s/smv/packages/smvgo/v2 v2.1.4
 	github.com/zach-klippenstein/goregen v0.0.0-20160303162051-795b5e3961ea
 )
 
