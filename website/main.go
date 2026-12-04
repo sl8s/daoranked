@@ -78,6 +78,9 @@ func dispose() {
 }
 
 func main() {
+	// Version website
+	log.Printf("Version website: %s", main.Version)
+	// Version website
 	// Version TEMPL
 	log.Printf("Version templ: %s", templ.Version())
 	// Version TEMPL
