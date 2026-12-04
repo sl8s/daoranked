@@ -1,0 +1,247 @@
+[
+  {
+    "reference_id": "gen_im_acc_amu_am6",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Lifedrinker",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Lifedrinker"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am7",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Faulty Amulet",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Faulty_Amulet"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am8",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Gateway Amulet",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Gateway_Amulet"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am9",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Smith's Heart",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Smith%27s_Heart"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am10",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Shaper's Amulet",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Shaper%27s_Amulet"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am11",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Aneirin's Token",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Aneirin%27s_Token"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am12",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Spirit Charm",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Spirit_Charm"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am13",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Sailor's Charm",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Sailor%27s_Charm"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am14",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Spirit Ward",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Spirit_Ward"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am15",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Mud Idol",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Mud_Idol"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am16",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Magister's Shield",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Magister%27s_Shield"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am17",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Apprentice's Amulet",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Apprentice%27s_Amulet"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am18",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Amulet of Accord",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Amulet_of_Accord"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_am19",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Silver Cord",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Silver_Cord"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_ath",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Athras's Pendant",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Athras%27s_Pendant"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_cir1",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Charm of Flame",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Charm_of_Flame"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_cir2",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Charm of Still Waters",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Charm_of_Still_Waters"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_cld10",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Hearthstone Pendant",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Hearthstone_Pendant"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_cld20",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Shiver",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Shiver"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_dal",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Dalish Pendant",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Dalish_Pendant"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_ele10",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Caridin's Cage",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Caridin%27s_Cage"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_hal",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Halla Horn",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Halla_Horn"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_lel",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Seeker's Circle",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Seeker%27s_Circle"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_men10",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Temperament",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Temperament"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_men20",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "North Ward",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/North_Ward"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_mor",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Wildstone Clasp",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Wildstone_Clasp"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_nck",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Heirloom Necklace",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Heirloom_Necklace"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_phs20",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Deadhead Charge",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Deadhead_Charge"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_spl",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "The Spellward",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/The_Spellward"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_urn",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Reflection",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Reflection"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_var",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Varathorn's Amulet",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Varathorn%27s_Amulet"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_war",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Warden's Oath",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Warden%27s_Oath"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_wil",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Par Vollen Willstone",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Par_Vollen_Willstone"
+  },
+  {
+    "reference_id": "gen_im_acc_amu_wit",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "Heart of Witherfang",
+	"image_url": "./assets/amulet.png",
+	"url": "https://dragonage.fandom.com/wiki/Heart_of_Witherfang"
+  },
+  {
+    "reference_id": "",
+	"required_stats": "0_0_0_0_0_0",
+    "name": "",
+	"image_url": "./assets/",
+	"url": ""
+  },
+]
