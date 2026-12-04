@@ -15,15 +15,13 @@ var googleOAuthClientId string
 var googleOAuthClientSecret string
 var googleOAuthURLCallback string
 
-type PageData struct{}
-
 func page(w http.ResponseWriter, r *http.Request) {
 	templ, errorParseFiles := template.ParseFiles("./main/google_oauth_main.html")
 	if errorParseFiles != nil {
 		log.Printf("Error template: %v", errorParseFiles)
 		return
 	}
-	templ.Execute(w, PageData{})
+	templ.Execute(w, nil)
 }
 
 func googleOAuth(w http.ResponseWriter, r *http.Request) {
