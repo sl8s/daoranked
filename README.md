@@ -42,8 +42,8 @@
 
 [./general/models](./general/models)
 
-- High Couplings: [./general/utilities](#./general/utilities)
-- Low Couplings: [./general/services](#./general/services)
+- High Couplings: [./general/utilities](#generalutilities)
+- Low Couplings: [./general/services](#generalservices)
 - Notes:
 1) `Repositories` high couplings external `model/models` but cannot create, return, or send to `services`. Exception: If external `model/models` does not have `repository` and is a field in `model` then in `repositories` of these `model/models` can create, or send to `services`
 2) `Model` high couplings external `model/models`, but cannot create, return, and does not have field. Exception: If external `model/models` does not have `repository` then in `model` can create, return, and have field external `model/models`
@@ -71,7 +71,7 @@
 
 [./website/main](./website/main)
 
-- High Couplings: [./website/services](#./website/services)
+- High Couplings: [./website/services](#websiteservices)
 - Low Couplings: -
 - Notes: `Main` don't high or low couplings external `main`
 
@@ -79,7 +79,7 @@
 
 [./website/services](./website/services)
 
-- High Couplings: [./general/services](#./general/services), [./general/utilities](#./general/utilities)
+- High Couplings: [./general/services](#generalservices), [./general/utilities](#generalutilities)
 - Low Couplings: -
 - Notes:
 1) Need use a single, universal `service` rather than a multitude of specialized ones.
@@ -89,6 +89,6 @@
 
 [./website/views](./website/views)
 
-- High Couplings: [./general/models](#./general/models), [./general/utilities](#./general/utilities), [./website/services](#./website/services)
+- High Couplings: [./general/models](#generalmodels), [./general/utilities](#generalutilities), [./website/services](#websiteservices)
 - Low Couplings: -
 - Notes: `Views` don't high or low couplings external `views`
