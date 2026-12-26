@@ -1,10 +1,6 @@
 ## QA
 
-- Coming Soon ([./qa/website_v0_0_1.md](./qa/website_v0_0_1.md))
-
-## UI design
-
-- [Figma](https://www.figma.com/design/OOxjBbj8vZO4s4uLKcoTj8/daoranked?node-id=7-46&t=i7gXr7K4OzrBW8gh-1)
+- Coming Soon ([./qa/api_v0_0_1.md](./qa/api_v0_0_1.md))
 
 ## Github commits
 
